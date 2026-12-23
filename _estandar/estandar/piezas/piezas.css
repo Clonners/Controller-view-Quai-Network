@@ -1,0 +1,85 @@
+/* piezas.css — las piezas, ya con sus medidas. Después de marca.css. En muestra.html están todas, con su nombre. */
+
+/* ── La página: una columna; desde 1000 px, dos (la segunda, de 348) ── */
+.pag{max-width:608px;margin:0 auto;padding:0 24px 30px}
+.bl{margin-top:34px;min-width:0}.dos>:first-child{margin-top:0}.dos{display:grid;grid-template-columns:minmax(0,1fr)}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:608px;margin:0 auto;padding:10px 24px 2px}
+.cab .der{display:flex;gap:6px;margin-right:-10px}.ico{border:0;background:none;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--sub);padding:0 8px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.logo img,.logo svg{width:30px;height:30px;flex:none;overflow:visible}.logo .nudos{fill:var(--b-ambar)}
+.logo b{font:400 25px/1 "Kataribe Marca",serif;letter-spacing:.04em;white-space:nowrap}
+.renglon{display:flex;gap:12px;align-items:center;min-height:64px;margin-top:4px}.renglon+.nota,.habla+.nota{margin-top:6px}.fila+.nota{margin-top:13px}
+.volver{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--sub);font-weight:500;text-decoration:none}.volver::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.titulo,.ante{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap}.ante{align-items:baseline;margin-bottom:9px}.ante h2{font-weight:500;font-size:16px;color:var(--sub)}.edad{font-size:14px;color:var(--sub)}
+.pie{margin-top:40px;color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.pie a,.pie button{border:0;background:none;padding:0;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;color:var(--tinta);font-weight:500;font-size:15px}
+
+/* ── Barra de abajo. Con ícono (secciones) o con su dato (temas). Le hace lugar body.con-barra ── */
+.con-barra{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.abajo{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--fondo);border-top:1px solid var(--linea);padding:7px 8px calc(9px + env(safe-area-inset-bottom))}
+.abajo a{flex:1 1 0;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;border-radius:12px;padding:6px 3px;font-size:13px;font-weight:500;line-height:1.25;color:var(--sub)}
+.abajo a[aria-current]{background:var(--capa);color:var(--tinta)}.abajo b{font-size:17px;font-weight:600;color:var(--tinta);white-space:nowrap;letter-spacing:-.01em}.abajo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.abajo a[aria-current] svg{color:var(--mas)}
+
+/* ── Números. Uno solo grande por pantalla ── */
+.num{font-size:58px;line-height:1;font-weight:600;letter-spacing:-.045em;font-stretch:92%;word-spacing:0;width:fit-content;max-width:100%;white-space:nowrap}
+.num small{font-size:28px;font-weight:500;color:var(--sub);letter-spacing:-.02em}.num i{font-style:normal;font-size:20px;font-weight:500;color:var(--sub);margin-left:7px;letter-spacing:0}
+.usd{color:var(--sub);width:fit-content;margin-top:8px}
+.dicho{font-size:27px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin-top:4px;width:fit-content;text-wrap:balance}
+.que{font-size:25px;line-height:1.18;font-weight:600;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+.hoy{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin-top:12px;background:var(--masfondo);color:var(--mas);font-weight:600;border-radius:99px;padding:7px 14px 7px 11px;border:0;position:relative}.hoy::after{content:"";position:absolute;inset:-5px 0}
+.hoy.baja{background:var(--menosfondo);color:var(--menos)}.hoy.quieta{background:var(--capa);color:var(--sub);padding-left:14px}.tri{font-size:.78em;line-height:1}
+
+/* ── Renglones, estados y listas ── */
+.fila{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--linea)}.fila>span{flex:1 1 auto;min-width:0}.fila>b{font-weight:600;white-space:nowrap;text-align:right}.fila small{display:block;font-size:14px;color:var(--sub);font-weight:400;white-space:normal}
+a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fila::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.chap{display:inline-flex;flex:none;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.chap::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--mas)}.chap.esp::before{background:var(--b-ambar)}.chap.mal::before{background:var(--menos)}.chap.nd::before{background:var(--fondo);border:2px solid var(--b-gris)}
+.fila:has(>.med){flex-wrap:wrap}.fila>.med{flex:0 0 100%;margin-top:0}.med{display:block;height:8px;margin-top:9px;border-radius:5px;background:var(--linea);overflow:hidden}.med svg{display:block;width:100%;height:100%}.med rect{fill:var(--mas)}
+.pn{counter-reset:paso;list-style:none;margin-top:14px;padding:0}.pn>li{counter-increment:paso;position:relative;padding:0 0 18px 44px}.pn>li::before{content:counter(paso);position:absolute;left:0;top:-2px;width:29px;height:29px;border:1.5px solid var(--tinta);border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px}.pn>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:31px;bottom:5px;width:1.5px;background:var(--linea)}
+
+/* ── Botones, elecciones y campos ── */
+.boton{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--boton);color:var(--botontxt);font-weight:600;font-size:17px;line-height:1.25;padding:15px 18px;margin-top:20px;text-align:center;text-decoration:none}.boton.claro{border:1.5px solid var(--linea);background:none;color:var(--tinta)}.boton:disabled{background:var(--capa);color:var(--sub);cursor:default}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px solid var(--linea);background:var(--fondo);border-radius:99px;padding:9px 16px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}.pill:disabled{border-style:dashed;color:var(--sub);cursor:default}
+.acs{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--capa);border-radius:13px;padding:4px;margin-top:14px}.seg button,.rango button{border:0;background:none;border-radius:10px;padding:10px 6px;font-weight:600;color:var(--sub);min-height:44px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--fondo);color:var(--tinta);box-shadow:0 1px 3px rgba(16,22,20,.14)}:root[data-theme="dark"] .seg button[aria-pressed=true]{background:var(--linea);box-shadow:none}@media (prefers-color-scheme:dark){:root:not([data-theme]) .seg button[aria-pressed=true]{background:var(--linea);box-shadow:none}}
+.rango{display:flex;gap:4px;margin-top:8px}.rango button{flex:1;font-weight:500;padding:9px 4px}.rango button[aria-pressed=true]{background:var(--capa);color:var(--tinta);font-weight:600}
+.cam{margin-top:14px}.cam label{display:block;color:var(--sub);font-weight:600;font-size:14px}.cam input,.cam select,.cam textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 14px;border:1.5px solid color-mix(in srgb,var(--sub) 55%,var(--linea));border-radius:13px;background:var(--fondo);font-size:17px;font-weight:500}.cam input[aria-invalid=true]{border-color:var(--menos)}.cam .err{margin-top:6px}
+.err{color:var(--menos);font-weight:500;margin-top:12px}
+.monto{display:flex;align-items:baseline;gap:9px;border-bottom:2px solid var(--tinta);padding:12px 0 6px;margin-top:6px;cursor:text}.monto input{flex:1;width:100%;min-width:0;border:0;border-radius:0;background:none;outline:none;padding:0;font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.04em;word-spacing:0}.monto b{font-size:20px;font-weight:500;color:var(--sub)}.monto:focus-within{border-color:var(--ambar);box-shadow:0 2px 0 var(--ambar)}
+
+/* ── Recuadros: cada uno para una sola cosa ── */
+.recibo{background:var(--capa);border-radius:18px;padding:15px 18px 5px;margin-top:14px}.recibo .g{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.03em;word-spacing:0;overflow-wrap:anywhere;width:fit-content}.recibo .g small{font-size:18px;font-weight:500;color:var(--sub);letter-spacing:0}.recibo .fila{padding:10px 0;gap:10px;flex-wrap:wrap}.recibo .fila b{margin-left:auto}.recibo .fila:last-child{border:0}
+.vac{background:var(--capa);border-radius:18px;padding:16px 18px;margin-top:14px}.vac b{display:block;font-weight:600;font-size:17px}.vac .nota{margin-top:3px}
+.banda{display:flex;align-items:center;gap:12px;border:1.5px solid var(--b-ambar);border-radius:16px;padding:12px 16px;margin-top:8px;font-weight:500;line-height:1.35}
+.tarea{border:1.5px solid var(--tinta);border-radius:16px;padding:14px 16px;margin-top:14px}.tarea b{display:block;font-size:18px;line-height:1.25;font-weight:600}.tarea p{margin-top:5px}
+.aviso{border-radius:16px;background:var(--masfondo);padding:14px 16px;margin-top:12px}.aviso b{display:block;font-weight:600;font-size:17px}
+.mas2{border-bottom:1px solid var(--linea)}.mas2 summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;min-height:48px;cursor:pointer;font-weight:500}.mas2 summary::-webkit-details-marker{display:none}.mas2 summary::after{content:"";width:9px;height:9px;flex:none;margin:-4px 3px 0 0;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}.mas2[open]>summary::after{transform:rotate(225deg);margin-top:4px}.dentro{padding:0 0 14px}.dentro>.fila:last-child{border:0}
+
+/* ── Estados: cargando, dato viejo ── */
+.hueso{display:inline-block;border-radius:7px;background:var(--linea);color:transparent!important;user-select:none;line-height:.86;vertical-align:baseline;text-decoration:none!important;animation:hueso 1.5s ease-in-out infinite alternate}.hueso *{color:transparent!important}@keyframes hueso{to{opacity:.5}}
+.sello{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--tinta);font-weight:500}.sello::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--b-ambar)}
+.apagado .valor,.apagado .fila>b{color:var(--sub)}.apagado .hoy{background:var(--capa);color:var(--sub)}
+.lat{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--b-ambar);margin-right:6px;vertical-align:1px}.lat.hueco{background:none;box-shadow:inset 0 0 0 1.8px var(--b-gris)}
+
+/* ── La curva: ocupa de borde a borde en el celular ── */
+.graf{margin:14px -24px 0;position:relative;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.graf:focus-visible{outline-offset:-3px}.graf svg{display:block;overflow:visible}
+.graf text{font-size:13px;font-weight:500;font-kerning:none;word-spacing:0;fill:var(--sub)}.graf text.f{font-size:15px;font-weight:600;fill:var(--tinta)}.graf text.f2{font-size:14px}
+.graf .l{fill:none;stroke-width:2;stroke-linejoin:round}.graf .l.a{stroke:var(--mas)}.graf .l.b{stroke:var(--menos)}.graf .r{opacity:.13}.graf .r.a{fill:var(--mas)}.graf .r.b{fill:var(--menos)}
+.graf .ref{fill:none;stroke:var(--sub);stroke-width:1.2;stroke-dasharray:1.5 4.5;stroke-linecap:round;opacity:.8}.graf .pt{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}.graf .mira{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:2 4}
+.apagado .graf .l{stroke:var(--sub)}.apagado .graf .r{fill:var(--sub)}
+
+/* ── La hoja que se abre: sube desde abajo en el celular, al medio en la computadora ── */
+.hoja{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--fondo);color:var(--tinta);border-radius:22px 22px 0 0;font:inherit;word-spacing:inherit}.hoja::backdrop{background:rgba(8,14,12,.5)}.hoja>div{padding:16px 24px 28px}
+.hoja .arr{display:flex;justify-content:space-between;align-items:center}.hoja .arr h2{font-size:21px}.hoja .arr .ico{margin-right:-10px}.hoja h3{font-size:14px;color:var(--sub);margin:20px 0 8px}.hoja .seg{margin-top:0}
+
+@media (max-width:350px){.pag,.cab{padding-left:18px;padding-right:18px}.graf{margin-left:-18px;margin-right:-18px}.num{font-size:52px}.recibo{padding-left:14px;padding-right:14px}.abajo b{font-size:16px}}
+@media (min-width:1000px){
+ .pag{max-width:1120px;padding:36px 48px 60px}.dos{grid-template-columns:minmax(0,1fr) 348px;gap:64px;align-items:start}.dos>.bl{margin-top:0}
+ .cab{position:sticky;top:0;z-index:7;background:var(--fondo);max-width:none;padding:10px max(48px,calc((100vw - 1120px)/2 + 48px));border-bottom:1px solid var(--linea);min-height:66px}
+ .con-barra{padding-bottom:0}.abajo{position:static;border:0;padding:0;gap:6px;background:none}.abajo a{flex:none;flex-direction:row-reverse;gap:9px;padding:10px 16px;min-height:44px;font-size:15px}.abajo b{font-size:16px}.abajo a:has(svg){flex-direction:row}
+ /* Portal: con body.con-costado, la misma .cab es un menú al costado de 236 px, con «Tu cuenta» (.der) al pie */
+ .con-costado{padding-left:236px}.con-costado .cab{position:fixed;inset:0 auto 0 0;width:236px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;border:0;border-right:1px solid var(--linea);padding:28px 18px;background:var(--capa)}
+ .con-costado .logo{margin:0 12px 30px}.con-costado .logo svg,.con-costado .logo img{width:36px;height:36px}.con-costado .logo b{font-size:32px}
+ .con-costado .abajo{flex-direction:column;gap:4px}.con-costado .abajo a,.con-costado .der .ico{display:flex;justify-content:flex-start;gap:13px;font-size:17px;font-weight:500;padding:13px 14px;height:auto;min-height:50px;text-align:left}
+ .con-costado .der{margin:auto 0 0;flex-direction:column}.con-costado .cab a[aria-current]{background:var(--fondo);color:var(--tinta)}
+ .num{font-size:92px}.num small{font-size:42px}.num i{font-size:28px;margin-left:10px}.dicho{font-size:34px}.ante h2{font-size:18px}
+ .rango{max-width:360px}.boton{max-width:420px}.graf{margin:18px 0 0}.hoja{margin:auto;border-radius:22px}
+}

@@ -1,0 +1,94 @@
+# Las fuentes del Panel
+
+`index.html` y los seis `pagina*.txt` salen de esta carpeta y de `_estandar/`. No se editan a mano.
+
+```
+node _panel/armar.mjs                arma los trece archivos: la página, los textos planos, las cuatro letras y dos licencias
+node _panel/armar.mjs --comprobar    no escribe: falla si lo publicado no es lo que sale de acá (lo corre la prueba del repo)
+node _panel/grabar-muestra.mjs       vuelve a grabar los datos de la página sin programa y de los textos planos; después, armar
+```
+
+No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes sale siempre lo mismo, letra por letra.
+
+| Dónde | Qué |
+|---|---|
+| `lecturas.js` | las lecturas y las cuentas; no toca la pantalla |
+| `pagina/panel.html`, `pagina/panel.css` | el armado, y lo que el estándar no trae: cómo se acomoda esta página |
+| `pagina/textos.{js,json}` | todo lo que dice, en seis idiomas |
+| `pagina/panel.js` | escribe los datos en la página |
+| `pagina/{bichito,borde,lugar,pista}.js` | el bichito: cómo es, dónde está, qué explica |
+| `pagina/voz.js`, `pagina/voces.json` | la voz grabada y su índice |
+| `pagina/{memoria,ayudas,app,arranque}.js` | lo que recuerda el aparato, las ayudas, la app instalada y el arranque |
+| `estatica.mjs`, `muestra.json` | la página sin programa y los textos planos |
+
+## Lo que viene del estándar de la marca: no se cambia acá
+
+`armar.mjs` lo toma de `_estandar/` y lo mete en la página:
+
+| Dónde | Qué |
+|---|---|
+| `_estandar/estandar/piezas/{marca,piezas,bichito}.css` | colores, letras, medidas y el aspecto de cada pieza |
+| `_estandar/estandar/piezas/letra/` | las letras; `armar.mjs` las copia a `letra/` y a `fonts/` |
+| `_estandar/estandar/piezas/logo.svg` | el logo |
+| `_estandar/ser/ser.js` | el dibujo y la voz del bichito |
+
+Todo eso está en `_estandar/huellas.sha256`. Si algo tiene que cambiar, cambia en el estándar y vuelve con su lista nueva;
+después se corre `armar.mjs`. Son dos controles y van juntos: `estandar-igual` mira que `_estandar/` sea el del estándar, y
+`armar.mjs --comprobar`, que lo publicado salga de ahí.
+
+`panel.css` va después de las hojas del estándar. Ahí va sólo lo propio de esta página; un color o una pieza nueva, no.
+
+El estándar trae también el programa de sus piezas (`textos.js`, `ayudas.js`, `curva.js`, `bichito.js`, `voz-local.js`). Esta
+página todavía no lo usa: tiene el suyo en `pagina/`, que hace más cosas (la voz grabada, el camino del bichito).
+
+# Los datos, separados del dibujo
+
+`lecturas.js` hace las lecturas y las cuentas del Panel. No toca la pantalla, no escribe textos y no guarda nada.
+Es un guion clásico: se pega antes del que dibuja y deja un solo nombre, `Lecturas`.
+
+```js
+const L=Lecturas.crear({visita:Lecturas.visitaDe(memoria)}); // memoria: lo guardado en kataribe.ser.v5.panel5, leído ANTES de anotar esta visita
+L.alCambiar((que,nuevo,D)=>pinta());                         // que: red, dex, usd, historia, nodo, saldo o conexion
+L.arranca();                                                 // L.para() corta todo
+```
+
+- `L.D` es siempre el mismo objeto: `X.mundo=L.D`. Antes de dibujar por reloj, `L.alDia()`: hay datos que vencen solos (el dólar a los 15 minutos).
+- `L.cuentas(dias)` da los números con los nombres de siempre (`dex.precio`, `dex.d24`, `v100.costo`, `zona.media`, `red.salud`…). Los cambios y las partes van en %, los tiempos en segundos. Conviene usar éstos y no volver a calcular en el dibujo.
+- `L.fuentes()` da por cada fuente `{id, de, est, leido, edad (s), fallas, error:{que,t}|null}`. El error va aparte: puede haber error y todavía un dato bueno, con su edad.
+- `est`: `lee` (todavía no llegó), `ok`, `viejo` (falló, queda lo último), `no` (no hay). El precio pasa a `no` en la tercera falla seguida.
+- `L.cambiar('qi'|'quai',cantidad)`; `L.buscarMinero(texto)` y `L.minero()` (`gan`: lee, ok, falla); `L.verNodo(direccion)` contesta `pide`, `mal` o `casa`; `L.volverKata()`; `L.paraRecordar()` da lo que hay que anotar en la memoria; `L.olvidarVisita()`.
+
+## Lo que falta es null
+
+Nunca NaN, undefined ni un cero inventado. El dibujo tiene que mirar null antes de escribir, sobre todo en: `usd.quai`, `red.qiQuai`, `dex.n24`, `dex.vol24`, `nodo.*.desde`, `altura`, `bloques`, `gente[].bl`, `gente[].gan`, el tercer dato de `algo` y los minutos de `ult`.
+
+## De dónde sale lo que se presta a confusión
+
+- Lo ganado (`gan`) se lee sólo para la dirección buscada. En los demás mineros va en null.
+- El último share de cada minero es `gente[].visto`; el del nodo entero, `cuentas()['min.ult']`.
+- El nodo de Kataribe se lee por el puente público: `nodo.kata.via` lo dice.
+- Se lee un nodo por vez: con un nodo propio puesto, `nodo.kata` queda en `lee`.
+- La salud de la red, el cambio de un día y el máximo y el mínimo salen de `cuentas()`; «cambió hace», de `dex.ult`. El dibujo no los vuelve a calcular.
+
+## Diferencias a propósito con la página anterior
+
+- Los pedidos al RPC se cortan a los 10 s; antes no tenían límite y uno colgado deja el dato viejo como si fuera de ahora.
+- Si el RPC contesta un error en vez del número de bloque, cuenta como falla; antes pasaba por lectura buena.
+- Si el nodo no manda los conectados, va null; antes se mostraba 0.
+- Con la pestaña escondida la red no se consulta nunca; antes sí, mientras sonaba la voz.
+
+## Lo normal (`NORMAL`)
+
+Son los números con que la página dice «anda lenta», «está frenada», «quieto» y «movido». No se eligen: se miden, y va la fecha.
+
+| Número | Principio | 15/11/2026 | 23/12/2026 |
+|---|---|---|---|
+| `paso` | espera media de 6.000 bloques seguidos | 5,17 s | 7,40 s |
+| `lenta` | espera que a este paso pasa menos de una vez por día | 9,72 veces | 9,37 veces (69 s) |
+| `frenada` | espera que pasaría menos de una vez por año | 15,62 veces | 15,27 veces (113 s) |
+| `lento30` | treinta bloques seguidos así de lentos, menos de una vez por día | 1,86 veces | 1,84 veces |
+| `quieto` | menos cambios en 24 horas que en tres de cada cuatro días de los últimos 60 | 12 | 8 |
+| `movido` | más cambios en 24 horas que en tres de cada cuatro días de los últimos 60 | 204 | 63 |
+
+El paso viene cambiando: el 23/12 el promedio de 48 días era 5,53 s, el de una semana 6,93 s y el de las últimas 12 horas 7,40 s.
+Conviene volver a medir cada tanto.

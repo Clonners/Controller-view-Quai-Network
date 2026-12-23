@@ -1,0 +1,71 @@
+/* panel.css — sólo lo propio del Panel. Los colores, las letras, los botones, los renglones, la hoja y el aspecto del bichito vienen del
+   estándar (_estandar/estandar/piezas/: marca.css, piezas.css y bichito.css) y armar.mjs los pone antes que esto: no se repiten acá. */
+/* Los nombres que piden las piezas de la app instalada (app/app.css): los mismos colores con su nombre */
+:root{--papel:var(--fondo);--gris:var(--sub);--esquina:14px;--fila:1.5rem;--ancho:560px}
+/* La barra de abajo cuenta algo: el dato arriba y el nombre del tema abajo */
+#temas a{gap:0}#temas a[aria-current]{color:var(--sub)}#temas span{max-width:100%;overflow-wrap:anywhere}
+.lat.late{animation:late .7s ease-out}@keyframes late{30%{transform:scale(1.55)}}
+/* Los tres temas, uno debajo del otro. Con un nodo propio guardado, Minería va primero */
+main{display:flex;flex-direction:column}
+section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{margin-top:10px}.tema:focus{outline:none}
+.primero-nodo #mineria{order:-1;margin-top:10px}.primero-nodo #mercado{margin-top:38px}
+.par{display:grid;grid-template-columns:minmax(0,1fr);margin-top:38px}.par>:first-child{margin-top:0}#nodoc>.dicho{margin-top:16px}
+.ante{gap:4px 14px}.ante .sello{color:var(--sub)}@media (max-width:374px){.ante{gap:2px 6px}.ante h2{font-size:14px}.ante .edad{font-size:13px;word-spacing:0}}@media (max-width:340px){.ante{flex-direction:column}}
+/* Los puntos van sólo debajo del número o del estado (.x), no de la unidad: con la regla del estándar saldrían dos veces */
+.num[data-x]:not(.x),.dicho[data-x]{text-decoration:none}
+.usd{position:relative}.usd::after{content:"";position:absolute;inset:-5px 0}
+.hueso{width:calc(var(--n)*.5em);max-width:100%}.hueso::before{content:'0'}
+/* La curva: el precio salta sólo cuando alguien cambia; por eso va en escalones, no en una línea suave. La guía une el rótulo con su punto */
+.graf .l.n{stroke:var(--sub)}.graf .guia{stroke:var(--sub);stroke-width:1;opacity:.7;fill:none}
+#sinmercado{display:flex;gap:14px;align-items:center;min-height:150px;font-size:20px;font-weight:600;line-height:1.3}
+/* Calculadora: el recibo guarda su lugar, para que la tabla no salte al escribir */
+.recibo{min-height:172px}.recibo.corto{min-height:0;padding-bottom:15px}
+.montos{margin-top:22px}.montos table{width:100%;border-collapse:collapse;margin-top:4px;word-spacing:0}.montos th{font-weight:500;font-size:14px;color:var(--sub);text-align:right;padding:6px 0}.montos th:first-child,.montos td:first-child{text-align:left}
+.montos td{position:relative;text-align:right;padding:0;height:46px;border-bottom:1px solid var(--linea);white-space:nowrap;font-size:16px}.montos td:nth-child(2){font-weight:600}
+.montos td button{border:0;background:none;font-weight:600;padding:0;min-height:45px;width:100%;text-align:left}.montos tr{cursor:pointer}.montos table{isolation:isolate}.montos tr{position:relative}.montos td:first-child{position:static}.montos tr[aria-current=true] td:first-child::before{content:"";position:absolute;inset:0 -10px;border-radius:10px;background:var(--capa);z-index:-1}
+.montos .bc{position:absolute;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--b-ambar)}
+/* Dos maneras: dos barras desde cero */
+.barras{margin-top:16px;display:grid;gap:14px}.barras .r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.barras .r1 b{font-weight:600;white-space:nowrap}.barras i{display:block;height:10px;margin-top:7px;border-radius:0 4px 4px 0;background:var(--tinta)}.barras .red i{background:var(--b-ambar)}.barras .sin i{background:var(--linea)}
+.lee{margin-top:15px}.lee>:first-child{font-weight:500}.lee .nota{margin-top:6px}
+/* La tira de bloques */
+.tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira circle{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}
+#red #redf{margin-top:14px}.tira .pt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:2px}.apagado .tira circle{fill:var(--fondo);stroke:var(--b-gris);stroke-width:1.6}
+/* Mineros: un nudo por minero */
+.mins{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 8px}.mins i{width:14px;height:14px;border-radius:50%;background:var(--b-ambar)}.apagado .mins i{background:var(--b-gris)}.mins i.no,.apagado .mins i.no{background:none;border:1.8px solid var(--b-gris)}.mins.barra{display:block;height:10px;border-radius:5px;background:var(--linea)}.mins.barra i{display:block;width:auto;height:100%;border-radius:5px}
+#nodoc>.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fnodo{margin-top:4px}.fnodo .fl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.fnodo .nota,.fmin .nota{margin-top:9px}.ahora{margin-top:10px;font-weight:500}
+.campo{display:block;margin-top:14px}.campo span{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-bottom:6px}.campo input{width:100%;border:1.5px solid var(--linea);background:var(--fondo);border-radius:13px;padding:12px 14px;font-size:17px;min-height:52px}
+.fmin .fl{display:flex;gap:8px;align-items:stretch}.fmin input{flex:1;min-width:0}.fnodo .boton,.fmin .boton{flex:none;width:auto;margin-top:0;line-height:inherit}.fmin .boton{font-size:16px}
+.tab{width:100%;border-collapse:collapse;font-size:15px;word-spacing:0}.tab td,.tab th{padding:7px 0;text-align:right;vertical-align:top}.tab td+td,.tab th+th{padding-left:10px}.tab td:first-child,.tab th:first-child{text-align:left}.tab th{font-weight:500;font-size:14px;color:var(--sub)}
+/* Lo que se abre en Minería: en pantalla ancha va en la columna de la derecha */
+#nodod:not(:empty){margin-top:26px;border-top:1px solid var(--linea)}#fmin[hidden]+#nodod{margin-top:0}
+/* El aviso de instalar lo pone app/app.js; acá sólo se le da el aire y la letra de la página */
+aside.ka-aviso{margin:14px auto 22px!important;width:calc(100% - 48px);padding:12px 16px!important;background:var(--capa)!important;box-shadow:none!important;font-size:15px}
+/* La entrada de la app instalada dibuja al ser con estas tintas */
+.k-pj{position:absolute;visibility:hidden;pointer-events:none;white-space:pre}.k-arte{font-family:"Kataribe Mono",ui-monospace,monospace}
+.pie button{text-align:left}
+/* El bichito se apaga mientras pasa por encima de algo que se lee */
+.capa-b>*{transition:opacity .12s}.capa-b.cruza>*{opacity:0}
+/* La hoja de ajustes y la versión en texto */
+.hoja .arr .ico{color:inherit}.hoja .idi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hoja .idi button{border:1.5px solid var(--linea);background:none;border-radius:12px;min-height:48px;font-weight:600;padding:4px}.hoja .idi button[aria-pressed=true]{border-color:var(--tinta);background:var(--capa)}
+.hoja .nota,.hoja .pill{margin-top:10px}.hoja .fl{display:flex;flex-wrap:wrap;gap:0 8px}
+#texto pre span{display:block;min-height:1.6em}#texto pre .s{padding-left:28px;text-indent:-14px}#texto pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}
+/* Sin programa: se ve la copia grabada; con programa, la página. Nunca las dos */
+html.js #sin,html:not(.js) #lienzo{display:none}
+.sinp{max-width:608px;margin:0 auto;padding:12px 24px 40px}.sinp .dos{gap:0;margin-top:26px}.sinp h2{margin-bottom:6px}.sinp .fila+.nota{margin-top:12px}.sinp .usd,.sinp .hoy{margin-top:8px}.sincurva{display:block;width:100%;height:120px;margin:14px 0 6px;color:var(--gris)}
+.sint{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sint th{font-weight:500;color:var(--gris);font-size:14px}.sint th,.sint td{text-align:right;padding:9px 0 9px 8px;border-top:1px solid var(--linea)}.sint th{border:0}.sint th:first-child,.sint td:first-child{text-align:left;padding-left:0}
+.sinp footer a{display:inline-block;padding:8px 2px}
+@media (max-width:600px){.montos tr[aria-current=true] td:first-child::before{inset:0 -6px}}
+@media (max-width:380px){.mins{gap:6px}.mins i{width:13px;height:13px}}
+@media (max-width:350px){.mins i{width:11.5px;height:11.5px}.recibo .fila{gap:0 10px;font-size:15px}.sinp{padding-left:18px;padding-right:18px}.sint{font-size:14px}.sint th,.sint td{padding-left:4px}.sint th{font-size:13px}}
+@media (min-width:1000px){
+ html{scroll-padding-top:82px}#temas a{align-items:baseline;gap:9px}
+ .tema{margin-top:64px;scroll-margin-top:92px}#mercado,.primero-nodo #mineria{margin-top:0}.primero-nodo #mercado{margin-top:64px}.primero-nodo #mineria .dos>:nth-child(2){padding-top:20px}
+ .banda{margin:0 0 26px}.par>.bl{margin-top:0}#red #redf{margin-top:-13px}
+ /* El mercado: la columna de la izquierda sigue debajo de la curva mientras la de la derecha termina la tabla; las dos maneras ocupan la fila entera */
+ #mercado{display:grid;grid-template-columns:minmax(0,1fr) 348px;grid-template-rows:auto 1fr;column-gap:64px}#mercado>.dos,#mercado>.par:not([hidden]){display:contents}#hero{grid-area:1/1}#cambiar{grid-area:1/2/span 2}
+ #mhoy{grid-area:2/1;align-self:start;margin-top:44px;display:grid;grid-template-columns:180px minmax(0,1fr);column-gap:32px;grid-template-rows:auto 1fr}#mhoyc{display:contents}#mhoy>.titulo,#mhoy .dicho{grid-column:1}#mhoy .dicho{align-self:start}#mhoy .lista{grid-area:1/2/span 2;margin-top:-13px}#mhoyc>.habla{grid-column:1/-1}
+ #mercado #directo{grid-area:3/1/auto/-1;margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 348px;column-gap:64px}#directoc{display:contents}#directo>.titulo,#directo .barras{grid-column:1}#directo .lee{grid-area:1/2/span 2;margin-top:0}
+ #usd{display:inline-block;margin-right:18px}#mercado #dia{vertical-align:middle;margin-top:0}
+ .habla .tx{text-wrap:balance}.mins i{width:18px;height:18px}.mins{gap:10px 11px}
+ .sinp{max-width:1120px;padding:30px 48px 60px}.sinp .dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px}
+}

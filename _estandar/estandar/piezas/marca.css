@@ -1,0 +1,33 @@
+/* marca.css — colores, letra y elementos sueltos. Va primero en toda página. No se cambia un valor acá para una sola página.
+   Tema: <html data-theme="light|dark"> manda; sin ese atributo, el del equipo. */
+@font-face{font-family:"Instrument Sans";src:url(letra/instrument-sans-latin-standard-normal.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(letra/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Kataribe Marca";src:url(../../ser/letra/kataribe-marca.woff2) format("woff2")}
+@font-face{font-family:"Kataribe Mono";src:url(../../ser/letra/kataribe-mono.woff2) format("woff2")}
+
+:root{color-scheme:light;
+ --fondo:#fff;--capa:#F3F6F4;--linea:#DFE5E1;        /* papel · recuadro o elegido · renglones y bordes */
+ --tinta:#101614;--sub:#54605A;                      /* lo que se lee · rótulos y lo que no es de ahora */
+ --mas:#0A6B51;--masfondo:#E3F1EB;                   /* subió, bien */
+ --menos:#AE3F2B;--menosfondo:#FAECE8;               /* bajó, mal */
+ --ambar:#B9801C;--b-ambar:#B9801C;--b-gris:#5d5f66; /* atención, foco y nudos (nunca letra chica) · nudo lleno · nudo hueco */
+ --boton:#101614;--botontxt:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--fondo:#0D1311;--capa:#161E1B;--linea:#28332E;--tinta:#EEF3F0;--sub:#A3B0AA;--mas:#53C9A0;--masfondo:#13302A;--menos:#F0907A;--menosfondo:#2E1C18;--ambar:#E6B450;--b-ambar:#e6b655;--b-gris:#a5a39c;--boton:#EEF3F0;--botontxt:#0D1311}}
+:root[data-theme="dark"]{color-scheme:dark;--fondo:#0D1311;--capa:#161E1B;--linea:#28332E;--tinta:#EEF3F0;--sub:#A3B0AA;--mas:#53C9A0;--masfondo:#13302A;--menos:#F0907A;--menosfondo:#2E1C18;--ambar:#E6B450;--b-ambar:#e6b655;--b-gris:#a5a39c;--boton:#EEF3F0;--botontxt:#0D1311}
+
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding:12px 0 96px}
+html,body{overflow-x:clip}
+body{position:relative;background:var(--fondo);color:var(--tinta);font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums;word-spacing:.09em;padding-bottom:28px}
+body:lang(ja),button:lang(ja){font-family:"Instrument Sans","Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+body:lang(zh),button:lang(zh){font-family:"Instrument Sans","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;word-spacing:inherit}button{cursor:pointer}a{color:inherit}
+a,button,input,label,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
+h1{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2,h3{font-size:17px;font-weight:600;line-height:1.3}
+.sub{color:var(--sub)}.nota{color:var(--sub);font-size:14px;line-height:1.45}h1+.nota{margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:16px;top:-80px;z-index:60;background:var(--boton);color:var(--botontxt);padding:12px 16px;border-radius:12px;font-weight:600}.saltar:focus{top:8px}
+@media (min-width:1000px){body{font-size:17px;padding-bottom:0}h1{font-size:38px}html{scroll-padding:24px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

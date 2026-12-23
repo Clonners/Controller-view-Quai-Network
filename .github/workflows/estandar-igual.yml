@@ -13,3 +13,4 @@ jobs:
         with:
           node-version: 20
       - run: node _estandar/estandar-igual.mjs
+      - run: node _panel/armar.mjs --comprobar
