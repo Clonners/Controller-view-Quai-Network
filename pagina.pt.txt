@@ -1,56 +1,47 @@
-╭┬─┬─┬─┬╮
- │ │ ● │   語  り  部
- ● │   │
-   ●   ●
+Kataribe Dashboard · 語り部
+https://panel.kataribe.org
 
-────┬────────●──────────────────────────────────────────────────────────────────
-╭───┴───╮     1 Qi vale 134,99 Quai no mercado: 9,8% a
-│  ● ●  │     menos do que há um dia.
-╰┬─┬─┬─┬╯
- ● ● ● ○
+1 Qi vale no mercado: 135,42 Quai
+─────────────────────────────────
+  Em dólares        ≈ 0,657 USD
+  Em um dia         subiu 1,2 %
+  Em 7 dias         subiu 2,5 %
+  O mais alto       137,62 Quai
+  O mais baixo      131,63 Quai
+  Última troca há   4 h
 
+Se você vender Qi agora
+───────────────────────
+  1 Qi              135,01 Quai   custo 0,30 %
+  10 Qi           1.349,72 Quai   custo 0,33 %
+  100 Qi         13.456,92 Quai   custo 0,63 %
+  1.000 Qi      130.669,86 Quai   custo 3,51 %
+  10.000 Qi   1.013.129,14 Quai   custo 25,19 %
 
+O mercado: parado
+─────────────────
+  Trocas em um dia          9
+  Qi trocados em um dia     648 Qi
+  Custo menor que 1 % até   212 Qi
+  Fundo em WQI              29.969 WQI
+  Fundo em Quai             4.058.559 Quai
 
-╔═ 1 Qi vale no mercado ═══════════════╗ ┌─ O mercado ─────────────────────────┐
-║ 1 3 4 , 9 9   Q u a i                ║ │ t r a n q u i l o                   │
-║                                      ║ │                                     │
-║ em dólares ············· ≈ 0,872 USD ║ │ trocas em um dia ··············· 28 │
-║ em um dia ················ caiu 9,8% ║ │ Qi trocados em um dia ···· 2.587 Qi │
-║ em 7 dias ··············· caiu 23,2% ║ │ custo menor que 1 % até ···· 214 Qi │
-║ última troca há ············ 3 horas ║ │ fundo em WQI ··········· 30.195 WQI │
-╚══════════════════════════════════════╝ │ fundo em Quai ······ 4.076.094 Quai │
-                                         └─────────────────────────────────────┘
-┌─ Como se moveu ──────────────────────┐
-│ o mais alto ············ 175,71 Quai │ ┌─ Direto com a rede ─────────────────┐
-│ ─────────────────╮                   │ │ por 1 Qi                            │
-│                  ╰────╮              │ │ a rede ················ 154,36 Quai │
-│                       ╰──╮           │ │ o mercado ············· 134,99 Quai │
-│                          ╰─────╮     │ │ A rede dá mais: o mercado paga      │
-│                                │     │ │ 12,5% a menos que a rede.           │
-│                                ╰──── │ │ A rede faz você esperar duas        │
-│ o mais baixo ··········· 132,30 Quai │ │ semanas e aplica descontos. No      │
-│ há 7 dias                      agora │ │ mercado a troca é na hora.          │
-└──────────────────────────────────────┘ └─────────────────────────────────────┘
+Quem paga mais por 1 Qi?
+────────────────────────
+  A rede      120,13 Quai
+  O mercado   135,42 Quai
+  Direto com a rede, 1 Qi dá 120,13 Quai antes de descontos, mas faz
+  você esperar duas semanas. O mercado paga 12,7 % a mais que a rede.
 
-┌─ Calculadora ────────────────────────┐ ┌─ A rede ────────────────────────────┐
-│ A calculadora funciona com a página  │ │ a n d a   b e m                     │
-│ completa. Abaixo estão os valores    │ │                                     │
-│ mais comuns.                         │ │ último bloco há ········ 7 segundos │
-└──────────────────────────────────────┘ │ um bloco a cada ······ 4,8 segundos │
-                                         └─────────────────────────────────────┘
-┌─ Se você vender Qi agora ────────────┐
-│     Qi       recebe Quai       custo │ ┌─ Mineração: nó da Kataribe ─────────┐
-│      1            134,58       0,30% │ │ Esta cópia gravada não consulta     │
-│     10          1.345,43       0,33% │ │ nenhum nó. Na página ao vivo você   │
-│    100         13.414,45       0,63% │ │ pode escrever o endereço do seu.    │
-│  1.000        130.285,53       3,49% │ └─────────────────────────────────────┘
-│ 10.000      1.011.792,87      25,05% │
-└──────────────────────────────────────┘
+A rede: anda bem
+────────────────
+  Último bloco há   7 s
+  Um bloco a cada   6,7 s
 
-────────────────────────────────────────────────────────────────────────────────
-Versão sem o programa: dados reais gravados em 12 nov 2026, 04:45 UTC. Com o
-programa ativo, são lidos ao vivo.
+Mineração: nó da Kataribe
+─────────────────────────
+  Esta cópia gravada não consulta nenhum nó. Na página ao vivo você pode
+  escrever o endereço do seu.
 
-╭──────────────────────╮
-│ esta página em texto │
-╰──────────────────────╯
+Versão sem o programa: dados reais gravados em 23 dez 2026, 06:10 UTC.
+Com o programa ativo, são lidos ao vivo.
