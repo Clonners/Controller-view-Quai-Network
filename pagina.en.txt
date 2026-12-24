@@ -1,6 +1,9 @@
 Kataribe Dashboard · 語り部
 https://panel.kataribe.org
 
+Version without the program: real data recorded on 23 Dec 2026, 06:10
+UTC. With the program on, it is read live.
+
 1 Qi on the market is worth: 135.42 Quai
 ────────────────────────────────────────
   In dollars             ≈ 0.657 USD
@@ -18,23 +21,22 @@ If you sell Qi now
   1,000 Qi      130,669.86 Quai   cost 3.51 %
   10,000 Qi   1,013,129.14 Quai   cost 25.19 %
 
-The market: quiet
-─────────────────
+The market is calm. There were 9 trades in the last day.
+────────────────────────────────────────────────────────
   Trades in a day        9
   Qi traded in a day     648 Qi
   Cost under 1 % up to   212 Qi
   Pool, in WQI           29,969 WQI
   Pool, in Quai          4,058,559 Quai
 
-Who pays more for 1 Qi?
-───────────────────────
+The market pays 12.7 % more than the network. And right away: the network makes you wait two weeks.
+────────────────────────────────────────────────────────────────────────
   The network   120.13 Quai
   The market    135.42 Quai
-  Straight with the network, 1 Qi gives 120.13 Quai before discounts,
-  but you wait two weeks. The market pays 12.7 % more than the network.
+  The network’s price is before its discounts.
 
-The network: running well
-─────────────────────────
+The network is running well. A block comes out every 6.7 s.
+───────────────────────────────────────────────────────────
   Since the last block   7 s
   A block every          6.7 s
 
@@ -42,6 +44,3 @@ Mining: Kataribe node
 ─────────────────────
   This recorded copy does not ask any node. On the live page you can
   type the address of yours.
-
-Version without the program: real data recorded on 23 Dec 2026, 06:10
-UTC. With the program on, it is read live.

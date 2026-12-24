@@ -1,7 +1,7 @@
 // red-y-mineria.mjs — qué muestran «La red» y «Minería» en cada caso. Sin dependencias: node _panel/pruebas/red-y-mineria.mjs
 // Corre las piezas de verdad (lecturas, textos, ayudas y panel) con un documento mínimo, un reloj propio y una red inventada:
 // ni pide nada afuera ni espera. Con otra carpeta como argumento prueba esa copia de la página.
-import assert from 'node:assert/strict';import{abre,IDIOMAS,INICIO}from'./mundo.mjs';
+import assert from 'node:assert/strict';import{abre,llano,IDIOMAS,INICIO}from'./mundo.mjs';
 
 const casos=[],caso=(n,f)=>casos.push([n,f]),SEP=14; // un nudo y su borde ocupan 7 a cada lado
 const enBorde=q=>{const u=q.hilos().at(-1);assert.ok(u,'no hay hilo');assert.ok(u.b>=q.ancho-2,`el hilo termina en ${u.b} de ${q.ancho}`)};
@@ -18,7 +18,7 @@ for(const[pantalla,ancho]of[[320,284],[390,342],[1280,612]])caso(`bloques muy ju
 caso('dos bloques en el mismo segundo siguen siendo dos',async()=>{const q=await abre({edades:[10,10,30]});separados(q);assert.equal(q.nudos().at(-1).n,2)});
 caso('un bloque recién salido crece sin cambiar de hora',async()=>{const q=await abre({edades:[1,14,20]});const bl=q.p.D.red.bl,fin=q.nudos().at(-1);q.p.crece(bl.at(-2),0);q.p.dibujaTira();const u=q.nudos().at(-1);assert.ok(Math.abs(u.x1-fin.x1)<.2&&u.r<fin.r)});
 caso('red frenada: hasta «ahora» no hay ningún nudo y el dibujo lo dice',async()=>{const q=await abre({edades:[150,158,166]});
- assert.match(q.red(),new RegExp(q.p.T('x.salud.frenada'),'i'));enBorde(q);assert.equal(q.nudos().length,0);assert.ok(q.clase('frenada'));const h=q.hilos().filter(h=>h.b-h.a>0);assert.ok(h.every(x=>x.puntos),'queda hilo lleno sin bloques')});
+ assert.match(q.red(),new RegExp(q.p.T('t.red.frenada')));enBorde(q);assert.equal(q.nudos().length,0);assert.ok(q.clase('frenada'));const h=q.hilos().filter(h=>h.b-h.a>0);assert.ok(h.every(x=>x.puntos),'queda hilo lleno sin bloques')});
 caso('red frenada en pantalla ancha: el hueco se ve y los viejos no parecen de ahora',async()=>{const q=await abre({edades:[114,120,127],ancho:760,pantalla:1280});
  assert.ok(q.clase('frenada'));assert.ok(q.nudos().length>0);horas(q);assert.ok(q.nudos().at(-1).x1<q.ancho-600);enBorde(q)});
 caso('sin datos: sin nudos, sin hora y con su frase',async()=>{const q=await abre({red:'cae',seg:60});
@@ -28,11 +28,11 @@ caso('cargando: sin nudos y sin decir que anda',async()=>{const q=await abre({re
 for(const idioma of IDIOMAS)caso(`sin mineros (${idioma}): la frase en lugar de los ceros`,async()=>{const q=await abre({min:'sin',idioma}),{T,n}=q.p,h=q.arriba();
  assert.ok(h.includes(T('n.sinmin'))&&h.includes(T('x.min.espera')),h);assert.ok(!h.includes(T('x.min.noleo')));for(const k of['e.pool.hash','e.pool.blocks','e.pool.val'])assert.ok(!h.toLowerCase().includes(`<span>${T(k)}</span>`.toLowerCase()),k);assert.ok(!/<b[^>]*>0/.test(h))});
 caso('con mineros: los números de siempre',async()=>{const q=await abre(),h=q.arriba();
- assert.ok(h.includes(q.p.T('n.demin',{a:'7',b:'9'})));assert.match(h,/4,21/);assert.match(h,/>23</);assert.ok(!h.includes(q.p.T('x.min.espera')));assert.equal(h.match(/<i><\/i>/g).length,7)});
-const noVacio=q=>{const h=q.min();for(const k of['n.sinmin','x.min.espera'])assert.ok(!h.includes(q.p.T(k)),k);assert.ok(!/<b[^>]*>0/.test(h),'muestra un cero');return h};
-caso('minería que no se pudo leer nunca: lo dice, no dice «nadie»',async()=>{const q=await abre({min:'no',seg:60});assert.ok(noVacio(q).includes(q.p.T('x.nodo.no')))});
-caso('el nodo contesta pero no dice cuántos mineros hay: no es «nadie»',async()=>{const q=await abre({min:'mudo'});assert.ok(noVacio(q).includes(q.p.T('x.min.noleo')))});
-caso('leyó cero y después dejó de contestar: ya no dice «nadie»',async()=>{const q=await abre({min:'cayo'});assert.ok(q.arriba().includes(q.p.T('n.sinmin')));await q.hasta(INICIO+40e3);assert.equal(q.p.D.nodo.kata.est,'viejo');assert.ok(noVacio(q).includes(q.p.T('x.min.noleo')))});
+ assert.ok(h.includes('Hay 7 de 9 mineros conectados.'));assert.match(h,/4,21/);assert.match(h,/>23</);assert.ok(!h.includes(q.p.T('x.min.espera')));assert.equal(h.match(/<i><\/i>/g).length,7)});
+const noVacio=q=>{const h=q.min();for(const k of['n.sinmin','x.min.espera'])assert.ok(!h.includes(q.p.T(k)),k);assert.ok(!/<b[^>]*>0/.test(h),'muestra un cero');return llano(h)};
+caso('minería que no se pudo leer nunca: lo dice, no dice «nadie»',async()=>{const q=await abre({min:'no',seg:60});assert.ok(noVacio(q).includes(llano(q.p.T('x.nodo.no'))))});
+caso('el nodo contesta pero no dice cuántos mineros hay: no es «nadie»',async()=>{const q=await abre({min:'mudo'});assert.ok(noVacio(q).includes(llano(q.p.T('x.min.noleo'))))});
+caso('leyó cero y después dejó de contestar: ya no dice «nadie»',async()=>{const q=await abre({min:'cayo'});assert.ok(q.arriba().includes(q.p.T('n.sinmin')));await q.hasta(INICIO+40e3);assert.equal(q.p.D.nodo.kata.est,'viejo');assert.ok(noVacio(q).includes(llano(q.p.T('x.min.noleo'))))});
 caso('las frases nuevas están en los seis idiomas, y ninguna repetida',async()=>{const v={};for(const l of IDIOMAS){const q=await abre({idioma:l,red:'carga',seg:0});for(const k of['n.sinmin','x.min.espera','x.min.noleo'])(v[k]??=new Set).add(q.p.T(k))}for(const[k,s]of Object.entries(v))assert.equal(s.size,6,k)});
 
 let mal=0;for(const[n,f]of casos)try{await f();console.log('bien  '+n)}catch(e){mal++;console.log('MAL   '+n+'\n      '+String(e.message).split('\n')[0].slice(0,300))}

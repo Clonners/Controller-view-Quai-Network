@@ -1,6 +1,9 @@
 Kataribe Dashboard · 語り部
 https://panel.kataribe.org
 
+Versão sem o programa: dados reais gravados em 23 dez 2026, 06:10 UTC.
+Com o programa ativo, são lidos ao vivo.
+
 1 Qi vale no mercado: 135,42 Quai
 ─────────────────────────────────
   Em dólares        ≈ 0,657 USD
@@ -18,23 +21,22 @@ Se você vender Qi agora
   1.000 Qi      130.669,86 Quai   custo 3,51 %
   10.000 Qi   1.013.129,14 Quai   custo 25,19 %
 
-O mercado: parado
-─────────────────
+O mercado está tranquilo. Houve 9 trocas no último dia.
+───────────────────────────────────────────────────────
   Trocas em um dia          9
   Qi trocados em um dia     648 Qi
   Custo menor que 1 % até   212 Qi
   Fundo em WQI              29.969 WQI
   Fundo em Quai             4.058.559 Quai
 
-Quem paga mais por 1 Qi?
-────────────────────────
+O mercado paga 12,7 % a mais que a rede. E na hora: a rede faz você esperar duas semanas.
+────────────────────────────────────────────────────────────────────────
   A rede      120,13 Quai
   O mercado   135,42 Quai
-  Direto com a rede, 1 Qi dá 120,13 Quai antes de descontos, mas faz
-  você esperar duas semanas. O mercado paga 12,7 % a mais que a rede.
+  O preço da rede é antes dos descontos dela.
 
-A rede: anda bem
-────────────────
+A rede anda bem. Sai um bloco a cada 6,7 s.
+───────────────────────────────────────────
   Último bloco há   7 s
   Um bloco a cada   6,7 s
 
@@ -42,6 +44,3 @@ Mineração: nó da Kataribe
 ─────────────────────────
   Esta cópia gravada não consulta nenhum nó. Na página ao vivo você pode
   escrever o endereço do seu.
-
-Versão sem o programa: dados reais gravados em 23 dez 2026, 06:10 UTC.
-Com o programa ativo, são lidos ao vivo.

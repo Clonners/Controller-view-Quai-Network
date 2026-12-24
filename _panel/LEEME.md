@@ -20,9 +20,10 @@ No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes
 | `pagina/voz.js`, `pagina/voces.json` | la voz grabada y su índice |
 | `pagina/{memoria,ayudas,app,arranque}.js` | lo que recuerda el aparato, las ayudas, la app instalada y el arranque |
 | `estatica.mjs`, `muestra.json` | la página sin programa y los textos planos |
-| `pruebas/cambio-y-filas.mjs` | la línea de cambio bajo el precio, las filas que se tocan enteras, lo que va en Ajustes y que la página dé una sola respuesta sin lectura; se corre igual |
+| `pruebas/cambio-y-filas.mjs` | la línea de cambio bajo el precio, las filas que se tocan enteras, lo que va en Ajustes que el bichito calle si nadie le habló y que la página dé una sola respuesta sin lectura; se corre igual |
 | `pruebas/mundo.mjs` | el documento mínimo y la red inventada que usan las pruebas |
 | `pruebas/red-y-mineria.mjs` | qué muestran «La red» y «Minería» con datos, sin datos, con la red frenada y sin mineros; se corre con `node`, sin instalar nada |
+| `pruebas/titulos.mjs` | la noticia que abre cada bloque: que diga lo mismo que las filas y que el bichito, y que no afirme nada sin lectura |
 
 ## Lo que viene del estándar de la marca: no se cambia acá
 
