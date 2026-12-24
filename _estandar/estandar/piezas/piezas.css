@@ -17,6 +17,9 @@
 .abajo{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--fondo);border-top:1px solid var(--linea);padding:7px 8px calc(9px + env(safe-area-inset-bottom))}
 .abajo a{flex:1 1 0;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;border-radius:12px;padding:6px 3px;font-size:13px;font-weight:500;line-height:1.25;color:var(--sub)}
 .abajo a[aria-current]{background:var(--capa);color:var(--tinta)}.abajo b{font-size:17px;font-weight:600;color:var(--tinta);white-space:nowrap;letter-spacing:-.01em}.abajo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.abajo a[aria-current] svg{color:var(--mas)}
+/* Con .cuelga (sólo el Panel), «estás acá» es un nudo colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra */
+.cuelga a{position:relative}.cuelga b{color:var(--sub)}.cuelga a[aria-current]{background:none}.cuelga a[aria-current] b{color:var(--tinta)}
+.cuelga a[aria-current]::before{content:"";position:absolute;top:-13px;left:calc(50% - 5.5px);width:11px;height:11px;border-radius:50%;background:var(--b-ambar);box-shadow:0 0 0 3px var(--fondo);forced-color-adjust:none}
 
 /* ── Números. Uno solo grande por pantalla ── */
 .num{font-size:58px;line-height:1;font-weight:600;letter-spacing:-.045em;font-stretch:92%;word-spacing:0;width:fit-content;max-width:100%;white-space:nowrap}
@@ -40,7 +43,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 
 /* ── Botones, elecciones y campos ── */
 .boton{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--boton);color:var(--botontxt);font-weight:600;font-size:17px;line-height:1.25;padding:15px 18px;margin-top:20px;text-align:center;text-decoration:none}.boton.claro{border:1.5px solid var(--linea);background:none;color:var(--tinta)}.boton:disabled{background:var(--capa);color:var(--sub);cursor:default}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px solid var(--linea);background:var(--fondo);border-radius:99px;padding:9px 16px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}.pill:disabled{border-style:dashed;color:var(--sub);cursor:default}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px solid var(--linea);background:var(--fondo);border-radius:99px;padding:9px 16px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}.pill:disabled{background:var(--capa);color:var(--sub);font-weight:500;cursor:default}
 .acs{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 /* elegir entre dos o tres: del ancho de sus palabras, pegado a la izquierda y a lo que cambia */
 .seg{display:flex;width:fit-content;max-width:100%;background:var(--capa);border-radius:13px;padding:3px;margin-top:14px}.graf+.seg{margin-top:8px}.seg button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:none;padding:8px clamp(8px,3.6vw,16px);font-size:15px;line-height:1.2;font-weight:500;color:var(--sub)}
@@ -48,6 +51,8 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 .cam{margin-top:14px}.cam label{display:block;color:var(--sub);font-weight:600;font-size:14px}.cam input,.cam select,.cam textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 14px;border:1.5px solid color-mix(in srgb,var(--sub) 55%,var(--linea));border-radius:13px;background:var(--fondo);font-size:17px;font-weight:500}.cam input[aria-invalid=true]{border-color:var(--menos)}.cam .err{margin-top:6px}
 .err{color:var(--menos);font-weight:500;margin-top:12px}
 .monto{display:flex;align-items:baseline;gap:9px;border-bottom:2px solid var(--tinta);padding:12px 0 6px;margin-top:6px;cursor:text}.monto input{flex:1;width:100%;min-width:0;border:0;border-radius:0;background:none;outline:none;padding:0;font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.04em;word-spacing:0}.monto b{font-size:20px;font-weight:500;color:var(--sub)}.monto:focus-within{border-color:var(--ambar);box-shadow:0 2px 0 var(--ambar)}
+/* Caja de monto: nombre arriba, número grande, moneda a la derecha. Es un label: tocar cualquier parte lleva al campo. Vacía muestra un 0 gris y fino */
+.caja{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;margin-top:12px;padding:12px 18px 11px;border:1.5px solid color-mix(in srgb,var(--sub) 55%,var(--linea));border-radius:18px;background:var(--fondo);cursor:text}.caja span{grid-column:1/-1;color:var(--sub);font-size:15px;font-weight:500}.caja input{width:100%;min-width:0;border:0;border-radius:0;background:none;outline:none;padding:0;color:var(--tinta);font-size:38px;line-height:1.25;font-weight:600;letter-spacing:-.035em;word-spacing:0}.caja input::placeholder{color:var(--sub);font-weight:400;opacity:1}.caja b{font-size:20px;font-weight:500;color:var(--sub)}.caja:has([aria-invalid=true]){border-color:var(--menos)}.caja:focus-within{border-color:var(--ambar);box-shadow:0 0 0 1.5px var(--ambar)}.caja+.err,.caja+.nota{margin-top:7px}
 
 /* ── Recuadros: cada uno para una sola cosa ── */
 .recibo{background:var(--capa);border-radius:18px;padding:15px 18px 5px;margin-top:14px}.recibo .g{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.03em;word-spacing:0;overflow-wrap:anywhere;width:fit-content}.recibo .g small{font-size:18px;font-weight:500;color:var(--sub);letter-spacing:0}.recibo .fila{padding:10px 0;gap:10px;flex-wrap:wrap}.recibo .fila b{margin-left:auto}.recibo .fila:last-child{border:0}
@@ -79,6 +84,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
  .pag{max-width:1120px;padding:36px 48px 60px}.dos{grid-template-columns:minmax(0,1fr) 348px;gap:64px;align-items:start}.dos>.bl{margin-top:0}
  .cab{position:sticky;top:0;z-index:7;background:var(--fondo);max-width:none;padding:10px max(48px,calc((100vw - 1120px)/2 + 48px));border-bottom:1px solid var(--linea);min-height:66px}
  .con-barra{padding-bottom:0}.abajo{position:static;border:0;padding:0;gap:6px;background:none}.abajo a{flex:none;flex-direction:row-reverse;gap:9px;padding:10px 16px;min-height:44px;font-size:15px}.abajo b{font-size:16px}.abajo a:has(svg){flex-direction:row}
+ .cuelga{align-self:stretch;margin:-10px 0}.cuelga a:focus-visible{outline-offset:-5px}.cuelga a[aria-current]::before{top:auto;bottom:-6px}
  /* Portal: con body.con-costado, la misma .cab es un menú al costado de 236 px, con «Tu cuenta» (.der) al pie */
  .con-costado{padding-left:236px}.con-costado .cab{position:fixed;inset:0 auto 0 0;width:236px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;border:0;border-right:1px solid var(--linea);padding:28px 18px;background:var(--capa)}
  .con-costado .logo{margin:0 12px 30px}.con-costado .logo svg,.con-costado .logo img{width:36px;height:36px}.con-costado .logo b{font-size:32px}

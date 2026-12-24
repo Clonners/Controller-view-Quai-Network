@@ -11,7 +11,7 @@ export const llano=h=>h.replace(/<[^>]+>/g,'').replace(/[\s\u00a0]+/g,'');
 export async function abre({edades=[3,14,20,31,40,46,58,66,75,82],red='ok',min='con',historia=null,ancho=342,pantalla=390,idioma='es',seg=3,entrada=false,recuerdo=null}={}){
  let ya=INICIO,cola=[],id=0;const s0=INICIO/1e3,ed=[...edades];while(ed.length<40)ed.push(ed.at(-1)+7);
  const tras=(f,ms=0)=>{cola.push({id:++id,t:ya+ms,f});return id},corta=i=>{cola=cola.filter(q=>q.id!==i)};
- const el=()=>{const c=new Set,o={dataset:{},childNodes:[],style:{},value:'',textContent:'',hidden:false,attrs:{},addEventListener(){},setAttribute(k,v){o.attrs[k]=String(v)},getAttribute:k=>o.attrs[k]??null,removeAttribute(k){delete o.attrs[k]},hasAttribute:k=>k in o.attrs,
+ const el=()=>{const c=new Set,o={dataset:{},childNodes:[],style:{},value:'',textContent:'',hidden:false,attrs:{},oye:{},addEventListener(t,f){(o.oye[t]??=[]).push(f)},after(x){o.sigue=x},setAttribute(k,v){o.attrs[k]=String(v)},getAttribute:k=>o.attrs[k]??null,removeAttribute(k){delete o.attrs[k]},hasAttribute:k=>k in o.attrs,
   replaceChildren(...h){o.childNodes=h},showModal(){},close(){},contains:()=>false,closest:()=>null,getBoundingClientRect:()=>({top:0,bottom:0,left:0,right:0}),querySelector:()=>null,querySelectorAll:()=>[],classList:{add:x=>c.add(x),remove:x=>c.delete(x),contains:x=>c.has(x),toggle:(x,v=!c.has(x))=>{v?c.add(x):c.delete(x);return v}}};return o};
  const hechos={},busca=s=>s==='dialog[open]'?null:hechos[s]??=el(),svg=el(),rot=[el(),el()],tira=busca('#tira');Object.assign(tira,{clientWidth:ancho,querySelector:s=>s==='svg'&&tira.innerHTML?svg:null,querySelectorAll:()=>rot});
  const oye={},dichos=[],doc={hidden:false,documentElement:el(),activeElement:null,addEventListener(t,f){(oye[t]??=[]).push(f)},getElementById:i=>busca('#'+i),querySelector:busca,querySelectorAll:()=>[],createElement:()=>({set innerHTML(h){this.content={childNodes:[{nodeType:1,nodeName:'P'+ ++id,dataset:{},html:h}]}}})};
@@ -32,8 +32,8 @@ export async function abre({edades=[3,14,20,31,40,46,58,66,75,82],red='ok',min='
  const hasta=async t=>{for(;;){await suelta();cola.sort((a,b)=>a.t-b.t||a.id-b.id);if(!cola.length||cola[0].t>t)break;const q=cola.shift();ya=Math.max(ya,q.t);q.f()}ya=t;p.L.alDia();p.fresca();p.pinta()};
  if(!entrada)p.L.arranca();await hasta(INICIO+seg*1e3);
  const num=(s,k)=>+(new RegExp(`\\b${k}="([^"]+)"`).exec(s)||[])[1];
- return{p,hasta,oye,dichos,html:s=>busca(s)._h??busca(s).innerHTML??'',get ya(){return ya},ancho,
+ return{p,hasta,oye,dichos,busca,toca(s,t='click',e={}){for(const f of busca(s).oye[t]||[])f({target:busca(s),preventDefault(){},...e})},html:s=>busca(s)._h??busca(s).innerHTML??'',get ya(){return ya},ancho,
   // cada nudo del dibujo: de dónde a dónde llega y cuántos bloques dice que son
   nudos(){const h=svg.innerHTML||'';return[...h.matchAll(/<(circle|rect)([^>]*)\/>(?:<text[^>]*>×(\d+)<\/text>)?/g)].map(([,q,a,c])=>{const r=q==='circle'?num(a,'r'):num(a,'rx');return{r,x0:q==='circle'?num(a,'cx'):num(a,'x')+r,x1:q==='circle'?num(a,'cx'):num(a,'x')+num(a,'width')-r,n:+(c||1)}}).sort((a,b)=>a.x0-b.x0)},
   hilos(){return[...(svg.innerHTML||'').matchAll(/<path class="([^"]+)" d="M([\d.-]+) [\d.]+H([\d.-]+)"/g)].map(([,c,a,b])=>({puntos:/\be\b/.test(c),a:+a,b:+b}))},
-  rotulos:()=>rot.map(e=>e.textContent),clase:c=>tira.classList.contains(c),voz:()=>tira.attrs['aria-label'],red:()=>busca('#redd')._h||'',titulo:s=>busca(s)._h||'',min:()=>(busca('#tmin')._h||'')+(busca('#nodod')._h||'')+(busca('#nodoc')._h||''),arriba:()=>(busca('#tmin')._h||'')+(busca('#nodoc')._h||'')}}
+  rotulos:()=>rot.map(e=>e.textContent),clase:c=>tira.classList.contains(c),voz:()=>tira.attrs['aria-label'],red:()=>busca('#redd')._h||'',titulo:s=>busca(s)._h||'',min:()=>(busca('#tmin')._h||'')+(busca('#nodoc')._h||''),arriba:()=>(busca('#tmin')._h||'')+(busca('#nodoc')._h||'')}}

@@ -29,8 +29,9 @@ El mercado está tranquilo. Hubo 9 cambios en el último día.
   Fondo en WQI              29.969 WQI
   Fondo en Quai             4.058.559 Quai
 
-El mercado paga 12,7 % más que la red. Y al momento: la red te hace esperar dos semanas.
-────────────────────────────────────────────────────────────────────────
+El mercado paga 12,7 % más que la red. Y te lo da al momento; la red te
+hace esperar dos semanas.
+───────────────────────────────────────────────────────────────────────
   La red       120,13 Quai
   El mercado   135,42 Quai
   El precio de la red es antes de sus descuentos.

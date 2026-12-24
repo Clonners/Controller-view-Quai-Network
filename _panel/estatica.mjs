@@ -30,7 +30,7 @@ export function decir(l,m){
 const ancho=s=>[...s].reduce((a,c)=>a+(/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/.test(c)?2:1),0),llena=(s,w)=>s+' '.repeat(Math.max(0,w-ancho(s)));
 const parte=(s,w,l)=>{const o=[];let r='';for(const x of/ja|zh/.test(l)?s.match(/[A-Za-z0-9.,:%\u00a0/…-]+|[^][。、，！？：」）]*/gu):s.split(/(?<= )/)){if(r&&ancho((r+x).trimEnd())>w){o.push(r.trimEnd());r=x.trimStart()}else r+=x}if(r.trim())o.push(r.trimEnd());return o};
 export function plano(l,m){const d=decir(l,m),o=['Kataribe Dashboard · 語り部','https://panel.kataribe.org','',...parte(d.aviso,72,l),''];
- for(const b of d.bloques){o.push(b.t,'─'.repeat(Math.min(72,ancho(b.t))));const w=Math.max(0,...b.f.map(x=>ancho(x[0]))),w2=Math.max(0,...b.f.map(x=>ancho(x[1])));for(const x of b.f){const v=x[2]?' '.repeat(w2-ancho(x[1]))+x[1]+'   '+x[2]:x[1];o.push('  '+llena(x[0],w)+'   '+v)}for(const p of b.p||[])o.push(...parte(p,70,l).map(y=>'  '+y));o.push('')}
+ for(const b of d.bloques){const tt=parte(b.t,72,l);o.push(...tt,'─'.repeat(Math.max(...tt.map(ancho))));const w=Math.max(0,...b.f.map(x=>ancho(x[0]))),w2=Math.max(0,...b.f.map(x=>ancho(x[1])));for(const x of b.f){const v=x[2]?' '.repeat(w2-ancho(x[1]))+x[1]+'   '+x[2]:x[1];o.push('  '+llena(x[0],w)+'   '+v)}for(const p of b.p||[])o.push(...parte(p,70,l).map(y=>'  '+y));o.push('')}
  return o.join('\n').trimEnd().replace(/\u00a0/g,' ')+'\n'}
 // ——— La página sin programa: la misma cara, sin nada que tocar salvo los enlaces
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
