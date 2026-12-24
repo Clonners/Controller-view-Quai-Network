@@ -12,9 +12,9 @@ B.nace();
 const _entro=AHORA();let _entrada=B.chico||E.mia||document.hidden?'':PRIMERA?'hola':D.visita?'volviste':'red';
 const _luego=(ms,f)=>setTimeout(()=>!document.hidden&&libre()&&f(),QUIETO?0:ms);
 function entrada(){if(!_entrada)return;if(AHORA()-_entro>2e4){_entrada='';return}
- if(_entrada==='hola'){if(!vivo('dex'))return;_entrada='';_luego(900,()=>{B.hace('saludo');avisa(T('h.hola'),{acc:[[T('b.mas'),()=>cuentaTema('precio')],achica()]})});return}
- if(_entrada==='volviste'){if(!vivo('dex')||mercado().sin||E.trazo<1||!G._g)return;_entrada='';if(!libre())return;const k=G._g.kt(D.visita.t),x=P()/D.visita.p-1,dice=()=>libre()&&di({k:'volviste',t:T('f.precio.'+signo(x,'mas','menos','igual'),V()),tras:sitio(),acc:[[T('b.mas'),()=>cuentaTema('semana')],achica()]});QUIETO?dice():recorre(k,1.6,dice);return}
- if(!vivo('red'))return;_entrada='';if(/^(lenta|frenada)$/.test(red().salud))_luego(900,()=>cuentaTema('red',{det:null}))}
+ if(_entrada==='hola'){if(!vivo('dex'))return;_entrada='';_luego(900,()=>{B.hace('saludo');avisa(T('h.hola'),{sigue:()=>cuentaTema('precio'),solo:1})});return}
+ if(_entrada==='volviste'){if(!vivo('dex')||mercado().sin||E.trazo<1||!G._g)return;_entrada='';if(!libre())return;const k=G._g.kt(D.visita.t),x=P()/D.visita.p-1,dice=()=>libre()&&di({k:'volviste',t:T('f.precio.'+signo(x,'mas','menos','igual'),V()),tras:sitio(),sigue:()=>cuentaTema('semana'),solo:1});QUIETO?dice():recorre(k,1.6,dice);return}
+ if(!vivo('red'))return;_entrada='';if(/^(lenta|frenada)$/.test(red().salud))_luego(900,()=>cuentaTema('red',{det:null,solo:1}))}
 // La línea de la semana se dibuja una sola vez, cuando llega la historia; después sólo se corre
 let _trazada=false;
 function llegoHistoria(){if(mercado()?.sin||_trazada){E.trazo=1;Curva.en||grafico();return}_trazada=true;if(QUIETO){E.trazo=1;grafico();return}E.trazo=0;grafico();B.anima(.7,k=>{E.trazo=k<1?B.suave(k):1;grafico()},()=>{E.trazo=1;grafico();entrada()})}

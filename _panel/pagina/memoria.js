@@ -22,3 +22,4 @@ const luzPuesta=()=>({light:'claro',dark:'oscuro'})[RAIZ.dataset.theme]||'';
 const alumbra=v=>{if(v)RAIZ.dataset.theme=v==='oscuro'?'dark':'light';else delete RAIZ.dataset.theme;for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=(v?v==='oscuro':/dark/.test(m.media))?'#0D1311':'#FFFFFF'};
 {const q=SOLO.get('tema');alumbra(/^(claro|oscuro)$/.test(q)?q:LUZ())}
 X.chico=!!MEM.pagina.chico;X.alEncoger=v=>{MEM.pagina.chico=v?1:0;guarda()};
+X.voz=!!MEM.pagina.voz;X.alVoz=v=>{MEM.pagina.voz=v?1:0;guarda()};

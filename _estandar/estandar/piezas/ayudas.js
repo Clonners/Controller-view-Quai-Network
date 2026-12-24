@@ -43,9 +43,9 @@ function sinc(v,nu){const a=[...v.childNodes].filter(e=>!propio(e)),b=[...nu.chi
   for(const t of[...e.attributes])if(!q.hasAttribute(t.name)&&!/^(open|aria-expanded)$/.test(t.name)&&!(t.name==='class'&&/\ben\b|apunta/.test(t.value)))e.removeAttribute(t.name);
   sinc(e,q)})}
 S.pon=(s,h)=>{const e=typeof s==='string'?S.$(s):s;if(!e||e._h===h)return;e._h=h;const t=document.createElement('template');t.innerHTML=h;sinc(e,t.content)};
-// Trozos de HTML que se repiten. x = clave del número: se toca y el bichito lo explica
+// Trozos de HTML que se repiten. x = clave del número: se toca la fila entera y el bichito lo explica
 S.tocable=x=>x?` data-x="${x}" tabindex="0" role="button"`:'';
-S.fila=(l,v,x)=>`<div class="fila"${S.tocable(x)}><span>${l}</span><b${x?' class="x"':''}>${v}</b></div>`;
+S.fila=(l,v,x)=>`<div class="fila"${S.tocable(x)}><span>${l}</span><b>${v}</b></div>`;
 // Renglón que lleva a otra pantalla (a, href) o que abre una hoja (dialogo=1: suma aria-haspopup). v puede ser un .chap
 S.abre=(l,v,href,dialogo)=>`<a class="fila" href="${esc(href)}"${dialogo?' aria-haspopup="dialog"':''}><span>${l}</span>${v?`<b>${v}</b>`:''}</a>`;
 // Renglón de una fuente que no contestó: lo dice en su lugar
@@ -54,10 +54,10 @@ S.hueso=t=>`<span class="hueso" aria-hidden="true">${t}</span>`;
 S.sello=leido=>`<span class="sello">${esc(T('n.leido',{x:S.dur(Date.now()-leido)}))}</span>`;
 S.det=(fuente,leido)=>`<i class="k${leido==null?' hueco':''}"></i>${esc(fuente)}${leido==null?'':' · '+esc(T('n.leido',{x:S.dur(Date.now()-leido)}))}`;
 // Cambio: menos de 0,1 % es «casi igual» y no lleva triángulo
-S.cambio=(d,tras='',x)=>{const q=Math.abs(d)<.001;return `<span class="hoy${q?' quieta':d<0?' baja':''}"${S.tocable(x)}>${q?`<span class="x">${esc(T('x.igual'))}</span>`:`<span class="tri" aria-hidden="true">${d<0?'▼':'▲'}</span><span class="sr">${esc(T(d<0?'x.bajo':'x.subio'))} </span><span class="x">${S.pct(d)}</span>`}${tras?`<span>${esc(tras)}</span>`:''}</span>`};
+S.cambio=(d,tras='',x)=>{const q=Math.abs(d)<.001;return `<span class="hoy${q?' quieta':d<0?' baja':''}"${S.tocable(x)}>${q?`<span>${esc(T('x.igual'))}</span>`:`<span class="tri" aria-hidden="true">${d<0?'▼':'▲'}</span><span class="sr">${esc(T(d<0?'x.bajo':'x.subio'))} </span><span>${S.pct(d)}</span>`}${tras?`<span>${esc(tras)}</span>`:''}</span>`};
 // Ventana: <dialog class="hoja">. Se cierra con su cruz (data-cierra), con Escape o tocando afuera
 S.hoja=d=>{if(!d._l){d._l=1;d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-cierra]'))d.close()})}d.showModal()};
-// Una elección entre pocas (.seg o .rango)
+// Una elección entre pocas (.seg)
 S.elige=(g,f)=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.$$('button',g).forEach(q=>q.setAttribute('aria-pressed',q===b));f(b)});
 // La luz elegida se recuerda en 'mm-theme', la misma clave del Portal instalado. Marca.luces($('#luz')) arma el selector de Ajustes
 const g=S.guarda('mm-theme'),sabe=/^(light|dark)$/.test(g);const pinta=()=>S.luz(document.documentElement.dataset.theme||(sabe?g:null));pinta();

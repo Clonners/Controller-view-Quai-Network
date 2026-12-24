@@ -11,8 +11,6 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 .primero-nodo #mineria{order:-1;margin-top:10px}.primero-nodo #mercado{margin-top:38px}
 .par{display:grid;grid-template-columns:minmax(0,1fr);margin-top:38px}.par>:first-child{margin-top:0}#nodoc>.dicho{margin-top:16px}#nodoc>.dicho+.nota{margin-top:10px}
 .ante{gap:4px 14px}.ante .sello{color:var(--sub)}@media (max-width:374px){.ante{gap:2px 6px}.ante h2{font-size:14px}.ante .edad{font-size:13px;word-spacing:0}}@media (max-width:340px){.ante{flex-direction:column}}
-/* Los puntos van sólo debajo del número o del estado (.x), no de la unidad: con la regla del estándar saldrían dos veces */
-.num[data-x]:not(.x),.dicho[data-x]{text-decoration:none}
 .usd{position:relative}.usd::after{content:"";position:absolute;inset:-5px 0}
 .hueso{width:calc(var(--n)*.5em);max-width:100%}.hueso::before{content:'0'}
 /* La curva: el precio salta sólo cuando alguien cambia; por eso va en escalones, no en una línea suave. La guía une el rótulo con su punto */
