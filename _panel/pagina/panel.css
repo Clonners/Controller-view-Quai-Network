@@ -9,7 +9,7 @@
 main{display:flex;flex-direction:column}
 section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{margin-top:10px}.tema:focus{outline:none}
 .primero-nodo #mineria{order:-1;margin-top:10px}.primero-nodo #mercado{margin-top:38px}
-.par{display:grid;grid-template-columns:minmax(0,1fr);margin-top:38px}.par>:first-child{margin-top:0}#nodoc>.dicho{margin-top:16px}
+.par{display:grid;grid-template-columns:minmax(0,1fr);margin-top:38px}.par>:first-child{margin-top:0}#nodoc>.dicho{margin-top:16px}#nodoc>.dicho+.nota{margin-top:10px}
 .ante{gap:4px 14px}.ante .sello{color:var(--sub)}@media (max-width:374px){.ante{gap:2px 6px}.ante h2{font-size:14px}.ante .edad{font-size:13px;word-spacing:0}}@media (max-width:340px){.ante{flex-direction:column}}
 /* Los puntos van sólo debajo del número o del estado (.x), no de la unidad: con la regla del estándar saldrían dos veces */
 .num[data-x]:not(.x),.dicho[data-x]{text-decoration:none}
@@ -28,8 +28,8 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 .barras{margin-top:16px;display:grid;gap:14px}.barras .r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.barras .r1 b{font-weight:600;white-space:nowrap}.barras i{display:block;height:10px;margin-top:7px;border-radius:0 4px 4px 0;background:var(--tinta)}.barras .red i{background:var(--b-ambar)}.barras .sin i{background:var(--linea)}
 .lee{margin-top:15px}.lee>:first-child{font-weight:500}.lee .nota{margin-top:6px}
 /* La tira de bloques */
-.tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira circle{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}
-#red #redf{margin-top:14px}.tira .pt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:2px}.apagado .tira circle{fill:var(--fondo);stroke:var(--b-gris);stroke-width:1.6}
+.tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira rect{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}
+#red #redf{margin-top:14px}.tira .pt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:2px}.tira text{fill:var(--sub);font-size:13px;text-anchor:middle}.tira.vacia .h{stroke:var(--b-gris);opacity:.45}.tira.frenada rect,.apagado .tira rect{fill:var(--fondo);stroke:var(--b-gris);stroke-width:1.6}
 /* Mineros: un nudo por minero */
 .mins{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 8px}.mins i{width:14px;height:14px;border-radius:50%;background:var(--b-ambar)}.apagado .mins i{background:var(--b-gris)}.mins i.no,.apagado .mins i.no{background:none;border:1.8px solid var(--b-gris)}.mins.barra{display:block;height:10px;border-radius:5px;background:var(--linea)}.mins.barra i{display:block;width:auto;height:100%;border-radius:5px}
 #nodoc>.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fnodo{margin-top:4px}.fnodo .fl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.fnodo .nota,.fmin .nota{margin-top:9px}.ahora{margin-top:10px;font-weight:500}

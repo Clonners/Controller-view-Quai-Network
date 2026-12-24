@@ -20,6 +20,7 @@ No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes
 | `pagina/voz.js`, `pagina/voces.json` | la voz grabada y su índice |
 | `pagina/{memoria,ayudas,app,arranque}.js` | lo que recuerda el aparato, las ayudas, la app instalada y el arranque |
 | `estatica.mjs`, `muestra.json` | la página sin programa y los textos planos |
+| `pruebas/red-y-mineria.mjs` | qué muestran «La red» y «Minería» con datos, sin datos, con la red frenada y sin mineros; se corre con `node`, sin instalar nada |
 
 ## Lo que viene del estándar de la marca: no se cambia acá
 
