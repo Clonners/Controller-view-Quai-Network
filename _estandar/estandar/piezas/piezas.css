@@ -23,12 +23,16 @@
 .num small{font-size:28px;font-weight:500;color:var(--sub);letter-spacing:-.02em}.num i{font-style:normal;font-size:20px;font-weight:500;color:var(--sub);margin-left:7px;letter-spacing:0}
 .usd{color:var(--sub);width:fit-content;margin-top:8px}
 .dicho{font-size:27px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin-top:4px;width:fit-content;text-wrap:balance}
+/* título de bloque: la noticia en tinta y el resto en gris, del mismo tamaño: <h2 class="dice">La noticia. <span>El resto.</span></h2>. Sin el dato no va: queda un h2 con el nombre */
+.dice{max-width:21em;margin-bottom:6px;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.022em;text-wrap:pretty}.dice span{color:var(--sub);font-weight:500}.dice.chica{font-size:22px;line-height:1.25}
 .que{font-size:25px;line-height:1.18;font-weight:600;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
 .hoy{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin-top:12px;background:var(--masfondo);color:var(--mas);font-weight:600;border-radius:99px;padding:7px 14px 7px 11px;border:0;position:relative}.hoy::after{content:"";position:absolute;inset:-5px 0}
 .hoy.baja{background:var(--menosfondo);color:var(--menos)}.hoy.quieta{background:var(--capa);color:var(--sub);padding-left:14px}.tri{font-size:.78em;line-height:1}
 
 /* ── Renglones, estados y listas ── */
 .fila{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--linea)}.fila>span{flex:1 1 auto;min-width:0}.fila>b{font-weight:600;white-space:nowrap;text-align:right}.fila small{display:block;font-size:14px;color:var(--sub);font-weight:400;white-space:normal}
+/* la doble: el nombre, chico, arriba; el valor, debajo. Para valores que son palabras y no entran al lado */
+.fila.doble>span>small:first-child{font-size:15px;margin:0 0 1px}.fila.doble>span>b{font-weight:600}
 a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fila::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .chap{display:inline-flex;flex:none;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.chap::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--mas)}.chap.esp::before{background:var(--b-ambar)}.chap.mal::before{background:var(--menos)}.chap.nd::before{background:var(--fondo);border:2px solid var(--b-gris)}
 .fila:has(>.med){flex-wrap:wrap}.fila>.med{flex:0 0 100%;margin-top:0}.med{display:block;height:8px;margin-top:9px;border-radius:5px;background:var(--linea);overflow:hidden}.med svg{display:block;width:100%;height:100%}.med rect{fill:var(--mas)}
@@ -56,7 +60,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 /* ── Estados: cargando, dato viejo ── */
 .hueso{display:inline-block;border-radius:7px;background:var(--linea);color:transparent!important;user-select:none;line-height:.86;vertical-align:baseline;text-decoration:none!important;animation:hueso 1.5s ease-in-out infinite alternate}.hueso *{color:transparent!important}@keyframes hueso{to{opacity:.5}}
 .sello{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--tinta);font-weight:500}.sello::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--b-ambar)}
-.apagado .valor,.apagado .fila>b{color:var(--sub)}.apagado .hoy{background:var(--capa);color:var(--sub)}
+.apagado .valor,.apagado .dice,.apagado .fila b{color:var(--sub)}.apagado .hoy{background:var(--capa);color:var(--sub)}
 .lat{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--b-ambar);margin-right:6px;vertical-align:1px}.lat.hueco{background:none;box-shadow:inset 0 0 0 1.8px var(--b-gris)}
 
 /* ── La curva: ocupa de borde a borde en el celular ── */
@@ -80,6 +84,6 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
  .con-costado .logo{margin:0 12px 30px}.con-costado .logo svg,.con-costado .logo img{width:36px;height:36px}.con-costado .logo b{font-size:32px}
  .con-costado .abajo{flex-direction:column;gap:4px}.con-costado .abajo a,.con-costado .der .ico{display:flex;justify-content:flex-start;gap:13px;font-size:17px;font-weight:500;padding:13px 14px;height:auto;min-height:50px;text-align:left}
  .con-costado .der{margin:auto 0 0;flex-direction:column}.con-costado .cab a[aria-current]{background:var(--fondo);color:var(--tinta)}
- .num{font-size:92px}.num small{font-size:42px}.num i{font-size:28px;margin-left:10px}.dicho{font-size:34px}.ante h2{font-size:18px}
+ .num{font-size:92px}.num small{font-size:42px}.num i{font-size:28px;margin-left:10px}.dicho{font-size:34px}.dice:not(.chica){font-size:34px;line-height:1.16;letter-spacing:-.026em;max-width:19em}.ante h2{font-size:18px}
  .boton{max-width:420px}.graf{margin:18px 0 0}.hoja{margin:auto;border-radius:22px}
 }

@@ -45,11 +45,13 @@ function sinc(v,nu){const a=[...v.childNodes].filter(e=>!propio(e)),b=[...nu.chi
 S.pon=(s,h)=>{const e=typeof s==='string'?S.$(s):s;if(!e||e._h===h)return;e._h=h;const t=document.createElement('template');t.innerHTML=h;sinc(e,t.content)};
 // Trozos de HTML que se repiten. x = clave del número: se toca la fila entera y el bichito lo explica
 S.tocable=x=>x?` data-x="${x}" tabindex="0" role="button"`:'';
+// título de bloque en dos tonos, adentro de un h2.dice; cargando, los dos en barras grises
+S.dice=(noticia,resto,lee)=>lee?S.hueso(noticia+' '+resto):`${noticia} <span>${resto}</span>`;
 S.fila=(l,v,x)=>`<div class="fila"${S.tocable(x)}><span>${l}</span><b>${v}</b></div>`;
 // Renglón que lleva a otra pantalla (a, href) o que abre una hoja (dialogo=1: suma aria-haspopup). v puede ser un .chap
 S.abre=(l,v,href,dialogo)=>`<a class="fila" href="${esc(href)}"${dialogo?' aria-haspopup="dialog"':''}><span>${l}</span>${v?`<b>${v}</b>`:''}</a>`;
 // Renglón de una fuente que no contestó: lo dice en su lugar
-S.falto=l=>S.fila(`${l}<small>${esc(T('x.no'))}</small>`,esc(T('x.sin')));
+S.falto=l=>S.fila(`${l}<small>${esc(T('x.no'))}</small>`,esc(T('x.sin'))).replace('>',' data-falto>');
 S.hueso=t=>`<span class="hueso" aria-hidden="true">${t}</span>`;
 S.sello=leido=>`<span class="sello">${esc(T('n.leido',{x:S.dur(Date.now()-leido)}))}</span>`;
 S.det=(fuente,leido)=>`<i class="k${leido==null?' hueco':''}"></i>${esc(fuente)}${leido==null?'':' · '+esc(T('n.leido',{x:S.dur(Date.now()-leido)}))}`;
