@@ -74,9 +74,9 @@ h2,h3{font-size:17px;font-weight:600;line-height:1.3}
 .abajo{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--fondo);border-top:1px solid var(--linea);padding:7px 8px calc(9px + env(safe-area-inset-bottom))}
 .abajo a{flex:1 1 0;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;border-radius:12px;padding:6px 3px;font-size:13px;font-weight:500;line-height:1.25;color:var(--sub)}
 .abajo a[aria-current]{background:var(--capa);color:var(--tinta)}.abajo b{font-size:17px;font-weight:600;color:var(--tinta);white-space:nowrap;letter-spacing:-.01em}.abajo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.abajo a[aria-current] svg{color:var(--mas)}
-/* Con .cuelga (sólo el Panel), «estás acá» es un nudo colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra */
+/* Con .cuelga (sólo el Panel), «estás acá» es un nudo en tinta colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra, y es el ámbar. Con «Red» elegida quedan casi pegados: del mismo color se confundían */
 .cuelga a{position:relative}.cuelga b{color:var(--sub)}.cuelga a[aria-current]{background:none}.cuelga a[aria-current] b{color:var(--tinta)}
-.cuelga a[aria-current]::before{content:"";position:absolute;top:-13px;left:calc(50% - 5.5px);width:11px;height:11px;border-radius:50%;background:var(--b-ambar);box-shadow:0 0 0 3px var(--fondo);forced-color-adjust:none}
+.cuelga a[aria-current]::before{content:"";position:absolute;top:-13px;left:calc(50% - 5.5px);width:11px;height:11px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 3px var(--fondo);forced-color-adjust:none}
 
 /* ── Números. Uno solo grande por pantalla ── */
 .num{font-size:58px;line-height:1;font-weight:600;letter-spacing:-.045em;font-stretch:92%;word-spacing:0;width:fit-content;max-width:100%;white-space:nowrap}
@@ -207,6 +207,8 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 .sale{--toque:var(--fondo);padding:12px 18px 11px;border:1.5px solid transparent;border-radius:18px;background:var(--capa)}.sale .sub{font-size:15px;color:var(--sub)}
 .sale .g{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:38px;line-height:1.25;font-weight:600;letter-spacing:-.035em;margin:0}.sale .g>span{min-width:0;white-space:nowrap}.sale .g small{font-size:.6em;font-weight:500;letter-spacing:-.02em;color:var(--sub)}.sale .g b{flex:none;font-size:20px;font-weight:500;letter-spacing:0;color:var(--sub)}.sale .g.larga>span{font-size:28px;line-height:47.5px}
 .cuenta{padding:8px 0 0}.cuenta p{margin:8px 0 0}
+/* Si el nombre y el número no entran juntos, el número baja entero al renglón de abajo, a la derecha */
+.cuenta .fila{flex-wrap:wrap;row-gap:0}.cuenta .fila b{margin-left:auto}
 /* Cinco montos que se tocan: el alto de cada columna es lo que cuesta, desde cero */
 .montos{margin-top:26px}.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .cols button{display:flex;flex-direction:column;height:148px;min-width:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:center}
@@ -217,7 +219,7 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 .cols [aria-pressed=true] i{background:var(--tinta)}.cols [aria-pressed=true] em,.cols [aria-pressed=true] b{color:var(--tinta);font-weight:600}
 @media (hover:hover){.cols button:hover i{background:var(--sub)}.cols [aria-pressed=true]:hover i{background:var(--tinta)}}
 /* Dos maneras: dos barras desde cero */
-.barras{margin-top:16px;display:grid;gap:14px}.barras .r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.barras .r1 b{font-weight:600;white-space:nowrap}.barras i{display:block;height:10px;margin-top:7px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--sub) 38%,var(--fondo))}.barras .gana i{background:var(--tinta)}.barras .sin i{background:var(--linea)}
+.barras{margin-top:16px;display:grid;gap:14px}.barras .r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.barras .r1 b{font-weight:600;white-space:nowrap}.barras i{display:block;height:10px;margin-top:7px;border-radius:0 4px 4px 0;background:var(--tinta)}.barras .red i{background:var(--b-ambar)}.barras .sin i{background:var(--linea)}
 .lee{margin-top:15px}.apagado .barras i{background:var(--b-gris)}.apagado .barras b{color:var(--sub)}
 /* La tira de bloques */
 .tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira rect{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}
@@ -870,7 +872,7 @@ function calcula(){const e=D.dex.est,i=$('#cant'),de=E.dir==='qi',f=de?quai:qi,x
  pon('#recibo',e==='no'?`<p>${esc(T('x.calc.red'))}</p>`:filas.map(([k,v])=>fila(esc(M(T('e.calc.'+k))),v)).join(''));
  // Cinco montos, cinco columnas desde cero: el alto es el costo. Tocar una carga ese monto; lo que se recibe lo dice también su nombre
  const tb=e==='ok'||e==='viejo'?MONTOS.map(v=>cuenta(v,'qi')):null,mx=tb&&Math.max(...tb.map(c=>c.costo));
- pon('#montos',`<h3>${esc(T('x.montos'))}</h3><div class="cols" role="group" aria-label="${esc(T('_caja.montos'))}">${MONTOS.map((v,k)=>{const q=tb&&tb[k],p=q&&pct(q.costo,2);return`<button type="button" data-m="${v}" aria-pressed="${!!tb&&de&&E.x===v}" aria-label="${esc(qi(v)+(q?`: ${T('m.recibis')} ${quai(q.q)}, ${T('e.v.costo')} ${p}`:''))}"><span class="pz"><em>${q?p:hueso(4)}</em><i style="height:${q?(q.costo/mx*100).toFixed(1):0}%"></i></span><b>${k?n(v):qi(v)}</b></button>`}).join('')}</div>`)}
+ pon('#montos',`<h3>${esc(T('x.montos'))}</h3><div class="cols" role="group" aria-label="${esc(T('x.montos'))}">${MONTOS.map((v,k)=>{const q=tb&&tb[k],p=q&&pct(q.costo,2);return`<button type="button" data-m="${v}" aria-pressed="${!!tb&&de&&E.x===v}" aria-label="${esc(qi(v)+(q?`: ${T('m.recibis')} ${quai(q.q)}, ${T('e.v.costo')} ${p}`:''))}"><span class="pz"><em>${q?p:hueso(4)}</em><i style="height:${q?(q.costo/mx*100).toFixed(1):0}%"></i></span><b>${k?n(v):qi(v)}</b></button>`}).join('')}</div>`)}
 // ——— El mercado hoy y las dos maneras
 // ——— Los títulos: cada bloque abre con su noticia, en dos tonos (h2.dice del estándar). Salen de los mismos datos y límites que las filas de abajo y el
 // bichito, y los usan la página y la página en texto. [noticia, resto] · 'lee': todavía no hay nada que decir · null: un formulario, va sólo el nombre
@@ -887,7 +889,7 @@ function titular(s,k,nombre,x){const t=NOTICIA[k](),no=T(nombre),e=$(s);e.classL
 function hoyMercado(){const e=D.dex.est;if(e==='no')return;const m=e==='lee'?null:mercado(),f=(l,v,x)=>fila(esc(M(T(l))),m?v():hueso(8),m&&x),nh=m&&(m.sin||m.n24==null),h=(l,v)=>nh?fila(esc(M(T(l))),D.dex.h==='lee'?hueso(8):esc(T('c.no'))):f(l,v,'movida');
  muda('#mhoy',D.dex);muda('#directo',D.dex.est==='viejo'?D.dex:D.red);titular('#tmer','mercado','_caja.mercado','movida');titular('#tman','maneras','n.maneras','directo');
  pon('#mhoyc','<div class="lista"><div class="tres">'+h('e.dex.n24',()=>n(m.n24))+h('e.dex.vol24',()=>qi(m.vol,0))+f('x.hondo',()=>qi(hastaQi(m.hondo),0),'costo')+`</div><details class="mas2"><summary>${esc(M(T('x.mas.ver')))}</summary><div class="dentro">`+f('e.dex.fondo.qi',()=>n(D.dex.r0)+N+'WQI','fondo')+f('e.dex.fondo.quai',()=>quai(D.dex.r1,0),'fondo')+'</div></details></div>');
- const ok=m&&hay('red')&&D.red.qiQuai>0,p=ok&&conRed(),mx=ok&&Math.max(m.p,D.red.qiQuai),b=(c,l,v,x)=>`<div class="${c}${ok?v===mx?' gana':'':' sin'}"><div class="r1"${ok?tocable(x):''}><span>${esc(M(T(l)))}</span><b>${ok?quai(v):hueso(11)}</b></div><i style="width:${ok?(v/mx*100).toFixed(1):40}%"></i></div>`;
+ const ok=m&&hay('red')&&D.red.qiQuai>0,p=ok&&conRed(),mx=ok&&Math.max(m.p,D.red.qiQuai),b=(c,l,v,x)=>`<div class="${c}${ok?'':' sin'}"><div class="r1"${ok?tocable(x):''}><span>${esc(M(T(l)))}</span><b>${ok?quai(v):hueso(11)}</b></div><i style="width:${ok?(v/mx*100).toFixed(1):40}%"></i></div>`;
  pon('#directoc',`<div class="barras">${b('red','_caja.red',D.red.qiQuai,'directo')}${b('mer','_caja.mercado',ok&&m.p,'precio')}</div><div class="lee">`+`<p>${esc(T('t.man.nota'))}</p></div>`)}
 // ——— La red: cada nudo es un bloque, en su hora; lo que separa dos nudos es el tiempo que pasó. El borde derecho es «ahora».
 const tira=$('#tira');let corre=null;
