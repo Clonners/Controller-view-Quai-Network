@@ -15,3 +15,4 @@ jobs:
       - run: node _estandar/estandar-igual.mjs
       - run: node _panel/armar.mjs --comprobar
       - run: node _panel/pruebas/red-y-mineria.mjs
+      - run: node _panel/pruebas/cambio-y-filas.mjs

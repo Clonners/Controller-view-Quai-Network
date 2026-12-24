@@ -26,4 +26,4 @@ function sinc(v,nu){const a=[...v.childNodes].filter(e=>!_propio(e)),b=[...nu.ch
   for(const t of[...e.attributes])if(!q.hasAttribute(t.name)&&!/^(open|aria-expanded)$/.test(t.name)&&!(t.name==='class'&&/\ben\b|apunta/.test(t.value)))e.removeAttribute(t.name);
   sinc(e,q)})}
 const pon=(s,h)=>{const e=typeof s==='string'?$(s):s;if(e._h===h)return;e._h=h;const t=document.createElement('template');t.innerHTML=h;sinc(e,t.content)};
-const tocable=x=>x?` data-x="${x}" tabindex="0" role="button"`:'',fila=(l,v,x)=>`<div class="fila"${tocable(x)}><span>${l}</span><b${x?' class="x"':''}>${v}</b></div>`,hueso=(n,c='')=>`<span class="hueso ${c}" style="--n:${n}" aria-hidden="true"></span>`;
+const tocable=x=>x?` data-x="${x}" tabindex="0" role="button"`:'',fila=(l,v,x)=>`<div class="fila"${tocable(x)}><span>${l}</span><b>${v}</b></div>`,hueso=(n,c='')=>`<span class="hueso ${c}" style="--n:${n}" aria-hidden="true"></span>`;

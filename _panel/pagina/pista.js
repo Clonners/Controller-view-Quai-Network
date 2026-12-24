@@ -1,4 +1,4 @@
-// pista.js — que se note que al bichito se lo puede tocar. Una palabra chica con el mismo punteado de los números que se tocan; se va para siempre la primera vez que lo tocás.
+// pista.js — que se note que al bichito se lo puede tocar. Una palabra chica; se va para siempre la primera vez que lo tocás.
 if(!MEM.pagina.tocado){const p=document.createElement('span');p.id='tocame';p.textContent=T('b.toca');p.setAttribute('aria-hidden','true');p.hidden=true;B.capa.append(p);let q=0,n=0,ult='',lug=null;
  // sólo se escribe en un hueco: si pisaría un texto o un botón, no se muestra
  const libre=(x,y,w,h)=>{
