@@ -17,3 +17,4 @@ jobs:
       - run: node _panel/pruebas/red-y-mineria.mjs
       - run: node _panel/pruebas/cambio-y-filas.mjs
       - run: node _panel/pruebas/titulos.mjs
+      - run: node _panel/pruebas/cajas-y-orden.mjs

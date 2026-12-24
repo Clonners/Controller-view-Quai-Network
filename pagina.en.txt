@@ -29,8 +29,9 @@ The market is calm. There were 9 trades in the last day.
   Pool, in WQI           29,969 WQI
   Pool, in Quai          4,058,559 Quai
 
-The market pays 12.7 % more than the network. And right away: the network makes you wait two weeks.
-────────────────────────────────────────────────────────────────────────
+The market pays 12.7 % more than the network. And right away: the
+network makes you wait two weeks.
+─────────────────────────────────────────────────────────────────
   The network   120.13 Quai
   The market    135.42 Quai
   The network’s price is before its discounts.
