@@ -5,6 +5,8 @@
 .bl{margin-top:34px;min-width:0}.dos>:first-child{margin-top:0}.dos{display:grid;grid-template-columns:minmax(0,1fr)}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:608px;margin:0 auto;padding:10px 24px 2px}
 .cab .der{display:flex;gap:6px;margin-right:-10px}.ico{border:0;background:none;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--sub);padding:0 8px;text-decoration:none}
+/* Luz y parlante: dibujo solo, con su nombre en aria-label. El estado también se ve sin color: la luna llena, la raya sobre el parlante */
+.ico[aria-pressed] svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ico[aria-pressed=true]{color:var(--tinta)}#luz[aria-pressed=true] path{fill:currentColor}.ico[aria-pressed=true] .calla,.ico[aria-pressed=false] .suena{display:none}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.logo img,.logo svg{width:30px;height:30px;flex:none;overflow:visible}
 /* El logo, el bichito con carita: cada capa en el color del tema (color-scheme). Los mismos renglones que paquete/marca.css */
 .km-logo-svg .km-tinta { fill: currentColor; }
@@ -23,7 +25,7 @@
 .abajo{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--fondo);border-top:1px solid var(--linea);padding:7px 8px calc(9px + env(safe-area-inset-bottom))}
 .abajo a{flex:1 1 0;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;border-radius:12px;padding:6px 3px;font-size:13px;font-weight:500;line-height:1.25;color:var(--sub)}
 .abajo a[aria-current]{background:var(--capa);color:var(--tinta)}.abajo b{font-size:17px;font-weight:600;color:var(--tinta);white-space:nowrap;letter-spacing:-.01em}.abajo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.abajo a[aria-current] svg{color:var(--mas)}
-/* Con .cuelga (sólo el Panel), «estás acá» es un nudo en tinta colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra, y es el ámbar. Con «Red» elegida quedan casi pegados: del mismo color se confundían */
+/* Con .cuelga (sólo el Panel), «estás acá» es un nudo en tinta colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra, y lleva el color de esa palabra */
 .cuelga a{position:relative}.cuelga b{color:var(--sub)}.cuelga a[aria-current]{background:none}.cuelga a[aria-current] b{color:var(--tinta)}
 .cuelga a[aria-current]::before{content:"";position:absolute;top:-13px;left:calc(50% - 5.5px);width:11px;height:11px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 3px var(--fondo);forced-color-adjust:none}
 
@@ -43,7 +45,9 @@
 /* la doble: el nombre, chico, arriba; el valor, debajo. Para valores que son palabras y no entran al lado */
 .fila.doble>span>small:first-child{font-size:15px;margin:0 0 1px}.fila.doble>span>b{font-weight:600}
 a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fila::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.chap{display:inline-flex;flex:none;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.chap::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--mas)}.chap.esp::before{background:var(--b-ambar)}.chap.mal::before{background:var(--menos)}.chap.nd::before{background:var(--fondo);border:2px solid var(--b-gris)}
+.chap{display:inline-flex;flex:none;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.chap::before,.lat{width:10px;height:10px;flex:none;border-radius:50%;background:var(--mas)}.chap::before{content:""}
+/* El punto dice lo mismo que la palabra que tiene al lado, en .chap y en .lat: bien, verde · .esp, para mirar, ámbar · .mal, rojo · .nd, sin dato, hueco. Es la única lista de colores del estado */
+.chap.esp::before,.lat.esp{background:var(--b-ambar)}.chap.mal::before,.lat.mal{background:var(--menos)}.chap.nd::before,.lat.nd{background:var(--fondo);border:2px solid var(--b-gris)}
 .fila:has(>.med){flex-wrap:wrap}.fila>.med{flex:0 0 100%;margin-top:0}.med{display:block;height:8px;margin-top:9px;border-radius:5px;background:var(--linea);overflow:hidden}.med svg{display:block;width:100%;height:100%}.med rect{fill:var(--mas)}
 .pn{counter-reset:paso;list-style:none;margin-top:14px;padding:0}.pn>li{counter-increment:paso;position:relative;padding:0 0 18px 44px}.pn>li::before{content:counter(paso);position:absolute;left:0;top:-2px;width:29px;height:29px;border:1.5px solid var(--tinta);border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px}.pn>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:31px;bottom:5px;width:1.5px;background:var(--linea)}
 
@@ -72,7 +76,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 .hueso{display:inline-block;border-radius:7px;background:var(--linea);color:transparent!important;user-select:none;line-height:.86;vertical-align:baseline;text-decoration:none!important;animation:hueso 1.5s ease-in-out infinite alternate}.hueso *{color:transparent!important}@keyframes hueso{to{opacity:.5}}
 .sello{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--tinta);font-weight:500}.sello::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--b-ambar)}
 .apagado .valor,.apagado .dice,.apagado .fila b{color:var(--sub)}.apagado .hoy{background:var(--capa);color:var(--sub)}
-.lat{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--b-ambar);margin-right:6px;vertical-align:1px}.lat.hueco{background:none;box-shadow:inset 0 0 0 1.8px var(--b-gris)}
+.lat{display:inline-block;margin-right:6px;vertical-align:1px}
 
 /* ── La curva: ocupa de borde a borde en el celular ── */
 .graf{margin:14px -24px 0;position:relative;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.graf:focus-visible{outline-offset:-3px}.graf svg{display:block;overflow:visible}

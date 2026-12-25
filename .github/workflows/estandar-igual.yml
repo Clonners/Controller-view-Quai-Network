@@ -21,3 +21,4 @@ jobs:
       - run: node _panel/pruebas/dibujo.mjs
       - run: node _panel/pruebas/arreglos.mjs
       - run: node _panel/pruebas/voz.mjs
+      - run: node _panel/pruebas/curva.mjs

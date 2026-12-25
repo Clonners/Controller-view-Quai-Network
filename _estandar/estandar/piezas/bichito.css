@@ -2,7 +2,9 @@
 .capa-b{position:absolute;inset:0;overflow-x:clip;pointer-events:none;z-index:3}.capa-b.viaja{z-index:-1}.capa-b.fija{position:fixed}.capa-b.arriba{z-index:9}
 .bicho{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;font:20px/1.2 "Kataribe Mono",monospace;letter-spacing:0;word-spacing:0;font-variant-numeric:normal;color:var(--tinta);white-space:pre;pointer-events:none;user-select:none;-webkit-user-select:none}
 .bicho .a{color:var(--b-ambar)}.bicho .g{color:var(--b-gris);background:radial-gradient(circle at 50% 56%,var(--fondo) 3.6px,transparent 4.2px)}.bicho .n{font-weight:700}
-.punto-b{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--b-ambar);border:2.5px solid var(--b-ambar);transform-origin:7px 7px;pointer-events:none}.punto-b.hueco{background:var(--fondo)}
+/* la última pata y la punta de la curva: un trazo y un solo nudo. Mientras se la recorre, el nudo es el punto elegido */
+.hilo-b{position:absolute;left:0;top:0;width:2px;margin-left:-1px;background:var(--tinta);pointer-events:none}.nudo-b{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:50%;background:var(--b-ambar);pointer-events:none}.nudo-b.hueco{background:var(--fondo);border:2px solid var(--b-gris)}.nudo-b.sin{opacity:0}
+.hilo-b[hidden],.nudo-b[hidden]{display:none}.graf.atada .pt.fin{visibility:hidden}.graf .l.fina{stroke-width:1}.graf .pt.hueco{fill:var(--fondo);stroke:var(--b-gris)}
 #ser{position:absolute;left:0;top:0;border:0;padding:0;background:none;z-index:4;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}#ser.fija{position:fixed;z-index:8}.explora #ser{pointer-events:none}
 .habla{overflow:hidden;position:relative;text-align:left}.habla .in{display:grid;grid-template-columns:minmax(0,1fr) 54px;grid-template-areas:"tx si";align-items:center;padding:10px 0 4px}
 .habla .tx{grid-area:tx;padding-right:12px;align-self:center}.habla .sitio{grid-area:si;width:54px;height:72px}.habla .det,.habla .nota{grid-column:1/-1}

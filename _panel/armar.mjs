@@ -17,7 +17,8 @@ const logo=txt(PZ,'logo.svg').trim(),muestra=JSON.parse(txt('_panel/muestra.json
 // La voz: voz-local.js va ANTES de ser.js (deja hablar sólo a las voces que están en el aparato); lo que arma las frases grabadas, después. Viajan adentro
 // de la página: al prender la voz se pide un solo archivo, el banco. Su dirección lleva la huella: si se graba de nuevo, cambia sola
 const ser=n=>txt('_estandar/ser',n+'.js'),GRABADA=['hilo','pixel','habla','voz-grabada'].map(ser).join('\n');
-const PIEZAS=['memoria','ayudas','voz','bichito','panel','borde','lugar','pista','app','arranque','dibujo'].map(n=>pag(n+'.js')).join('\n');
+// La curva es la pieza del estándar, la misma del Portal: marca.js le da los nombres que espera y panel.js, los datos
+const PIEZAS=[...['memoria','ayudas','marca'].map(n=>pag(n+'.js')),txt(PZ,'curva.js'),...['voz','bichito','panel','borde','lugar','pista','app','arranque','dibujo'].map(n=>pag(n+'.js'))].join('\n');
 const html=`<!doctype html>
 <!-- Este archivo lo arma _panel/armar.mjs con las fuentes de _panel/. No se edita a mano. -->
 <html lang="es">

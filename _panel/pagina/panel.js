@@ -1,5 +1,5 @@
 // panel.js — el Panel: deriva todo de D (las lecturas) y escribe sólo lo que cambió. Un solo sentido: lectura → cuenta → página → bichito.
-const E={R:7,sel:null,dir:'qi',cant:'100',trazo:0,seg:1,tseg:0,mia:typeof MEM.pagina.nodo==='string'?MEM.pagina.nodo:'',ve:'kata',min:null,aviso:null,dirNodo:'',pide:''},NORMAL=()=>D.red.normal,HORA=36e5,DIA=864e5; // mia: la dirección de tu nodo, tal como la escribiste · pide: la que se está probando
+const E={R:7,dir:'qi',cant:'100',seg:1,tseg:0,mia:typeof MEM.pagina.nodo==='string'?MEM.pagina.nodo:'',ve:'kata',min:null,aviso:null,dirNodo:'',pide:''},NORMAL=()=>D.red.normal,HORA=36e5,DIA=864e5; // mia: la dirección de tu nodo, tal como la escribiste · pide: la que se está probando
 if(E.mia)E.ve='mio';
 // ——— Cuentas: las hace lecturas.js, las mismas de siempre. Acá sólo pasan de % a partes de uno y de segundos a milisegundos
 let _cu=null,_ct=0,_cr=0;const ctas=()=>{const t=performance.now();if(!_cu||t-_ct>120||_cr!==E.R){_cu=L.cuentas(E.R);_ct=t;_cr=E.R}return _cu},fresca=()=>{_cu=null},parte=v=>v==null?null:v/100,ms=v=>v==null?null:v*1e3;
@@ -45,26 +45,15 @@ function hero(){const e=D.dex.est,no=e==='no';$('#haymercado').hidden=no;$('#sin
  $('#precio').classList.toggle('larga',s.length>7);pon('#precio',`${s.slice(0,-3)}<small>${s.slice(-3)}</small><i>Quai</i>`);$('#usd').hidden=D.usd.est==='no';pon('#usd',m.usd!=null?`≈ ${usd(m.usd)}`:D.usd.est==='no'?'':leo(11));
  const c=$('#dia'),en=c.classList.contains('en');c.className='hoy'+(d>0?'':d<0?' baja':' quieta')+(en?' en':'');pon('#dia',m.sin&&D.dex.h==='lee'?leo(15):m.d==null?`<span>${esc(T('x.falta.'+E.R))}</span>`:cambio(m.d)+`<span>${esc(E.R===1?T('x.undia'):T('x.en',{x:T('n.semana')}))}</span>`)}
 // ——— La curva. Escalones de verdad: el precio sólo cambia cuando alguien cambia Qi.
-const G=$('#graf'),PUNTA={radio:5.8,aire:6,cuerpo:54}; // radio: del punto con la mitad de su borde · aire y cuerpo: el lugar del bichito
-function grafico(){const W=G.clientWidth;if(!W||D.dex.est==='no')return;const esc_=ESC(),ml=esc_?2:innerWidth<=350?18:24,mr=(esc_?14:ml)+(E.mia?0:PUNTA.radio+PUNTA.aire+PUNTA.cuerpo),H=esc_?Math.max(210,G.clientHeight):/* en ancho la hoja de estilo le da el alto: la curva llega hasta donde termina la columna de al lado */Math.max(172,Math.min(222,innerHeight-496)),my=esc_?78:74,mb=26,cola=14,A=W-ml-mr-cola,t1=AHORA(),t0=t1-E.R*DIA,m0=D.dex.est==='lee'?null:mercado(),leyendo=!m0||m0.d==null,m=leyendo?null:m0;
- const pu=leyendo?[[t0,1],[t1,1]]:[[t0,m.ini],...D.dex.hist.filter(h=>h[0]>t0&&h[0]<=t1),[t1,m.p]];const ys=pu.map(p=>p[1]);let lo=Math.min(...ys),hi=Math.max(...ys);if(!leyendo&&E.seg<1){const b=E.de;lo=Math.min(E.lo0,lo)*(1)+0;hi=Math.max(E.hi0,hi)}if(hi-lo<hi*.004){const c=(hi+lo)/2;lo=c*.998;hi=c*1.002}
- const Xt=t=>ml+(t-t0)/(t1-t0)*A,mitad=my+(H-my-mb)*.5,Y=v=>{const y=my+(hi-v)/(hi-lo)*(H-my-mb);return leyendo?mitad:mitad+(y-mitad)*E.trazo};
- // el último escalón sube o baja de a poco: el que mira ve moverse el dato
- const fin=!leyendo&&E.seg<1?E.de+(m.p-E.de)*E.seg:ys.at(-1),val=t=>{let v=pu[0][1];for(const[a,p]of pu){if(a>t)break;v=p}return t>=E.tseg&&E.seg<1&&v===m?.p?fin:v},cam=pu.map(([t,v],i)=>[Xt(t),Y(E.seg<1&&v===m?.p&&t>=E.tseg?fin:v)]);
- // la cola: «ahora» es un tramito y no un filo; así el último cambio se ve como un escalón, con el punto parado en su final
- let d=`M${cam[0][0].toFixed(1)} ${cam[0][1].toFixed(1)}`;for(let i=1;i<cam.length;i++)d+=`H${cam[i][0].toFixed(1)}V${cam[i][1].toFixed(1)}`;const x1=W-mr;d+=`H${x1.toFixed(1)}`;const yi=leyendo?mitad:Y(m.ini),xs=E.sel==null?x1:Xt(E.sel),vs=E.sel==null?fin:val(E.sel),ysel=Y(vs);
- let s=`<svg width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="ca"><rect x="0" y="-9" width="${W}" height="${(yi+9).toFixed(1)}"/></clipPath><clipPath id="cb"><rect x="0" y="${yi.toFixed(1)}" width="${W}" height="${H}"/></clipPath></defs>`;
- if(leyendo)s+=`<path class="ref" d="${d}"/>`;else{const a=d+`V${yi.toFixed(1)}H${ml}Z`;s+=`<path class="r a" clip-path="url(#ca)" d="${a}"/><path class="r b" clip-path="url(#cb)" d="${a}"/><path class="ref" d="M${ml} ${yi.toFixed(1)}H${x1.toFixed(1)}"/><path class="l a" clip-path="url(#ca)" d="${d}"/><path class="l b" clip-path="url(#cb)" d="${d}"/>`;
-  const caja=(x,y,w)=>[x,y-12,x+w,y+3],pisa=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],puestas=[],raya=c=>{for(let x=c[0]-2;x<=c[2]+2;x+=3){const t=t0+(x-ml)/A*(t1-t0),a=Y(val(t)),b=Y(val(t-3/A*(t1-t0)));if(Math.max(a,b)>c[1]-1&&Math.min(a,b)<c[3]+1)return true}return false},an=q=>n(q,2).length*7.4,escritos=new Set;/* un número se escribe una vez: si la salida es también el máximo o el mínimo, ya está */
- // donde se para el bichito no va un número: el rótulo se corre a la izquierda y, si queda lejos, una rayita lo une con su punto
-  const ext=(q,arr)=>{const i=pu.findIndex(p=>p[1]===q);if(i<0||i===pu.length-1||escritos.has(n(q,2)))return;escritos.add(n(q,2));const xa=Xt(pu[i][0]),xb=Xt(pu[i+1][0]),w=an(q),x=Math.max(ml,Math.min(x1-PUNTA.radio-w,(xa+xb)/2-w/2)),y=arr?Y(q)-8:Y(q)+17,c=caja(x,y,w);puestas.push(c);if(xa-x-w>12)s+=`<path class="guia" d="M${x.toFixed(1)} ${Y(q).toFixed(1)}H${(xa-3).toFixed(1)}"/>`;s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${n(q,2)}</text>`};if(E.trazo===1&&E.sel==null){ext(m.max,1);ext(m.min,0);
-   if(!escritos.has(n(m.ini,2)))for(let x=ml;x<x1-PUNTA.radio-an(m.ini);x+=14){let ya=0;for(const y of[yi-6,yi+16]){const c=caja(x,y,an(m.ini));if(y>H-2||raya(c)||puestas.some(p=>pisa(c,p)))continue;s+=`<text x="${x}" y="${y.toFixed(1)}">${n(m.ini,2)}</text>`;ya=1;break}if(ya)break}}
-  if(E.sel!=null)s+=`<path class="mira" d="M${xs.toFixed(1)} 46V${H-6}"/>`;
-  if(E.sel!=null)s+=`<text class="f" x="${ml}" y="20">${esc(quai(vs))}</text><text class="f2" x="${ml}" y="38">${esc(fecha(E.sel))}</text>`}
- s+=`<circle class="pt" cx="${xs.toFixed(1)}" cy="${ysel.toFixed(1)}" r="4.8"/></svg>`;if(G._s!==s){G._s=s;G.innerHTML=s}
- G._g={W,ml,mr,fin:{x:x1,y:Y(fin)},t0,t1,X:k=>ml+k*(W-ml-mr),alt:x=>Y(val(t0+(Math.max(ml,Math.min(W-mr,x))-ml)/A*(t1-t0)+1)),k:x=>Math.max(0,Math.min(1,(x-ml)/(W-ml-mr))),t:k=>Math.min(t1,t0+k*(W-ml-mr)/A*(t1-t0)),kt:t=>t>=t1?1:Math.max(0,(t-t0)/(t1-t0)*A/(W-ml-mr)),pu};
- G.setAttribute('aria-label',T('x.dibujo',{x:durL(E.R*DIA)}));const i=E.sel==null?pu.length-1:Math.max(0,pu.findLastIndex(p=>p[0]<=E.sel));G.setAttribute('aria-valuemin',0);G.setAttribute('aria-valuemax',pu.length-1);G.setAttribute('aria-valuenow',i);G.setAttribute('aria-valuetext',leyendo?T(D.dex.est!=='lee'&&D.dex.h!=='lee'?'x.falta.'+E.R:'x.leyendo'):quai(vs)+', '+(E.sel==null?T('x.ahora'):fecha(E.sel)));
- if(!leyendo){const l=[];G._t=1;for(let q=E.R;q>=0;q--)l.push([t1-q*DIA,valEn(t1-q*DIA)]);if(E.R===1){l.length=0;for(let q=24;q>=0;q-=4)l.push([t1-q*HORA,valEn(t1-q*HORA)])}l.push([t1,m.p]);pon('#tabla',`<table><caption>${esc(T('x.dibujo',{x:durL(E.R*DIA)}))}</caption>${l.slice(0,-1).map(([t,v])=>`<tr><th scope="row">${esc(fecha(t))}</th><td>${quai(v)}</td></tr>`).join('')}</table>`)}else pon('#tabla','')}
+// La dibuja la pieza del estándar, la misma del Portal; acá sólo se le dan los datos. Mientras el precio cambia, el último escalón va de a poco del valor viejo al nuevo
+const G=$('#graf');G.dataset.x='semana';
+const Curva=Marca.curva(G,{dias:E.R,texto:quai,corto:v=>n(v,2),titulo:d=>T('x.dibujo',{x:durL(d*DIA)}),tabla:$('#tabla'),hasta:AHORA,
+ alto:()=>ESC()?Math.max(210,G.clientHeight):/* en ancho la hoja de estilo le da el alto: la curva llega hasta donde termina la columna de al lado */Math.max(172,Math.min(222,innerHeight-496)),
+ datos:()=>{if(D.dex.est==='lee'||D.dex.est==='no')return null;const m=mercado();if(m.d==null)return null;if(E.seg>=1)return{ini:m.ini,pasos:D.dex.hist,ahora:m.p};const x=E.de+(m.p-E.de)*E.seg;return{ini:m.ini,pasos:D.dex.hist.map(([t,v])=>[t,t>=E.tseg&&v===m.p?x:v]),ahora:x}}});
+// Un número se escribe una vez: si la salida es también el máximo o el mínimo, ya está
+const unaVez=()=>{const h=G.innerHTML||'',ya=new Set,s=h.replace(/<text x="[^"]*" y="[^"]*">([^<]*)<\/text>/g,(t,v)=>ya.has(v)?'':(ya.add(v),t));if(s!==h)G.innerHTML=s};
+Curva.alSoltar=unaVez;
+function grafico(){if(D.dex.est==='no')return;Curva.dias=E.R;Curva.dibuja();unaVez()}
 // ——— Cambiar: el resultado aparece mientras se escribe
 const MONTOS=[1,10,100,1000,1e4];
 // con cuántos decimales se escribe lo que se recibe
@@ -148,19 +137,11 @@ function espia(){const y=innerHeight*.42,q=E.toco;let c=null;/* el que tocaste m
 addEventListener('scroll',espia,{passive:true});
 function banda(){const e=$('#banda'),v=!D.conex;e.hidden=!v;if(v)pon(e,`<span>${esc(T('x.sin'))}</span>`)}
 const nudos=()=>[vivo('dex'),vivo('dex')&&D.usd.est==='ok',vivo('red'),D.conex&&(D.nodo.mio||D.nodo.kata).est==='ok'].map(Number);
-function pinta(){hero();calcula();hoyMercado();laRed();mineria();minero();barra();banda();espia();B.ponNudos(nudos());B.base=D.conex?undefined:'preocupado';if(!B.hueco())B.animo=B.base||'tranquilo'}
+function pinta(){hero();calcula();hoyMercado();laRed();mineria();minero();barra();banda();espia();const nu=B.nudos[0];B.ponNudos(nudos());if(B.nudos[0]!==nu&&!Curva.en)grafico();/* el nudo de la punta: lleno si el precio es de ahora, hueco si no */B.base=D.conex?undefined:'preocupado';if(!B.hueco())B.animo=B.base||'tranquilo'}
 function rotulos(){document.documentElement.lang=X.l==='zh'?'zh-Hans':X.l;for(const e of $$('[data-t]'))e.textContent=/_t\.|x\.dir|x\.min\.bus|x\.nodo\.ver/.test(e.dataset.t)?M(T(e.dataset.t)):T(e.dataset.t);for(const e of $$('[data-ta]'))e.setAttribute('aria-label',T(e.dataset.ta));for(const e of $$('[data-tl]'))e.setAttribute('aria-label',T(e.dataset.tl));$('#bidioma').textContent=X.l.toUpperCase();$('#bidioma').setAttribute('aria-label',T('a.idioma')+': '+IDI[X.l]);nombraLuz();nombraVoz();$$('#rango button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===E.R))}
 const NOCHE=matchMedia('(prefers-color-scheme: dark)'),esOscuro=()=>(luzPuesta()||(NOCHE.matches?'oscuro':'claro'))==='oscuro',nombraLuz=()=>$('#bluz').setAttribute('aria-label',T(esOscuro()?'a.aclara':'a.oscurece')),nombraVoz=()=>{const b=$('#bvoz');b.hidden=!X.hayVoz();b.setAttribute('aria-label',T('a.voz'));b.setAttribute('aria-pressed',!!B.voz)};
-const IDI={es:'Español',en:'English',pt:'Português',ru:'Русский',ja:'日本語',zh:'中文'},ALID=[];
-const idioma=l=>{const v=lee(E.cant);B.tira();vuelve();X.l=l;MEM.idioma=l;guarda();if(v>0)E.cant=n(v,8,0);$('#cant').value=E.cant;rotulos();pinta();grafico();B.rotulo();ALID.forEach(f=>f())};
-// ——— La curva con el dedo, el mouse y el teclado
-const Curva={en:0};{let on=false,x0=0,t0=0,mov=0;const r=()=>D.dex.hist&&D.dex.est!=='lee'&&D.dex.est!=='no'&&mercado().d!=null,pone=k=>{const t=G._g.t(k),ya=t>=G._g.t1;E.sel=ya?null:t;grafico()},m=e=>{e.pointerType==='mouse'&&LIENZO.classList.add('explora');pone(G._g.k(e.clientX-G.getBoundingClientRect().left))}; // con el mouse el bichito llega hasta abajo del puntero: mientras se explora, no lo ataja
- const fin=e=>{if(!Curva.en)return;const s=E.sel,toque=e.type==='pointerup'&&on&&!mov&&performance.now()-t0<350;on=false;Curva.en=0;E.sel=null;LIENZO.classList.remove('explora');grafico();toque&&explicaEl(G)};
- G.addEventListener('pointerdown',e=>{if(!r())return;if(B.hueco())B.cierra(true);on=true;mov=0;x0=e.clientX;t0=performance.now();Curva.en=1;if(e.pointerType==='mouse')m(e);else try{G.setPointerCapture(e.pointerId)}catch(_){}}); // el dedo queda tomado por el gráfico entero: si no, al redibujar la línea se pierde el toque
- G.addEventListener('pointermove',e=>{if(!r())return;if(on&&Math.abs(e.clientX-x0)>6)mov=1;if(on&&mov||e.pointerType==='mouse'){Curva.en=1;m(e)}});for(const t of['pointerup','pointerleave','pointercancel'])G.addEventListener(t,fin);
- Curva.pon=(x,tipo)=>{if(!r())return;Curva.en=tipo?1:0;if(tipo)m({clientX:x});else{E.sel=null;grafico()}};
- G.addEventListener('keydown',e=>{const p={ArrowLeft:-1,ArrowRight:1,PageUp:-7,PageDown:7,Home:-1e4,End:1e4}[e.key];if(p&&r()){e.preventDefault();const u=G._g.pu,i=E.sel==null?u.length-1:Math.max(0,u.findLastIndex(q=>q[0]<=E.sel)),j=Math.max(0,Math.min(u.length-1,i+p));Curva.en=1;pone(j===u.length-1?1:G._g.kt(u[j][0]+1))}else if(e.key==='Enter'&&r()){Curva.pon();explicaEl(G)}else if(e.key==='Escape')Curva.pon()});G.addEventListener('blur',()=>{if(E.sel!=null)Curva.pon()})}
-G.dataset.x='semana';
+const IDI={es:'Español',en:'English',pt:'Português',ru:'Русский',ja:'日本語',zh:'中文'};
+const idioma=l=>{const v=lee(E.cant);B.tira();vuelve();X.l=l;MEM.idioma=l;guarda();if(v>0)E.cant=n(v,8,0);$('#cant').value=E.cant;rotulos();pinta();B.rotulo();ALID.forEach(f=>f());grafico()};
 // ——— Hablar: siempre al lado de lo que explica
 const di=o=>{o.t=o.t.replace(/ (\S{1,4})$/,N+'$1');return B.dice(o)},ancla=el=>el===G?$('#rango'):ESC()&&el.closest('.tres')||/* en ancho los datos van en fila: se explica debajo de la fila entera */el.closest('.fila,.titulo,.cuantos,.g,.r1')||el;
 // «¿Qué más?» dice además el nombre exacto de la fuente (lo que hoy está en «cómo lo sé»), con el mismo nudo: lleno si es de ahora, hueco si no
@@ -191,7 +172,7 @@ function llegoRed(){const u=D.red.bl.at(-1),v=vivo('red');laRed();barra();if(!v|
  // se frenó y volvió a andar: eso sí es novedad. Una vez cada diez minutos como mucho
  const s=red().salud;if(_sal==='frenada'&&s==='bien'&&!document.hidden&&libre()&&AHORA()-_dicho>6e5){_dicho=AHORA();cuentaTema('red',{solo:1})}if(s!=='lenta')_sal=s}
 // El precio cambió: el último escalón se mueve de a poco. Si fue un golpe de 5 % o más, lo cuenta
-function precio(a,p){const m=mercado(),x=p/a-1;if(!m.sin&&!document.hidden){E.lo0=Math.min(m.min,a);E.hi0=Math.max(m.max,a);E.de=a;E.tseg=Math.min(D.dex.ult||AHORA(),AHORA())-1e3;E.seg=0;B.anima(.6,k=>{E.seg=k<1?B.suave(k):1;grafico()},()=>{E.seg=1;grafico()})}
+function precio(a,p){const m=mercado(),x=p/a-1;if(!m.sin&&!document.hidden){E.de=a;E.tseg=Math.min(D.dex.ult||AHORA(),AHORA())-1e3;E.seg=0;B.anima(.6,k=>{E.seg=k<1?B.suave(k):1;grafico()},()=>{E.seg=1;grafico()})}
  if(document.hidden)return;if(Math.abs(x)>=.05){B.hace('susto');const y={x:pct(x),y:quai(p)};if(!Curva.en){if(B.hueco())B.cierra(true);setTimeout(()=>libre()&&di({k:'golpe',t:T(x>0?'h.subio':'h.bajo',y),det:de('mercado',D.dex),tras:sitio(),sigue:()=>cuentaTema('semana'),solo:1}),QUIETO?0:900)}}else if(!B.hueco()&&!B.sent)B.hace('nota')}
 function llegoPrecio(){const p=hay('dex')?P():null,a=_pre;if(p!=null)_pre=p;pinta();if(a!=null&&p!=null&&Math.abs(p/a-1)>1e-9)precio(a,p);else if(!Curva.en&&!B.sigue)grafico()}
 function llegoConexion(){if(!D.conex){B.hueco()&&B.cierra(true);_volvio=true}pinta();dibujaTira()}
