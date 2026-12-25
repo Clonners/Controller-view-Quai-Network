@@ -49,11 +49,10 @@ function hero(){const e=D.dex.est,no=e==='no';$('#haymercado').hidden=no;$('#sin
 const G=$('#graf');G.dataset.x='semana';
 const Curva=Marca.curva(G,{dias:E.R,texto:quai,corto:v=>n(v,2),titulo:d=>T('x.dibujo',{x:durL(d*DIA)}),tabla:$('#tabla'),hasta:AHORA,
  alto:()=>ESC()?Math.max(210,G.clientHeight):/* en ancho la hoja de estilo le da el alto: la curva llega hasta donde termina la columna de al lado */Math.max(172,Math.min(222,innerHeight-496)),
- datos:()=>{if(D.dex.est==='lee'||D.dex.est==='no')return null;const m=mercado();if(m.d==null)return null;if(E.seg>=1)return{ini:m.ini,pasos:D.dex.hist,ahora:m.p};const x=E.de+(m.p-E.de)*E.seg;return{ini:m.ini,pasos:D.dex.hist.map(([t,v])=>[t,t>=E.tseg&&v===m.p?x:v]),ahora:x}}});
-// Un número se escribe una vez: si la salida es también el máximo o el mínimo, ya está
-const unaVez=()=>{const h=G.innerHTML||'',ya=new Set,s=h.replace(/<text x="[^"]*" y="[^"]*">([^<]*)<\/text>/g,(t,v)=>ya.has(v)?'':(ya.add(v),t));if(s!==h)G.innerHTML=s};
-Curva.alSoltar=unaVez;
-function grafico(){if(D.dex.est==='no')return;Curva.dias=E.R;Curva.dibuja();unaVez()}
+ datos:()=>{if(D.dex.est==='lee'||D.dex.est==='no')return null;const m=mercado();if(m.d==null)return null;
+  // La historia trae el precio con seis decimales y el fondo lo da entero. Si es el mismo (la medida de lecturas.js, ponerAlDia), «ahora» sigue en el último escalón: con esa diferencia, un tramo sin cambio terminaba con la punta de color
+  const u=D.dex.hist.at(-1)[1],p=Math.abs(u/m.p-1)<1e-6?u:m.p;if(E.seg>=1)return{ini:m.ini,pasos:D.dex.hist,ahora:p};const x=E.de+(p-E.de)*E.seg;return{ini:m.ini,pasos:D.dex.hist.map(([t,v])=>[t,t>=E.tseg&&v===p?x:v]),ahora:x}}});
+function grafico(){if(D.dex.est==='no')return;Curva.dias=E.R;Curva.dibuja()}
 // ——— Cambiar: el resultado aparece mientras se escribe
 const MONTOS=[1,10,100,1000,1e4];
 // con cuántos decimales se escribe lo que se recibe

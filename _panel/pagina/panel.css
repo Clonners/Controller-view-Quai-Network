@@ -21,8 +21,6 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 /* La curva: el precio salta sólo cuando alguien cambia; por eso va en escalones, no en una línea suave. El dibujo es la pieza del estándar */
 /* cuánto cambió ya lo dice la pastilla de arriba: el renglón del dibujo aparece sólo al recorrerlo, con el precio y el día */
 #graf .f,#graf .f2{display:none}#graf .mira~.f,#graf .mira~.f2{display:inline}
-/* Marcada para explicarla, la pastilla se queda con el fondo de su propio signo: el verde es sólo ganar */
-.hoy.baja[data-x].en{background:var(--menosfondo)}.hoy.quieta[data-x].en,.apagado .hoy[data-x].en{background:var(--capa);box-shadow:0 0 0 2px var(--sub)}
 #sinmercado{display:flex;gap:14px;align-items:center;min-height:150px;font-size:20px;font-weight:600;line-height:1.3}
 /* Calculadora: el recibo guarda su lugar, para que la tabla no salte al escribir */
 /* Dos cajas: arriba se escribe (la caja del estándar), abajo se lee lo que se recibe. El botón de dar vuelta va a caballo de las dos */
