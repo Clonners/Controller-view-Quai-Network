@@ -9,7 +9,7 @@ setInterval(()=>{if(document.hidden)return;
 B.nace();
 // Entrar: si no hay nada nuevo, no habla. Saluda la primera vez; si volviste, camina desde el día que viniste hasta hoy y cuenta la diferencia.
 // Cada cosa espera a tener el dato de verdad. Si tarda más de veinte segundos, ya no es la entrada: se queda callado.
-const _entro=AHORA();let _entrada=B.chico||E.mia||document.hidden?'':PRIMERA?'hola':D.visita?'volviste':'red';
+const _entro=AHORA();let _entrada=E.mia||document.hidden?'':PRIMERA?'hola':D.visita?'volviste':'red';
 const _luego=(ms,f)=>setTimeout(()=>!document.hidden&&libre()&&f(),QUIETO?0:ms);
 function entrada(){if(!_entrada)return;if(AHORA()-_entro>2e4){_entrada='';return}
  if(_entrada==='hola'){if(!vivo('dex'))return;_entrada='';_luego(900,()=>{B.hace('saludo');avisa(T('h.hola'),{sigue:()=>cuentaTema('precio'),solo:1})});return}

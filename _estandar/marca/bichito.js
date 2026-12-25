@@ -257,6 +257,7 @@ float ante(vec2 q,out float x,out float r){float k=clamp((q.y-35.)/20.5,0.,1.);x
 const vec3 TI=vec3(1.10,.80,.755),KT=vec3(.80,1.42,1.62),BO=vec3(.60,.31,.27);const float PER=1.30,YE=1.60;
 vec3 fauces(vec3 c,vec2 m,float ab,float a){m/=vec2(ab*.92,ab);float l=length(m);c*=1.-.35*smoothstep(1.6,1.,l);
  return mix(c,vec3(.050,.012,.010)+vec3(.60,.15,.05)*(.25+.75*panza)*smoothstep(.5,-1.1,m.y)*smoothstep(1.,.3,l),smoothstep(a/ab,-a/ab,l-1.));}
+float dobla(float w){return smoothstep(.5,1.,w);}
 vec4 bicho(vec2 q,vec3 atras,vec3 cenit){
  float a=.75/(E*caja.w*U1),d=piel(q),ax,ar,da=ante(q,ax,ar),fu=min(d,da);if(fu>a)return vec4(0.);
  float gr=max(1.7,a*2.6);
@@ -290,23 +291,23 @@ vec4 bicho(vec2 q,vec3 atras,vec3 cenit){
  c*=mix(vec3(1.),BO,smoothstep(gr,0.,bor)*(1.-min(1.,ra*1.25))*mix(.42,.86,claro));
  c+=cenit*moja*.22*pow(max(0.,dot(nn,normalize(vec3(-.30,.80,.52)))),9.);
  if(da<a)c=mix(c,cA,smoothstep(-5.5,0.,d)*smoothstep(a,-a-1.5,da));
- {float s=re/R,abre=max(ap,.02),lid=length(vec2(k1.x/R,k1.y/(R*abre)))-1.;float av=a/(R*mix(abre,1.,.35));vec2 u=k1/R;
+ {float otra=max(max(ojo.w,cara.w),cara.z+ris3);ap=min(ap,dobla(1.-min(1.,ojo.w+cara.z+cara.w+ris3)));
+  float cr=smoothstep(.36,.06,ap),s=re/R,abre=max(ap,.02),lid=length(vec2(k1.x/R,(k1.y-cr*(1.-3.4*max(0.,1.-k1.x*k1.x/88.36)))/(R*abre)))-1.;float av=a/(R*mix(abre,1.,.35));vec2 u=k1/R;
   float pl=u.y-mix(1.35,.50-.62*u.x,pre);lid=max(lid,pl*.8);
-  float cie2=1.-min(1.,ojo.w+cara.z+cara.w+ris3);
-  c*=mix(vec3(1.),vec3(.78,.57,.55),smoothstep(1.5,.85,s)*smoothstep(0.,.5,ap)*cie2*(1.-.6*chi));
-  c=mix(c,c*vec3(.50,.30,.28),smoothstep(.10,.0,abs(pl-.05))*smoothstep(1.25,1.05,s)*pre*cie2*smoothstep(.2,.6,ap));
-  if(ojo.w>.02){vec2 kf=vec2(abs(o.x)-CO_X,o.y-CO_Y);
+  c*=mix(vec3(1.),vec3(.78,.57,.55),smoothstep(1.5,.85,s)*smoothstep(0.,.5,ap)*(1.-.6*chi));
+  c=mix(c,c*vec3(.50,.30,.28),smoothstep(.10,.0,abs(pl-.05))*smoothstep(1.25,1.05,s)*pre*smoothstep(.2,.6,ap));
+  if(ojo.w>.5){float e=dobla(ojo.w);vec2 kf=vec2(abs(o.x)-CO_X,o.y-CO_Y);
 #if CO_M==0
-   float co=arco(kf,CO_A,CO_H)-CO_G-chi*.7;c=mix(c,vec3(.010,.006,.004),smoothstep(a,-a,co)*ojo.w);
+   float co=arco(vec2(abs(o.x),o.y)-mix(vec2(17.,1.),vec2(CO_X,CO_Y),e),mix(9.4,CO_A,e),mix(-3.4,CO_H,e))-mix(1.8+chi*.9,CO_G+chi*.7,e);c=mix(c,vec3(.010,.006,.004),smoothstep(a,-a,co));
 #else
    vec2 uf=kf/(CO_A+chi*.8);float ef=length(uf),lf=max(ef-1.,(CO_H-length(uf-vec2(0.,-CO_H-CO_G)))),aw=a/CO_A;vec3 of=vec3(.0055,.0035,.0030)+vec3(1.1)*smoothstep(.30+.10*chi,.20+.08*chi,length(vec2(uf.x*sign(o.x),uf.y)-vec2(-.30,.40)));
-   c=mix(c,of,smoothstep(aw,-aw,lf)*ojo.w);
+   c=mix(c,of,smoothstep(aw,-aw,lf));
 #endif
   }
-  float ce=arco(k1-vec2(0.,1.),9.4,-3.4)-1.8-chi*.9;c=mix(c,vec3(.014,.008,.005),smoothstep(a,-a,ce)*smoothstep(.22,.06,ap)*cie2);
+  if(cr>0.&&otra<=.5){float ce=arco(k1-vec2(0.,cr),mix(5.,9.4,cr),-3.4*cr)-(1.8+chi*.9)*cr;c=mix(c,vec3(.014,.008,.005),smoothstep(a,-a,ce));}
   if(ap>.05){u.x*=sign(o.x);float z=sqrt(max(0.,1.-dot(u,u)));vec3 of=vec3(.0055,.0035,.0030)+(yem*.35+vec3(.5,.2,.05)*panza*.25)*pow(1.-z,2.)*smoothstep(.2,-.9,u.y)*(1.-chi);
    of+=vec3(1.1)*smoothstep(.27+.10*chi,.17+.08*chi,length(u-vec2(-.30,.36)))+vec3(.28,.22,.2)*smoothstep(.14,.06,length(u-vec2(.30,-.34)))*(1.-chi);
-   c=mix(c,of,smoothstep(av,-av,lid)*cie2);}}
+   c=mix(c,of,smoothstep(av,-av,lid));}}
  return vec4(c,max(smoothstep(a,-a,d),smoothstep(a,-a,da)));}
 
 void main(){
@@ -318,21 +319,25 @@ void main(){
  // ---- el cuerpo
  vec4 B=bicho(q,at,CE);
  if(B.a>0.){vec3 c=B.rgb;vec2 o=q-mira*.9,k=vec2(abs(o.x)-17.25,o.y);const vec3 T=vec3(.012,.007,.005);float R=8.6,d;
-  if(cara.z+ris3>.02){float s=5.*ris3;d=min(seg(k,vec2(.8,.8)*R+vec2(0.,s),vec2(-.8*R,s)),seg(k,vec2(-.8*R,s),vec2(.8,-.8)*R+vec2(0.,s)));d=mix(d,min(d,seg(k,vec2(-.75,-.95)*R,vec2(.75,-.95)*R)),step(.5,ris3));c=mix(c,T,smoothstep(a,-a,d-1.95)*min(1.,cara.z+ris3));}
-  if(cara.w>.02){d=arco(k-vec2(0.,.45*R),R*.95,-R)-1.95;c=mix(c,T,smoothstep(a,-a,d)*cara.w);}
+  // la risa y el mimo salen de la raya del ojo cerrado (e: 0 raya, 1 forma); la tercera raya de la carcajada se despega del brazo de abajo
+  float ri=cara.z+ris3;if(ri>.5){float e=dobla(ri),tr=ris3/ri,s=5.*tr*e,x=mix(9.4,.8*R,e),y=.8*R*e;vec2 g=vec2(abs(o.x)-mix(17.,17.25,e),o.y);g.y-=(1.-e)*(1.-3.4*max(0.,1.-g.x*g.x/88.36));
+   d=min(seg(g,vec2(x,y+s),vec2(-x,s)),seg(g,vec2(-x,s),vec2(x,s-y)));d=min(d,seg(g,mix(vec2(-x,s),vec2(-mix(9.4,.75*R,e),-.95*R*e),tr),mix(vec2(x,s-y),vec2(mix(9.4,.75*R,e),-.95*R*e),tr)));c=mix(c,T,smoothstep(a,-a,d-mix(1.8+.9*chi,1.95,e)));}
+  if(cara.w>.5){float e=dobla(cara.w);d=arco(vec2(abs(o.x)-mix(17.,17.25,e),o.y-mix(1.,.45*R,e)),mix(9.4,R*.95,e),mix(-3.4,-R,e))-mix(1.8+.9*chi,1.95,e);c=mix(c,T,smoothstep(a,-a,d));}
   // la boca: cerrada es un pliegue; abierta deja ver la yema de adentro
-  if(cara.x>.02){vec2 m=o-vec2(0.,SO_Y-SO_B*(1.-min(1.,ojo.w)));
+  // una sola raya: crece desde un punto, se dobla de preocupada a sonrisa, y se junta cuando la boca se abre. Nunca se destiñe
+  float by=-16.2-cara.y*.35,bs=min(1.,cara.x),bp=pre*(1.-bs),bg=min(1.,bs+bp)*(1.-smoothstep(.3,3.4,cara.y));
+  if(bg>.01){float ys=SO_Y-SO_B*(1.-min(1.,ojo.w)),q1=bs/(bs+bp);vec2 m=o-vec2(0.,ys);
 #if SO_M==0
-   d=arco(m,SO_A,-SO_H);c*=1.-.30*cara.x*smoothstep(4.5,1.,d);c=mix(c,T,smoothstep(a,-a,d-SO_G-.5*chi)*cara.x);
+   float f=mix(3.,-SO_H,q1),y=mix(-17.5,ys,q1);y=mix(mix(y+f*.6,-16.5,smoothstep(0.,2.,cara.y)),y,bg);by=mix(by,y+f*bg,min(1.,bs+bp)*smoothstep(3.4,1.,cara.y));
+   d=arco(o-vec2(0.,y),mix(5.4,SO_A,q1)*bg,f*bg);c*=1.-.30*bs*bg*smoothstep(4.5,1.,d);c=mix(c,T,smoothstep(a,-a,d-mix(-a,mix(1.5,SO_G+.5*chi,q1),smoothstep(0.,.35,bg))));
 #else
-   {float x2=m.x*m.x/(SO_A*SO_A),el=(length(m/vec2(SO_A,SO_H))-1.)*SO_H*.8,te=m.y+SO_H*.20*(1.-x2),h=max(SO_G*1.6-abs(el-te),0.)/(SO_G*1.6);d=max(el,te)+h*h*SO_G*.4;c*=1.-.30*cara.x*smoothstep(4.5,1.,d);
-    vec3 de=vec3(.045,.012,.010)+vec3(.95,.27,.07)*(.25+.75*panza)*smoothstep(-SO_H*.25,-SO_H*1.05,m.y);c=mix(c,de,smoothstep(a,-a,d)*cara.x);c=mix(c,T,smoothstep(a,-a,abs(d)-SO_G*.5-.3*chi)*cara.x);}
+   {float x2=m.x*m.x/(SO_A*SO_A),el=(length(m/vec2(SO_A,SO_H))-1.)*SO_H*.8,te=m.y+SO_H*.20*(1.-x2),h=max(SO_G*1.6-abs(el-te),0.)/(SO_G*1.6);d=max(el,te)+h*h*SO_G*.4;c*=1.-.30*bs*bg*smoothstep(4.5,1.,d);
+    vec3 de=vec3(.045,.012,.010)+vec3(.95,.27,.07)*(.25+.75*panza)*smoothstep(-SO_H*.25,-SO_H*1.05,m.y);c=mix(c,de,smoothstep(a,-a,d)*bs*bg);c=mix(c,T,smoothstep(a,-a,abs(d)-SO_G*.5-.3*chi)*bs*bg);}
 #endif
   }
   // la boquita de cuando no pasa nada: se corre en cuanto hay otra boca
   {float re=RE_F*(1.-min(1.,cara.x*1.6+cara.y+pre*2.+ojo.w));if(re>.02){d=arco(o-vec2(0.,RE_Y),RE_A,-RE_H);c*=1.-.22*re*smoothstep(4.,1.,d);c=mix(c,T,smoothstep(a,-a,d-RE_G-.5*chi)*re);}}
-  if(cara.y>.4)c=fauces(c,o-vec2(0.,-16.2-cara.y*.35),cara.y,a);
-  if(pre>.02&&cara.x+cara.y<.3){vec2 m=o-vec2(0.,-17.5);c=mix(c,T,smoothstep(a,-a,arco(m,5.4,3.)-1.5)*pre);}
+  if(cara.y>.4)c=fauces(c,o-vec2(0.,by),cara.y,a);
   C=C*(1.-B.a)+sale(c)*B.a;A=A*(1.-B.a)+B.a;}
  gl_FragColor=vec4(C,A);}`;
 // ---- los hilos y los nudos: cintas dobladas por el movimiento, pintadas con la misma piel. Van encima del cuerpo y se funden donde nacen
@@ -484,14 +489,14 @@ class Vivo{
   // la voz: la boca abre rápido y cierra más despacio, como una boca; el cuerpo acompaña apenas
   const vo=Q||!this.vu||performance.now()-this.vu>250?0:this.vz;this.vv+=(vo-this.vv)*f(vo>this.vv?.55:.22);if(this.vv<.004)this.vv=0;const vv=this.vv;
   const abi=e=>e==='abiertos'||e==='grandes'||e==='atentos'?1:0;va('L',abi(o),.42);va('R',abi(der),.42);const oj=this.V.ojo;if(this.ve&&(this.ve.t-=dt)<0)this.ve=null;const ve=ab&&this.ve?this.ve:null;va('r',o==='grandes'?oj+2.2:o==='atentos'?oj+1.2:oj+(ve?.8:0),.28);va('pre',p.animo==='preocupado'||(o==='grandes'&&p.marca==='!')?1:0,.2);
-  va('fe',o==='contentos'?1:0,.34);va('ri',o==='risa'?1:0,.34);va('r3',o==='risa3'?1:0,.34);va('mi',o==='mimo'?1:0,.34);va('so',p.boca==='‿'||p.boca==='sonrie'?1:0,.34);va('ab',p.boca==='O'?8:p.boca==='o'?5.4:0,.36);
+  va('fe',o==='contentos'?1:0,.24);va('ri',o==='risa'?1:0,.24);va('r3',o==='risa3'?1:0,.24);va('mi',o==='mimo'?1:0,.24);va('so',p.boca==='‿'||p.boca==='sonrie'?1:0,.24);va('ab',p.boca==='O'?8:p.boca==='o'?5.4:0,.28);
   // solo, mira un poco para los costados: nunca queda clavado
   if(!Q&&ab&&!p.mira&&(this.go=(this.go||1)-dt)<0){this.go=1.4+2.8*Math.random();const r=Math.random();this.ox=r<.45?0:(Math.random()*2-1)*3.6;this.oy=r<.45?0:(Math.random()*2-1)*2.4}
   const vx=ve?(ve.x-this.x)/this.k*U:0,vy=ve?-(ve.y-this.y)/this.k*U:0,vd=Math.hypot(vx,vy)+34,mira=ve?17*vx/vd:(p.mira||0)*10.5+(ab&&!p.mira&&!Q?this.ox||0:0),sent=p.largos.every((l,i)=>!l&&p.nudos[i]!==null)&&!this.o.siguen,alto=p.largos.reduce((a,b)=>a+b)/4;va('mx',mira,.24);va('my',ve?13*vy/vd:o==='atentos'?2.4:ab&&!Q?this.oy||0:0,.24);
   // pasos de 1/60 como mucho: con cuadros lentos los resortes no se desbocan
   const N=Math.ceil(dt*60-.01)||1,h=dt/N,res=Q||this.nuevo?(n,v,a)=>{s[n]=a;s[v]=0}:(n,v,a,k,c)=>{for(let j=0;j<N;j++){s[v]+=((a-s[n])*k-s[v]*c)*h;s[n]+=s[v]*h}};
   res('sq','vs',(sent?.06:this.o.siguen?0:tope((1.2-alto)*.030,-.06,.03))+(dor?.20:0)+(ve?-.05:0)-(o==='contentos'?KA.contento.estira:0)+g.sq,this.V.ks,this.V.cs);res('le','vl',tope((ve?vx/vd*1.0:p.mira||0)*.55+(this.ox||0)*.03*(ab?1:0)+g.le,-1.2,1.2),90,12);res('an','va',(dor?1.1:-s.le*.6)+g.an-vv*.5,140,7);res('sy','vy',this.dy||0,520,30);s.y=g.y;
-  let mov=Math.abs(s.vs)*2+Math.abs(s.vl)+Math.abs(s.vy)*.05+(dor?0:Math.abs(s.L-abi(o))+Math.abs(s.R-abi(der)))+vv+(this.G.g||this.G.p||(o==='cerrados'&&!dor)?1:0);
+  let mov=Math.abs(s.vs)*2+Math.abs(s.vl)+Math.abs(s.vy)*.05+(dor?0:Math.abs(s.L-abi(o))+Math.abs(s.R-abi(der)))+Math.abs(s.fe-(o==='contentos'?1:0))+Math.abs(s.ri-(o==='risa'?1:0))+Math.abs(s.r3-(o==='risa3'?1:0))+Math.abs(s.mi-(o==='mimo'?1:0))+vv+(this.G.g||this.G.p||(o==='cerrados'&&!dor)?1:0);
   const des=!dor||s.L>.2,re=Q?0:Math.sin(t*(des?1.9:1.05)),k=this.k,q=k/U,ap=tope(s.sq-this.V.re*re*(des?1:1.25)-vv*.030,-.26,.27),chi=1-sua(.38,.72,q); // q: px por medida con piel
   const gi=-s.le*.022+.006*Math.sin(t*.8)*(Q?0:1)+g.gi,cy=(sent?-1.5:0)+s.y,cg=Math.cos(gi),sg=Math.sin(gi),cl=this.claro,cintas=[];let fondo=0,lado=0;
   // ---- los hilos. Cada uno sale de su lugar en la panza y va hasta su punta; el medio llega tarde
@@ -524,7 +529,7 @@ class Vivo{
   const cw=Math.ceil(2*lx*q),arr=Math.ceil((ARR+12)*q),ch=arr+Math.min(this.ab,1800);dpr=Math.min(dpr,4000/ch);const tam=[cw,ch,dpr].join();
   if(tam!==this.tam){this.tam=tam;this.cv.width=Math.round(cw*dpr);this.cv.height=Math.round(ch*dpr);this.cv.style.width=cw+'px';this.cv.style.height=ch+'px';this.cv.style.left=-lx*q+'px';this.cv.style.top=-arr+'px'}
   const E=q*dpr/.003913,W=this.cv.width,A=this.cv.height,fe=Math.max(s.fe,g.fe),abr=Math.max(s.ab,g.ab,vv*7.6);
-  this.piel.dibuja({org:[lx*q*dpr,A-(arr+s.sy)*dpr],E,t,caja:[0,cy*.003913,gi,1],luz:this.H.map(h=>h.ll),pre:Math.max(s.pre,g.pre),pose:[ap,s.le,s.an+.35*Math.sin(t*1.3)*(Q?0:1),0],chi,ojo:[Math.min(12.5,s.r+g.r+1.3*chi),s.L*g.L*(1-g.fe),s.R*g.R*(1-g.fe),fe],mira:[s.mx+g.mx*(1-Math.min(1,Math.abs(p.mira||0))),s.my+g.my],cara:[Math.max(s.so,g.fe)*(abr>.6?0:1),abr,s.ri,s.mi],ris3:s.r3,moja:.26,panza:(cl?this.V.pa[0]:this.V.pa[1])*(this.pd=(this.pd??1)+((des?1:.40)*(1-.42*Math.max(s.pre,g.pre))*(1+KA.contento.enciende*fe)-(this.pd??1))*f(.08))*(1+this.V.lr*re+.25*g.bu),claro:cl,FO:this.fo,AT:this.V.AT[cl?0:1],CE:this.V.CE[cl?0:1]},
+  this.piel.dibuja({org:[lx*q*dpr,A-(arr+s.sy)*dpr],E,t,caja:[0,cy*.003913,gi,1],luz:this.H.map(h=>h.ll),pre:Math.max(s.pre,g.pre),pose:[ap,s.le,s.an+.35*Math.sin(t*1.3)*(Q?0:1),0],chi,ojo:[Math.min(12.5,s.r+g.r+1.3*chi),s.L*g.L*(1-g.fe),s.R*g.R*(1-g.fe),fe],mira:[s.mx+g.mx*(1-Math.min(1,Math.abs(p.mira||0))),s.my+g.my],cara:[Math.max(s.so,g.fe),abr,s.ri,s.mi],ris3:s.r3,moja:.26,panza:(cl?this.V.pa[0]:this.V.pa[1])*(this.pd=(this.pd??1)+((des?1:.40)*(1-.42*Math.max(s.pre,g.pre))*(1+KA.contento.enciende*fe)-(this.pd??1))*f(.08))*(1+this.V.lr*re+.25*g.bu),claro:cl,FO:this.fo,AT:this.V.AT[cl?0:1],CE:this.V.CE[cl?0:1]},
    cintas,{F:[2*dpr/W,2*dpr/A],O:[lx*q,arr],PX:q*dpr},Math.ceil((arr+PISO*q+Math.max(0,s.sy))*dpr));
   this._marca();if(this.p.marca)this.ma.style.transform=`translateY(${(Q?0:Math.sin(t*1.7)*1.6*k+s.sy).toFixed(2)}px)`;this.nuevo=false}
 }
