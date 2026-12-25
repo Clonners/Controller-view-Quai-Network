@@ -11,19 +11,30 @@ const cada=async f=>{for(const dias of[1,7])for(const pantalla of[320,390,1280])
 const numeros=h=>[...h.matchAll(/<text x[^>]*>([^<]+)<\/text>/g)].map(m=>m[1]),trazo=(h,k)=>new RegExp(`<path class="l ${k}"[^>]* d="([^"]*)"`).exec(h)?.[1]??'';
 // los pedazos que de verdad se pintan: [x0,y0,x1,y1]. Los de largo cero no pintan nada porque la punta de esos trazos es recta (se mira abajo)
 const pedazos=d=>{let x=0,y=0;const r=[];for(const[,k,a,b]of d.matchAll(/([MHV])([\d.-]+)(?: ([\d.-]+))?/g)){const p=[x,y];if(k==='M'){x=+a;y=+b;continue}if(k==='H')x=+a;else y=+a;if(p[0]!==x||p[1]!==y)r.push([...p,x,y])}return r};
+// el color, como se pinta: arriba (a) y abajo (b) son trazos distintos, y cada uno puede venir en más de un pedazo o no venir
+const color=(h,k)=>[...h.matchAll(new RegExp(`<path class="l ${k}"[^>]* d="([^"]*)"`,'g'))].flatMap(m=>pedazos(m[1]));
 const unidos=l=>l.sort((a,b)=>a[0]-b[0]).reduce((r,[a,b])=>(r.length&&a<=r.at(-1)[1]+.05?r.at(-1)[1]=Math.max(b,r.at(-1)[1]):r.push([a,b]),r),[]);
 
-caso('el tramo justo en el precio de salida va neutro, al comienzo, en el medio y al final, y ningún color le pasa por encima',()=>cada((q,k,forma)=>{const g=q.c._g,yi=+g.alt(g.ml).toFixed(1),n=pedazos(trazo(q.h,'n')),co=pedazos(trazo(q.h,'a')),plano=l=>l.filter(p=>p[1]===p[3]);
+caso('el tramo justo en el precio de salida va neutro, al comienzo, en el medio y al final, y ningún color le pasa por encima',()=>cada((q,k,forma)=>{const g=q.c._g,yi=+g.alt(g.ml).toFixed(1),n=pedazos(trazo(q.h,'n')),a=color(q.h,'a'),b=color(q.h,'b'),co=[...a,...b],plano=l=>l.filter(p=>p[1]===p[3]);
  assert.ok(n.length,k+': no hay tramo neutro');assert.ok(n.every(p=>p[1]===yi&&p[3]===yi),k+': neutro fuera del precio de salida');assert.equal(unidos(n.map(p=>[p[0],p[2]])).length,NEUTROS[forma],k+': tramos neutros');
- assert.deepEqual(plano(co).filter(p=>p[1]===yi),[],k+': color sobre el tramo neutro');assert.equal(trazo(q.h,'a'),trazo(q.h,'b'));
+ assert.deepEqual(plano(co).filter(p=>p[1]===yi),[],k+': color sobre el tramo neutro');assert.ok(a.every(p=>p[1]<=yi&&p[3]<=yi),k+': verde por debajo de la salida');assert.ok(b.every(p=>p[1]>=yi&&p[3]>=yi),k+': rojo por encima de la salida');
  // entre neutro y color la línea sigue entera, de una punta a la otra
  const todo=unidos([...n,...plano(co)].map(p=>[p[0],p[2]]));assert.equal(todo.length,1,k+': la línea se corta');assert.ok(Math.abs(todo[0][0]-g.ml)<.1&&Math.abs(todo[0][1]-g.fin.x)<.1,k+': no llega a las puntas');
+ // y entre un escalón y el siguiente la subida o bajada está pintada de punta a punta
+ const pl=plano([...n,...co]).sort((p,q)=>p[0]-q[0]);pl.slice(1).forEach((p,i)=>{const[y0,y1]=[pl[i][1],p[1]].sort((a,b)=>a-b);if(y1-y0<.1)return;const s=unidos(co.filter(v=>v[0]===v[2]&&Math.abs(v[0]-p[0])<.1).map(v=>[Math.min(v[1],v[3]),Math.max(v[1],v[3])]));assert.ok(s.some(([a,b])=>a<=y0+.1&&b>=y1-.1),k+': escalón cortado en '+p[0])});
  assert.equal(Math.abs(Math.max(...n.map(p=>p[2]))-g.fin.x)<.1,!FIN[forma],k+': la punta')}));
 
 caso('lo de arriba queda verde y lo de abajo rojo; lo neutro, en tinta; sin conexión, todo gris',async()=>{for(const tema of['claro','oscuro'])for(const ancho of[320,390,1280]){const s=(k,ap)=>estilo({de:'path',clases:['l',k],padre:{de:'svg',padre:{de:'div',id:'graf',clases:['graf'],padre:{de:'div',clases:ap?['apagado']:[]}}}},{ancho,tema}),v=k=>estilo({de:'i',attrs:{style:''},clases:[k,'lat']},{ancho,tema}).background,cuerpo=estilo({de:'body'},{ancho,tema}).color;
   assert.equal(s('n').stroke,cuerpo,'no es la tinta del texto');assert.equal(s('a').stroke,v('bien'));assert.equal(s('b').stroke,v('frenada'));assert.ok(![v('bien'),v('frenada')].includes(s('n').stroke));
   for(const k of['a','b'])assert.ok([undefined,'butt'].includes(s(k)['stroke-linecap']),'un pedazo de largo cero dejaría un punto de color');assert.equal(s('n',1).stroke,s('a',1).stroke);assert.equal(s('n',1).stroke,s('b',1).stroke)}
- for(const forma of['arriba','abajo']){const q=await con(forma),g=q.c._g,yi=g.alt(g.ml),y=pedazos(trazo(q.h,'a')).flatMap(p=>[p[1],p[3]]);assert.ok(y.every(b=>forma==='arriba'?b<=yi+.1:b>=yi-.1),forma+': pasa al otro lado')}});
+ for(const forma of['arriba','abajo']){const q=await con(forma),g=q.c._g,yi=g.alt(g.ml),[va,no]=forma==='arriba'?'ab':'ba',y=color(q.h,va).flatMap(p=>[p[1],p[3]]);assert.ok(y.length,forma+': sin color');assert.deepEqual(color(q.h,no),[],forma+': lleva el otro color');assert.ok(y.every(b=>forma==='arriba'?b<=yi+.1:b>=yi-.1),forma+': pasa al otro lado')}});
+
+// Decide el precio y no los píxeles: a menos de un píxel de la salida, el tramo va entero en el color de su signo
+caso('un tramo apenas arriba o apenas abajo de la salida va entero de un solo color, el de su signo',async()=>{const BANDAS=[.9,.7,.5,.3,.1];
+ for(const dias of[1,7])for(const pantalla of[320,390,1280])for(const e of[.001,.01])for(const[n,v]of Object.entries({'entre suba y baja':[0,e,3,-e,-3],'cruza apenas':[0,e,-e,3,-3],'termina apenas arriba':[0,3,-e,-3,e],'termina apenas abajo':[0,-3,e,3,-e]})){
+  const q=await con('',{dias,pantalla,precio:u=>SALE+v[BANDAS.findIndex(b=>u>b-.1)]||SALE+v.at(-1)}),g=q.c._g,k=`${dias} d, ${pantalla}, ${n}, ${e}`,cubre=(l,x)=>l.some(p=>p[1]===p[3]&&p[0]<=x&&p[2]>=x);
+  v.forEach((d,i)=>{const x=g.ml+(1-BANDAS[i])*(g.fin.x-g.ml),en=['a','b','n'].filter(c=>cubre(c==='n'?pedazos(trazo(q.h,'n')):color(q.h,c),x));if(d&&Math.abs(d)<1)assert.ok(Math.abs(g.alt(x)-g.alt(g.ml))<1,k+': el caso no está a menos de un píxel');assert.deepEqual(en,[d>0?'a':d<0?'b':'n'],`${k}: tramo ${i} (${d})`)});
+  assert.ok(!/<path class="l [^>]*clip-path/.test(q.h),k+': la línea se recorta por píxeles')}});
 
 caso('cada número de la curva sale una sola vez aunque coincidan al redondear, también cuando se redibuja sola',async()=>{
  // distintos por centésimas de centavo: se escriben igual

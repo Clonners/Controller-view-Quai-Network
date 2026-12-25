@@ -16,14 +16,16 @@ Marca.curva=(G,o)=>{const S=Marca,{esc,n,pct,T,fecha,LOC}=S,DIA=864e5,HORA=36e5;
   const x1=W-mr,X=t=>ml+(t-t0)/(t1-t0)*A,alta=Math.max(...pu.filter((p,i)=>i===pu.length-1||X(pu[i+1][0])>x1-izq-c.radio).map(p=>p[1])),baja=D?(hi-alta)/(hi-lo):.5,my0=compu?78:74,my=q&&baja<1?Math.max(my0,(q.alto-baja*(H-mb))/(1-baja)):my0;
   const Y=v=>D?my+(hi-v)/(hi-lo)*(H-my-mb):my+(H-my-mb)*.5,val=t=>{let v=pu[0][1];for(const[a,p]of pu){if(a>t)break;v=p}return v};
   // la cola: «ahora» es un tramito y no un filo, con el punto parado en su final
-  // d: la línea entera · co: lo que lleva color · ras: lo que está justo en el valor de salida, donde no se ganó ni se perdió
-  const PX=[...pu.map(p=>X(p[0])),x1].map(x=>x.toFixed(1));let d=`M${PX[0]} ${Y(pu[0][1]).toFixed(1)}`,co=d,ras='';
-  pu.forEach(([,v],i)=>{const y=Y(v).toFixed(1),h=`H${PX[i+1]}`;if(i){d+='V'+y;co+='V'+y}d+=h;if(D&&v===D.ini&&PX[i]!==PX[i+1]){ras+=`M${PX[i]} ${y}${h}`;co+=`M${PX[i+1]} ${y}`}else co+=h});
+  // d: la línea entera · co: la misma por signo: arriba del valor de salida (1), abajo (-1) o justo en él, donde no se ganó ni se perdió (0). Decide el valor, no los píxeles: cada tramo va
+  // entero en su signo por cerca que esté, y sólo la subida o bajada que cruza la salida se parte, justo ahí. Lo que entra en un solo píxel no es un tramo (2 y -2): queda la raya, sin punta redonda y por debajo de lo demás
+  const PX=[...pu.map(p=>X(p[0])),x1].map(x=>x.toFixed(1)),PY=pu.map(p=>Y(p[1]).toFixed(1)),sale=PY[0],d=`M${PX[0]} ${sale}`+pu.map((_,i)=>(i?'V'+PY[i]:'')+'H'+PX[i+1]).join(''),co={};
+  if(D)for(let i=0,j;i<pu.length;i=j){const g=Math.sign(pu[i][1]-D.ini),de=`M${PX[i]} ${sale}`;for(j=i+1;j<pu.length&&Math.sign(pu[j][1]-D.ini)===g;)j++;
+   const ancho=PX[j]-PX[i]>=1;if(g||ancho){const k=ancho?g:2*g;co[k]=(co[k]||'')+(ancho?de:'')+PY.slice(i,j).map((y,k)=>ancho?(g?'V'+y:'')+'H'+PX[i+k+1]:de+'V'+y).join('')+(g&&ancho&&j<pu.length?'V'+sale:'')}}
   const yi=Y(pu[0][1]),yf=Y(ys.at(-1)),pie=Y(alta),cu=q?[x1-izq,pie-q.alto,W,pie]:null,xs=c.sel==null?x1:X(c.sel),vs=c.sel==null?ys.at(-1):val(c.sel);
   let s=`<svg width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="${id}a"><rect x="0" y="-9" width="${W}" height="${(yi+9).toFixed(1)}"/></clipPath><clipPath id="${id}b"><rect x="0" y="${yi.toFixed(1)}" width="${W}" height="${H}"/></clipPath></defs>`;
   if(!D)s+=`<path class="ref" d="${d}"/>`;else{const a=d+`V${yi.toFixed(1)}H${ml}Z`;
    s+=`<path class="r a" clip-path="url(#${id}a)" d="${a}"/><path class="r b" clip-path="url(#${id}b)" d="${a}"/><path class="ref" d="M${ml} ${yi.toFixed(1)}H${(cu&&yi>cu[1]&&yi<pie?cu[0]-2:x1).toFixed(1)}"/>`;
-   const linea=f=>(ras&&`<path class="l n${f}" d="${ras}"/>`)+`<path class="l a${f}" clip-path="url(#${id}a)" d="${co}"/><path class="l b${f}" clip-path="url(#${id}b)" d="${co}"/>`;
+   const linea=f=>[[2,'a'],[-2,'b'],[0,'n'],[1,'a'],[-1,'b']].map(([g,k])=>co[g]?`<path class="l ${k}${f}" d="${co[g]}"/>`:'').join('');
    if(c.tejido<1){const xt=x1-(x1-ml)*c.tejido;s+=linea(' fina')+`<clipPath id="${id}t"><rect x="${xt.toFixed(1)}" y="-9" width="${W}" height="${H+18}"/></clipPath><g class="teje" clip-path="url(#${id}t)">${linea('')}</g>`}else s+=linea('');
    // máximo, mínimo y comienzo: se escriben sólo donde no pisan la línea ni otra etiqueta, y el mismo número una sola vez
    const caja=(x,y,w)=>[x,y-12,x+w,y+3],tope=x1-c.radio,pisa=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],puestas=cu?[cu]:[],an=q=>corto(q).length*7.4,raya=k=>{for(let x=k[0]-2;x<=k[2]+2;x+=3){const t=t0+(x-ml)/A*(t1-t0),a=Y(val(t)),b=Y(val(t-3/A*(t1-t0)));if(Math.max(a,b)>k[1]-1&&Math.min(a,b)<k[3]+1)return true}return false};
