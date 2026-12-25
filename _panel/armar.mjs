@@ -1,9 +1,9 @@
-// armar.mjs — junta las fuentes en lo que se publica: index.html, los seis textos planos y las letras.
+// armar.mjs — junta las fuentes en lo que se publica: index.html y las letras.
 //   node _panel/armar.mjs              escribe
 //   node _panel/armar.mjs --comprobar  no escribe: avisa si lo publicado no es lo que sale de las fuentes (lo corre la prueba del repo)
 // No usa internet ni nada instalado. Con las mismas fuentes da siempre el mismo resultado, letra por letra.
 import fs from 'node:fs';import {createHash} from 'node:crypto';
-import {IDIOMAS,plano,sinPrograma} from './estatica.mjs';
+import {sinPrograma} from './estatica.mjs';
 const raiz=new URL('../',import.meta.url),lee=(...p)=>fs.readFileSync(new URL(p.join('/'),raiz)),txt=(...p)=>lee(...p).toString('utf8'),pag=n=>txt('_panel/pagina',n);
 const huella=r=>createHash('sha256').update(lee(r)).digest('hex').slice(0,8),v=r=>`${r}?v=${huella(r)}`;
 // Lo que es de la marca sale de _estandar/, que lo trae el estándar y lo cuida su lista de huellas. Pages no publica esa carpeta:
@@ -58,6 +58,6 @@ ${PIEZAS}
 </html>
 `;
 if(/\{\{\w/.test(html.replace(/<script[\s\S]*?<\/script>/g,'')))throw new Error('quedó un hueco {{…}} sin llenar');
-const sale={'index.html':html,...Object.fromEntries(Object.entries(IDIOMAS).map(([l,f])=>[f,plano(l,muestra)])),...Object.fromEntries(Object.entries(copia).map(([a,de])=>[a,lee(de)]))};
+const sale={'index.html':html,...Object.fromEntries(Object.entries(copia).map(([a,de])=>[a,lee(de)]))};
 if(process.argv.includes('--comprobar')){const mal=Object.entries(sale).filter(([f,s])=>!fs.existsSync(new URL(f,raiz))||!lee(f).equals(Buffer.from(s))).map(([f])=>f);if(mal.length){console.error('No es lo que sale de _panel/ y _estandar/: '+mal.join(', ')+'\nCorré: node _panel/armar.mjs');process.exit(1)}console.log(`Bien: ${Object.keys(sale).length} archivos iguales a lo que arman _panel/ y _estandar/`)}
 else for(const[f,s]of Object.entries(sale)){fs.writeFileSync(new URL(f,raiz),s);console.log(f,(Buffer.byteLength(s)/1024).toFixed(0)+' KB')}

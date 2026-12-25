@@ -42,8 +42,11 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 .barras{margin-top:16px;display:grid;gap:14px}.barras .r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.barras .r1 b{font-weight:600;white-space:nowrap}.barras i{display:block;height:10px;margin-top:7px;border-radius:0 4px 4px 0;background:var(--tinta)}.barras .red i{background:var(--b-ambar)}.barras .sin i{background:var(--linea)}
 .lee{margin-top:15px}.apagado .barras i{background:var(--b-gris)}.apagado .barras b{color:var(--sub)}
 /* La tira de bloques */
-.tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira rect{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}
-#red #redf{margin-top:14px}.tira .pt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:2px}.tira text{fill:var(--sub);font-size:13px;text-anchor:middle}.tira.vacia .h{stroke:var(--b-gris);opacity:.45}.tira.frenada rect,.apagado .tira rect{fill:var(--fondo);stroke:var(--b-gris);stroke-width:1.6}
+.tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira rect{fill:var(--fondo);stroke:var(--b-gris);stroke-width:1.6}
+/* Un color por estado de la red, el mismo en el punto de la barra y en los bloques de la tira; dato viejo o sin dato, hueco */
+.lat.bien{background:var(--mas)}.lat.lenta{background:var(--b-ambar)}.lat.frenada{background:var(--menos)}
+.tira.bien rect,.tira.lenta rect,.tira.frenada rect{stroke:var(--fondo);stroke-width:2}.tira.bien rect{fill:var(--mas)}.tira.lenta rect{fill:var(--b-ambar)}.tira.frenada rect{fill:var(--menos)}
+#red #redf{margin-top:14px}.tira .pt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:2px}.tira text{fill:var(--sub);font-size:13px;text-anchor:middle}.tira.vacia .h{stroke:var(--b-gris);opacity:.45}
 /* Mineros: un nudo por minero */
 .mins{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 8px}.mins i{width:14px;height:14px;border-radius:50%;background:var(--b-ambar)}.apagado .mins i{background:var(--b-gris)}.mins i.no,.apagado .mins i.no{background:none;border:1.8px solid var(--b-gris)}.mins.barra{display:block;height:10px;border-radius:5px;background:var(--linea)}.mins.barra i{display:block;width:auto;height:100%;border-radius:5px}
 #nodoc>.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fnodo{margin-top:4px}.fnodo .fl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.fnodo .nota,.fmin .nota{margin-top:9px}.ahora{margin-top:10px;font-weight:500}
@@ -56,18 +59,16 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 aside.ka-aviso{margin:14px auto 22px!important;width:calc(100% - 48px);padding:12px 16px!important;background:var(--capa)!important;box-shadow:none!important;font-size:15px}
 /* La entrada de la app instalada dibuja al ser con estas tintas */
 .k-pj{position:absolute;visibility:hidden;pointer-events:none;white-space:pre}.k-arte{font-family:"Kataribe Mono",ui-monospace,monospace}
-.pie button{text-align:left}
 /* El bichito se apaga mientras pasa por encima de algo que se lee */
 .capa-b>*{transition:opacity .12s}.capa-b.cruza>*{opacity:0}
-/* La hoja de ajustes y la versión en texto */
+/* Los botones de arriba y la hoja de idiomas */
+#bvoz[aria-pressed=true] .no,#bvoz[aria-pressed=false] .si{display:none}
 .hoja .arr .ico{color:inherit}.hoja .idi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hoja .idi button{border:1.5px solid var(--linea);background:none;border-radius:12px;min-height:48px;font-weight:600;padding:4px}.hoja .idi button[aria-pressed=true]{border-color:var(--tinta);background:var(--capa)}
-.hoja .nota,.hoja .pill{margin-top:10px}.hoja .fl{display:flex;flex-wrap:wrap;gap:0 8px}
-#texto pre span{display:block;min-height:1.6em}#texto pre .s{padding-left:28px;text-indent:-14px}#texto pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}
+
 /* Sin programa: se ve la copia grabada; con programa, la página. Nunca las dos */
 html.js #sin,html:not(.js) #lienzo{display:none}
 .sinp{max-width:608px;margin:0 auto;padding:12px 24px 40px}.sinp .dos{gap:0;margin-top:26px}.sinp h2{margin-bottom:6px}.sinp .fila+.nota{margin-top:12px}.sinp .usd,.sinp .hoy{margin-top:8px}.sincurva{display:block;width:100%;height:120px;margin:14px 0 6px;color:var(--gris)}
 .sint{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sint th{font-weight:500;color:var(--gris);font-size:14px}.sint th,.sint td{text-align:right;padding:9px 0 9px 8px;border-top:1px solid var(--linea)}.sint th{border:0}.sint th:first-child,.sint td:first-child{text-align:left;padding-left:0}
-.sinp footer a{display:inline-block;padding:8px 2px}
 @media (max-width:380px){.mins{gap:6px}.mins i{width:13px;height:13px}}
 @media (max-width:350px){.mins i{width:11.5px;height:11.5px}.cuenta .fila{gap:0 10px;font-size:15px}.sale .g{font-size:32px}.sale .g.larga>span{font-size:24px}.cols{gap:3px}.cols em{font-size:13px}.cols b{font-size:14px}.sinp{padding-left:18px;padding-right:18px}.sint{font-size:14px}.sint th,.sint td{padding-left:4px}.sint th{font-size:13px}}
 @media (min-width:1000px){

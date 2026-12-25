@@ -168,7 +168,6 @@ function crear(op={}){
     volverKata(){otroNodo(KATA,'')},
     buscarMinero(escrito){const q=ascii(String(escrito??'').trim(),64).toLowerCase();B.mal=!!q&&!/^0x[0-9a-f]{4,40}$/.test(q);B.q=B.mal?'':q;leerSaldo();cambio('saldo',true);return this.minero()},
     minero(){const g=minero();return{est:B.mal?'mal':!B.q?'':g?'ok':'no',q:B.q,d:g?g.d:null,cobra:g?cobra(g.d):'',gan:G.est}},
-    olvidarVisita(){D.visita=null},
     paraRecordar(){return{ultima:Math.floor(ahora()/1e3),precio:M.r0>0?{v:M.r1/M.r0,t:Math.floor(S.dex.leido/1e3)}:null,nodo:N.nodo.propio?N.escrito:null}}};
 }
 return{crear,visitaDe,nodoDe,cobra,potencia,pulso,NORMAL};

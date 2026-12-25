@@ -1,4 +1,4 @@
-// voz.js — la voz grabada de siempre (carpeta voz/), frase por frase. Sólo lee lo que le preguntás, y sólo si en Ajustes la voz está puesta.
+// voz.js — la voz grabada de siempre (carpeta voz/), frase por frase. Sólo lee lo que le preguntás, y sólo si el parlante de arriba está prendido.
 // ser.js arma cada frase con pedazos grabados. Si a una frase le falta un pedazo, o la grabación no baja, la dice la voz del aparato.
 const SER=window.Ser5;
 const Voz=(()=>{const S=SER.vozS;let de=null,bt=null,alFin=null,ronda=0;

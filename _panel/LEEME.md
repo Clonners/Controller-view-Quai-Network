@@ -1,11 +1,11 @@
 # Las fuentes del Panel
 
-`index.html` y los seis `pagina*.txt` salen de esta carpeta y de `_estandar/`. No se editan a mano.
+`index.html` sale de esta carpeta y de `_estandar/`. No se edita a mano.
 
 ```
-node _panel/armar.mjs                arma los trece archivos: la página, los textos planos, las cuatro letras y dos licencias
+node _panel/armar.mjs                arma los siete archivos: la página, las cuatro letras y dos licencias
 node _panel/armar.mjs --comprobar    no escribe: falla si lo publicado no es lo que sale de acá (lo corre la prueba del repo)
-node _panel/grabar-muestra.mjs       vuelve a grabar los datos de la página sin programa y de los textos planos; después, armar
+node _panel/grabar-muestra.mjs       vuelve a grabar los datos de la página sin programa; después, armar
 ```
 
 No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes sale siempre lo mismo, letra por letra.
@@ -18,10 +18,10 @@ No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes
 | `pagina/panel.js` | escribe los datos en la página |
 | `pagina/{bichito,borde,lugar,pista}.js` | el bichito: cómo es, dónde está, qué explica |
 | `pagina/dibujo.js` | prende el dibujo del bichito encima de sus letras; si falla, quedan las letras |
-| `pagina/voz.js`, `pagina/voces.json` | la voz grabada y su índice |
+| `pagina/voz.js`, `pagina/voces.json` | la voz grabada y su índice; suena sólo en los idiomas de `CON_VOZ` (`pagina/memoria.js`), que hoy está vacía |
 | `pagina/{memoria,ayudas,app,arranque}.js` | lo que recuerda el aparato, las ayudas, la app instalada y el arranque |
-| `estatica.mjs`, `muestra.json` | la página sin programa y los textos planos |
-| `pruebas/cambio-y-filas.mjs` | la línea de cambio bajo el precio, las filas que se tocan enteras, lo que va en Ajustes que el bichito calle si nadie le habló y que la página dé una sola respuesta sin lectura; se corre igual |
+| `estatica.mjs`, `muestra.json` | la página sin programa |
+| `pruebas/cambio-y-filas.mjs` | la línea de cambio bajo el precio, las filas que se tocan enteras, los tres botones de arriba (idioma, luz y voz), que el bichito calle si nadie le habló y que la página dé una sola respuesta sin lectura; se corre igual |
 | `pruebas/cajas-y-orden.mjs` | las dos cajas de «Cambiar» y las cinco columnas, el orden de las secciones con y sin nodo propio, el nudo de «estás acá» y que no tenga el color del punto de la red, los dólares y los renglones del recibo, y las barras de «Dos maneras»; se corre igual |
 | `pruebas/dibujo.mjs` | que la página traiga la pieza que dibuja al bichito y la prenda, y que si falta o falla queden las letras; se corre igual |
 | `pruebas/estilo.mjs` | qué color y qué medida le tocan a cada cosa según las hojas de la página, a un ancho y de día o de noche; lo usa `cajas-y-orden.mjs` |
@@ -65,7 +65,7 @@ L.arranca();                                                 // L.para() corta t
 - `L.cuentas(dias)` da los números con los nombres de siempre (`dex.precio`, `dex.d24`, `v100.costo`, `zona.media`, `red.salud`…). Los cambios y las partes van en %, los tiempos en segundos. Conviene usar éstos y no volver a calcular en el dibujo.
 - `L.fuentes()` da por cada fuente `{id, de, est, leido, edad (s), fallas, error:{que,t}|null}`. El error va aparte: puede haber error y todavía un dato bueno, con su edad.
 - `est`: `lee` (todavía no llegó), `ok`, `viejo` (falló, queda lo último), `no` (no hay). El precio pasa a `no` en la tercera falla seguida.
-- `L.cambiar('qi'|'quai',cantidad)`; `L.buscarMinero(texto)` y `L.minero()` (`gan`: lee, ok, falla); `L.verNodo(direccion)` contesta `pide`, `mal` o `casa`; `L.volverKata()`; `L.paraRecordar()` da lo que hay que anotar en la memoria; `L.olvidarVisita()`.
+- `L.cambiar('qi'|'quai',cantidad)`; `L.buscarMinero(texto)` y `L.minero()` (`gan`: lee, ok, falla); `L.verNodo(direccion)` contesta `pide`, `mal` o `casa`; `L.volverKata()`; `L.paraRecordar()` da lo que hay que anotar en la memoria.
 
 ## Lo que falta es null
 

@@ -1,7 +1,7 @@
 // grabar-muestra.mjs — lee los datos en vivo una vez y los guarda en muestra.json: node _panel/grabar-muestra.mjs [respuestas.json]
 // El puente de Kataribe sólo le contesta al Panel publicado. Para tener también el dólar se le pasa un archivo con lo que
 // recibió el Panel publicado abierto en un navegador: { "dirección pedida": respuesta }. Sin ese archivo, la muestra sale sin dólares.
-// De ahí salen la página sin programa y los seis textos planos. No guarda nada de ningún nodo ni de ningún minero.
+// De ahí sale la página sin programa. No guarda nada de ningún nodo ni de ningún minero.
 import fs from 'node:fs';import {createRequire} from 'node:module';
 const aca=new URL('.',import.meta.url),Lecturas=createRequire(import.meta.url)('./lecturas.js');
 const de=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):{};

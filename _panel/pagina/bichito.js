@@ -6,9 +6,9 @@ const B=(()=>{ const H0=LIENZO;
   const ahora=()=>performance.now()/1000, lim=(v,a,b)=>Math.max(a,Math.min(b,v)), suave=k=>1-(1-k)**3;
   // Un cuadro por vez; todo lo que se mueve pasa por acá, así una grabación cuadro a cuadro ve lo mismo que una persona.
   const tareas=new Set(); function anima(dur,f,fin){ if(QUIETO||dur<=0){ f(1); fin&&fin(); return ()=>{}; } const t0=ahora(); const o=()=>{ const k=lim((ahora()-t0)/dur,0,1); f(k); if(k>=1){ tareas.delete(o); fin&&fin(); } }; tareas.add(o); return ()=>tareas.delete(o); }
-  const b={W:9,H:4,px:12,mira:0,animo:'tranquilo',nudos:[1,1,1,1],chico:false,largos:null,sent:false,pos:null,meta:null,fijo:false,ult:ahora(),V,anima,ahora,suave,lim};
-  const capa=document.createElement('div'); capa.className='capa-b'; capa.innerHTML='<pre class="bicho" aria-hidden="true"></pre><i class="punto-b" hidden></i>';
-  const pre=capa.firstChild, punto=capa.lastChild, boton=document.createElement('button'); boton.id='ser'; boton.type='button';
+  const b={W:9,H:4,px:12,mira:0,animo:'tranquilo',nudos:[1,1,1,1],largos:null,sent:false,pos:null,meta:null,fijo:false,ult:ahora(),V,anima,ahora,suave,lim};
+  const capa=document.createElement('div'); capa.className='capa-b'; capa.innerHTML='<pre class="bicho" aria-hidden="true"></pre>';
+  const pre=capa.firstChild, boton=document.createElement('button'); boton.id='ser'; boton.type='button';
   b.capa=capa; b.boton=boton;
   // Gestos: k es el tercio de segundo. Cada uno lo pide una causa; ninguno se dispara solo.
   const G={
@@ -40,14 +40,13 @@ const B=(()=>{ const H0=LIENZO;
     if(!QUIETO&&/abiertos|atentos|grandes/.test(p.ojos)&&!b.g&&(t%3.7)<.14) p.ojos='cerrados';
     let nu=b.nudos; if(titila){ const k=Math.floor((t-titila.t0)/PASO); if(k>=4||QUIETO) titila=null; else if(k%2) nu=titila.de; }
     b.largosYa=p.largos||[1,1,1,1]; p.nudos={}; nu.forEach((v,i)=>p.nudos[i]=v?'lleno':'hueco'); if(!p.sentado) delete p.sentado; if(p.marca==='!'&&(H||b.sinMarca)) delete p.marca;
-    return [p,salto,nu];
+    return [p,salto];
   }
-  const esc=c=>c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c; let html='',hp='';
+  const esc=c=>c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c; let html='';
   function pinta(t){
-    const [p,salto,nu]=pose(t), d=V.dibujar(forma,p);
+    const [p,salto]=pose(t), d=V.dibujar(forma,p);
     b.saltoYa=salto; const h=d.map(f=>{ let s='',c=null,x=''; const c1=()=>{ if(x) s+=c?`<span class="${c}">${x}</span>`:x; x=''; }; for(const [ch,cl] of f){ if(cl!==c){ c1(); c=cl; } x+=esc(ch); } c1(); return s; }).join('\n');
     if(h!==html) pre.innerHTML=html=h;
-    const hu=nu.every(Boolean)?'':'hueco'; if(hu!==hp) punto.className='punto-b '+(hp=hu);
     return salto;
   }
   // La meta es una función: se vuelve a leer en cada cuadro. Devuelve {x,y,px,fijo}: esquina de la caja en la página, o en la ventana si es fijo.
@@ -55,7 +54,7 @@ const B=(()=>{ const H0=LIENZO;
   b.a=(meta,{dur,luego}={})=>{ b.meta=meta; b.luego=luego||null; b.rec=0; if(!b.pos||QUIETO||dur===0){ if(dur===0) b.pos=null; b.viaje=null; b.sigue=false; const l=b.luego; b.luego=null; l&&l(); return; } b.sigue=true; b.viaje={}; b.sent=false; };
   // Antes de cambiar la página: su lugar pasa a ser el de la ventana, así no se mueve mientras cambia lo de abajo.
   b.suelta=()=>{ if(b.pos&&!b.fijo){ b.pos={...b.pos,x:b.pos.x-scrollX,y:b.pos.y-scrollY}; b.fijo=true; } b.sigue=true; };
-  b.borde=24; const VEL_MAX=1150; let puntoT=0;
+  b.borde=24; const VEL_MAX=1150;
   function cuadro(){
     const t=ahora(), dt=lim(t-(b.tc??t-.016),.001,.05); b.tc=t; for(const f of [...tareas]) f();
     if(b.meta){ let m=b.meta(); if(m){ let p=m, fijo=!!m.fijo; b.anda=null;
@@ -64,22 +63,21 @@ const B=(()=>{ const H0=LIENZO;
         if(b.sigue||lejos>(m.lento?.6:16)){ b.sigue=true; const xm=innerWidth-b.borde+(fijo?0:scrollX); let gx=dx, gy=dy, medio=false;
           if(!m.directo&&Math.abs(dy)>54){ medio=true; gx=xm-b.pos.x; const c=Math.abs(gx); gy=c<44?dy*(1-c/44):0; }
           const l=Math.hypot(gx,gy), s=Math.min(l,medio?VEL_MAX*dt:Math.min(l*(1-Math.exp(-(m.lento||13)*dt)),VEL_MAX*dt)), dpx=m.px-b.pos.px;
-          if(!medio&&l<1.2&&Math.abs(dpx)<.3){ b.sigue=false; b.viaje=null; if((b.rec||0)>46&&!b.chico&&!b.g) b.hace('cae'); b.rec=0; const f=b.luego; b.luego=null; f&&f(); }
+          if(!medio&&l<1.2&&Math.abs(dpx)<.3){ b.sigue=false; b.viaje=null; if((b.rec||0)>46&&!b.g) b.hace('cae'); b.rec=0; const f=b.luego; b.luego=null; f&&f(); }
           else { p={x:b.pos.x+(l?gx*s/l:0),y:b.pos.y+(l?gy*s/l:0),px:b.pos.px+dpx*(1-Math.exp(-10*dt))}; if(medio&&m.rango) p.y=lim(p.y,...m.rango(p.px)); b.rec=(b.rec||0)+s; b.viaje=l>5||medio?(b.viaje||{}):null; if(l>5) b.anda={paso:b.rec/13}; } } }
       b.pos={x:p.x,y:p.y,px:p.px}; b.fijo=fijo;
       if(m.sienta&&!b.sigue&&!b.g&&!H&&!b.sent) b.sent=true;
       if(b.duerme!==false&&!b.sent&&!H&&t-b.ult>30&&!b.g&&!b.largos) b.sent=true;
       const salto=pinta(t), e=p.px/20; capa.classList.toggle('fija',fijo); capa.classList.toggle('viaja',!!b.viaje);
-      const cw=p.px/2,ch=p.px*1.2,an=b.W*cw,al=b.H*ch; pre.hidden=b.chico; punto.hidden=!b.chico;
-      if(!b.chico) b.of=null; if(b.chico){ const u=m.punto||{x:m.x+an/2,y:m.y+al/2}, ox=u.x-m.x, oy=u.y-m.y, pk=u.k||1, k=b.of&&!QUIETO?1-Math.exp(-11*dt):1; b.of={x:(b.of?b.of.x:0)*(1-k)+ox*k,y:(b.of?b.of.y:0)*(1-k)+oy*k,k:(b.of?b.of.k:1)*(1-k)+pk*k}; const c={x:Math.min(p.x+b.of.x,innerWidth-(b.of.k<1?2+7*b.of.k:12)+(fijo?0:scrollX)),y:p.y+b.of.y}; b.pc=c; const tk=b.aviso&&!QUIETO?1+.28*Math.max(0,Math.sin((t-puntoT)*4.2))*(t-puntoT<3):1; punto.style.transform=`translate(${c.x}px,${c.y}px) scale(${b.pk=tk*(b.crece??1)*b.of.k})`; }
-      else pre.style.transform=`translate(${p.x}px,${p.y-salto*ch*.32}px) scale(${e})`;
-      const z=b.chico?{x:b.pc.x-22,y:b.pc.y-22,w:44,h:44}:fijo&&p.x>innerWidth-40?{x:innerWidth-30,y:p.y-4,w:30,h:al+8}:{x:p.x,y:p.y,w:Math.max(44,an),h:Math.max(44,al)}; b.caja=z;
+      const cw=p.px/2,ch=p.px*1.2,an=b.W*cw,al=b.H*ch;
+      pre.style.transform=`translate(${p.x}px,${p.y-salto*ch*.32}px) scale(${e})`;
+      const z=fijo&&p.x>innerWidth-40?{x:innerWidth-30,y:p.y-4,w:30,h:al+8}:{x:p.x,y:p.y,w:Math.max(44,an),h:Math.max(44,al)}; b.caja=z;
       boton.classList.toggle('fija',fijo); boton.style.transform=`translate(${z.x}px,${z.y}px)`; boton.style.width=z.w+'px'; boton.style.height=z.h+'px';
       b.cada&&b.cada(t);
     } }
     requestAnimationFrame(cuadro);
   }
-  b.avisa=v=>{ if(v&&!b.aviso) puntoT=ahora(); b.aviso=v; };
+
   // ——— Lo que dice: siempre texto, en un hueco que se abre justo abajo de lo que explica. La página se corre; nada queda tapado.
   let H=null; b.hueco=()=>H; const vivo=document.createElement('div'); vivo.className='sr'; vivo.setAttribute('aria-live','polite');
   // o: {t, tras (se abre después de este elemento), de (lo que se tocó), sigue: lo que cuenta «¿Qué más?», solo: habla sin que lo toquen, ojos, gesto, k}
@@ -87,7 +85,7 @@ const B=(()=>{ const H0=LIENZO;
     const de=o.de||o.tras, y0=de.getBoundingClientRect().top, mismo=H&&H.tras===o.tras, vieja=H; callar();
     if(vieja){ vieja.de&&vieja.de.classList.remove('en'); vieja.de&&vieja.de.removeAttribute('aria-expanded'); }
     let e; if(mismo) e=vieja.e; else { e=document.createElement('div'); e.className='habla'; e.innerHTML='<div class="in"><p class="tx"></p><div class="sitio"></div><button type="button" class="mas"></button></div>'; o.tras.after(e); }
-    e.classList.toggle('sin',!!(b.chico||o.sin)); const t=o.t, tx=$('.tx',e), mas=$('.mas',e);
+    e.classList.toggle('sin',!!o.sin); const t=o.t, tx=$('.tx',e), mas=$('.mas',e);
     H={...o,e,t}; boton.setAttribute('aria-expanded','true'); if(o.de){ o.de.classList.add('en'); o.de.setAttribute('aria-expanded','true'); }
     // Un solo botón, y es siempre el mismo: con el teclado, el foco no se pierde cuando cambia lo que dice
     mas.textContent=T('b.mas'); mas.onclick=o.sigue||null; if(!o.sigue&&mas===document.activeElement) (o.de||boton).focus({preventScroll:true}); mas.hidden=!o.sigue;
@@ -105,26 +103,21 @@ const B=(()=>{ const H0=LIENZO;
   function baja(d,fin){ if(QUIETO){ scrollBy(0,d); fin&&fin(); return; } let y=0; anima(.3,k=>{ const n=d*suave(k); scrollBy(0,n-y); y=n; },fin); } b.baja=baja;
   b.cierra=(aCasa)=>{ callar(); if(!H) return; const h=H; H=null; boton.setAttribute('aria-expanded','false'); h.de&&h.de.classList.remove('en'); h.de&&h.de.removeAttribute('aria-expanded'); b.animo=b.base||'tranquilo'; boca=null; const v=h.e.offsetHeight; h.e.style.height=v+'px'; if(h.e.contains(document.activeElement)&&h.de) h.de.focus({preventScroll:true}); anima(.16,k=>h.e.style.height=v*(1-suave(k))+'px',()=>h.e.remove()); if(aCasa&&b.alCallar) b.alCallar(h); };
   b.tira=()=>{ callar(); if(H){ H.de&&H.de.classList.remove('en'); H.e.remove(); H=null; boton.setAttribute('aria-expanded','false'); } boca=null; b.animo=b.base||'tranquilo'; };
-  // Voz: apagada hasta que la prendés en Ajustes. Lee lo que le preguntaste, no lo que dice solo (voz.js)
+  // Voz: apagada hasta que la prendés con el parlante de arriba, y sólo en un idioma con voz aprobada (X.hayVoz, en memoria.js). Lee lo que le preguntaste, no lo que dice solo (voz.js)
   b.voz=!!X.voz; function callar(){ Voz.calla(); }
-  function enVoz(){ const h=H; if(!h) return; callar(); boca=null; Voz.dice(h.t,X.l,null,()=>{ if(h===H&&!$('.nota',h.e)){ const n=document.createElement('p'); n.className='nota'; n.textContent=T('a.voz.no'); $('.tx',h.e).after(n); h.e.style.height=''; } }); }
+  function enVoz(){ const h=H; if(!h||!X.hayVoz()) return; callar(); boca=null; Voz.dice(h.t,X.l,null,()=>{ if(h===H&&!$('.nota',h.e)){ const n=document.createElement('p'); n.className='nota'; n.textContent=T('a.voz.no'); $('.tx',h.e).after(n); h.e.style.height=''; } }); }
   b.vivo=vivo;
-  // Ajustes: los dos selectores. Lo elegido se recuerda, y el selector dice siempre lo que hay
-  const pares={}, marca=()=>Object.values(pares).forEach(([e,q])=>$$('button',e).forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===q()))), par=(k,e,q,f)=>{ pares[k]=[e,q]; marca(); e.onclick=ev=>{ const o=ev.target.closest('button'); if(o) f(o.dataset.v); }; };
-  b.tamano=e=>par('tamano',e,()=>b.chico?'chico':'',v=>{ if(!!v===b.chico) return; if(v) b.cierra(true); b.encoge(!!v); if(!v) b.hace('despierta'); });
-  b.voces=e=>par('voz',e,()=>b.voz?'si':'',v=>{ b.voz=!!v; X.alVoz&&X.alVoz(b.voz); marca(); b.voz?enVoz():callar(); });
+  b.habla=v=>{ b.voz=v; X.alVoz(v); v?enVoz():callar(); };
   // ——— Tocarlo
-  let toques=[]; b.toque=(x,y)=>{ const t=ahora(); b.ult=t; if(b.chico) return 'chico'; if(b.sent){ b.sent=false; b.hace('despierta'); return 'despierta'; }
+  let toques=[]; b.toque=(x,y)=>{ const t=ahora(); b.ult=t; if(b.sent){ b.sent=false; b.hace('despierta'); return 'despierta'; }
     toques=toques.filter(v=>t-v<1.2); toques.push(t); const c=b.caja, fx=(x-c.x)/c.w, fy=(y-c.y)/c.h; if(x==null||fy<.6) b.hace('cosquillas',{mucha:toques.length>=3}); else b.hace('tiron',{i:lim(Math.floor(fx*4),0,3)}); return toques.length; };
-  b.encoge=v=>{ b.chico=v; b.ult=ahora(); X.alEncoger&&X.alEncoger(v); b.crece=1; rotulo(); marca(); };
-  b.chico=!!X.chico;
-  const rotulo=b.rotulo=()=>boton.setAttribute('aria-label',T(b.chico?'b.serchico':'b.ser'));
+  const rotulo=b.rotulo=()=>boton.setAttribute('aria-label',T('b.ser'));
   b.nace=()=>{ H0.prepend(vivo); H0.append(capa,boton); boton.setAttribute('aria-expanded','false'); rotulo(); requestAnimationFrame(cuadro); };
   // Te mira el dedo (o el mouse) mientras hay uno, y nada más
   let vuelve=0; b.miraA=x=>{ if(!b.pos||b.miraFija!=null) return; const c=b.caja.x+b.caja.w/2+(b.fijo?0:-scrollX), d=x-c; b.mira=Math.abs(d)<34?0:d>0?1:-1; clearTimeout(vuelve); vuelve=setTimeout(()=>b.mira=b.miraCasa||0,1600); };
   addEventListener('pointerdown',e=>{ b.ult=ahora(); b.miraA(e.clientX); },true); addEventListener('pointermove',e=>b.miraA(e.clientX),{passive:true});
   addEventListener('keydown',e=>{ b.ult=ahora(); if(e.key==='Escape'&&H) b.cierra(true); });
-  let fuera=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden) fuera=ahora(); else if(fuera&&ahora()-fuera>5&&!b.chico) b.hace('estira'); });
+  let fuera=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden) fuera=ahora(); else if(fuera&&ahora()-fuera>5) b.hace('estira'); });
   b.lugarEn=e=>()=>{ const s=$('.sitio',e); if(!s) return null; const r=s.getBoundingClientRect(); return {x:r.left+scrollX,y:r.top+scrollY+4,px:12}; };
   return b;
 })();

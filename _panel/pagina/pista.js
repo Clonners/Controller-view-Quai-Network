@@ -11,7 +11,7 @@ if(!MEM.pagina.tocado){const p=document.createElement('span');p.id='tocame';p.te
   return true};
  let ya=false;const listo=()=>{ya=true;MEM.pagina.tocado=1;guarda();p.remove()};B.boton.addEventListener('click',listo);
  ALID.push(()=>{p.textContent=T('b.toca');ult=''});
- const mira=()=>{if(ya)return p.remove();const b=B.pos,ok=b&&!B.fijo&&!B.chico&&!B.hueco()&&!B.viaje&&!B.anda;q=ok?q+1:0;p.hidden=q<30;
+ const mira=()=>{if(ya)return p.remove();const b=B.pos,ok=b&&!B.fijo&&!B.hueco()&&!B.viaje&&!B.anda;q=ok?q+1:0;p.hidden=q<30;
   if(ok&&!p.hidden){const w=p.offsetWidth||44,h=p.offsetHeight||18,r=B.boton.getBoundingClientRect(),cw=document.documentElement.clientWidth;n++;const k=[r.left,r.top,cw].map(Math.round).join();
    if(k!==ult||n%30===0){ult=k;const m=r.top+r.height/2-8,abajo=[Math.min(r.left+(r.width-w)/2,cw-w-6),r.bottom+2],der=[r.right+8,m],izq=[r.left-w-8,m];
     lug=[der,izq,abajo].find(([x,y])=>libre(x,y,w,h))||null}
