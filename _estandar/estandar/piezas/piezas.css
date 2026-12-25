@@ -81,7 +81,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 /* ── La curva: ocupa de borde a borde en el celular ── */
 .graf{margin:14px -24px 0;position:relative;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.graf:focus-visible{outline-offset:-3px}.graf svg{display:block;overflow:visible}
 .graf text{font-size:13px;font-weight:500;font-kerning:none;word-spacing:0;fill:var(--sub)}.graf text.f{font-size:15px;font-weight:600;fill:var(--tinta)}.graf text.f2{font-size:14px}
-.graf .l{fill:none;stroke-width:2;stroke-linejoin:round}.graf .l.a{stroke:var(--mas)}.graf .l.b{stroke:var(--menos)}.graf .r{opacity:.13}.graf .r.a{fill:var(--mas)}.graf .r.b{fill:var(--menos)}
+.graf .l{fill:none;stroke-width:2;stroke-linejoin:round}.graf .l.a{stroke:var(--mas)}.graf .l.b{stroke:var(--menos)}.graf .l.n{stroke:var(--tinta);stroke-linecap:square}.graf .r{opacity:.13}.graf .r.a{fill:var(--mas)}.graf .r.b{fill:var(--menos)}
 .graf .ref{fill:none;stroke:var(--sub);stroke-width:1.2;stroke-dasharray:1.5 4.5;stroke-linecap:round;opacity:.8}.graf .pt{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}.graf .mira{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:2 4}
 .apagado .graf .l{stroke:var(--sub)}.apagado .graf .r{fill:var(--sub)}
 

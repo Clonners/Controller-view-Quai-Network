@@ -18,7 +18,7 @@
 /* al apretarla también: además así el teléfono sabe que se toca toda y no le pasa a la de al lado un toque cerca del borde */
 .fila:has([data-x]):not(:has(a:active,button:active)):active{background:var(--toque,var(--capa));box-shadow:0 0 0 8px var(--toque,var(--capa));border-radius:4px}
 @media (hover:hover){[data-x]:not(.graf,.hoy,.fila *,:has(a:hover,button:hover)):hover,.fila:has([data-x]):not(:has(a:hover,button:hover)):hover{background:var(--toque,var(--capa));box-shadow:0 0 0 8px var(--toque,var(--capa));border-radius:4px}.hoy[data-x]:hover{box-shadow:0 0 0 2px currentColor}}
-.hoy[data-x]{border-radius:99px}.hoy[data-x].en{background:var(--masfondo);box-shadow:0 0 0 2px var(--mas)}.hoy.baja[data-x].en{box-shadow:0 0 0 2px var(--menos)}
+.hoy[data-x]{border-radius:99px}.hoy[data-x].en{background:var(--masfondo);box-shadow:0 0 0 2px var(--mas)}.hoy.baja[data-x].en{background:var(--menosfondo);box-shadow:0 0 0 2px var(--menos)}.hoy.quieta[data-x].en,.apagado .hoy[data-x].en{background:var(--capa);box-shadow:0 0 0 2px var(--sub)}
 .casa{display:block;flex:none;width:54px;height:62px}
 .suelta{position:fixed;left:16px;right:16px;bottom:92px;z-index:9;background:var(--tinta);color:var(--fondo);border-radius:14px;padding:13px 16px;font-weight:600;text-align:center;pointer-events:none}
 [data-x].apunta{box-shadow:0 0 0 2px var(--b-ambar);border-radius:6px}

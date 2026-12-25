@@ -138,7 +138,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 /* ── La curva: ocupa de borde a borde en el celular ── */
 .graf{margin:14px -24px 0;position:relative;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.graf:focus-visible{outline-offset:-3px}.graf svg{display:block;overflow:visible}
 .graf text{font-size:13px;font-weight:500;font-kerning:none;word-spacing:0;fill:var(--sub)}.graf text.f{font-size:15px;font-weight:600;fill:var(--tinta)}.graf text.f2{font-size:14px}
-.graf .l{fill:none;stroke-width:2;stroke-linejoin:round}.graf .l.a{stroke:var(--mas)}.graf .l.b{stroke:var(--menos)}.graf .r{opacity:.13}.graf .r.a{fill:var(--mas)}.graf .r.b{fill:var(--menos)}
+.graf .l{fill:none;stroke-width:2;stroke-linejoin:round}.graf .l.a{stroke:var(--mas)}.graf .l.b{stroke:var(--menos)}.graf .l.n{stroke:var(--tinta);stroke-linecap:square}.graf .r{opacity:.13}.graf .r.a{fill:var(--mas)}.graf .r.b{fill:var(--menos)}
 .graf .ref{fill:none;stroke:var(--sub);stroke-width:1.2;stroke-dasharray:1.5 4.5;stroke-linecap:round;opacity:.8}.graf .pt{fill:var(--b-ambar);stroke:var(--fondo);stroke-width:2}.graf .mira{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:2 4}
 .apagado .graf .l{stroke:var(--sub)}.apagado .graf .r{fill:var(--sub)}
 
@@ -181,7 +181,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 /* al apretarla también: además así el teléfono sabe que se toca toda y no le pasa a la de al lado un toque cerca del borde */
 .fila:has([data-x]):not(:has(a:active,button:active)):active{background:var(--toque,var(--capa));box-shadow:0 0 0 8px var(--toque,var(--capa));border-radius:4px}
 @media (hover:hover){[data-x]:not(.graf,.hoy,.fila *,:has(a:hover,button:hover)):hover,.fila:has([data-x]):not(:has(a:hover,button:hover)):hover{background:var(--toque,var(--capa));box-shadow:0 0 0 8px var(--toque,var(--capa));border-radius:4px}.hoy[data-x]:hover{box-shadow:0 0 0 2px currentColor}}
-.hoy[data-x]{border-radius:99px}.hoy[data-x].en{background:var(--masfondo);box-shadow:0 0 0 2px var(--mas)}.hoy.baja[data-x].en{box-shadow:0 0 0 2px var(--menos)}
+.hoy[data-x]{border-radius:99px}.hoy[data-x].en{background:var(--masfondo);box-shadow:0 0 0 2px var(--mas)}.hoy.baja[data-x].en{background:var(--menosfondo);box-shadow:0 0 0 2px var(--menos)}.hoy.quieta[data-x].en,.apagado .hoy[data-x].en{background:var(--capa);box-shadow:0 0 0 2px var(--sub)}
 .casa{display:block;flex:none;width:54px;height:62px}
 .suelta{position:fixed;left:16px;right:16px;bottom:92px;z-index:9;background:var(--tinta);color:var(--fondo);border-radius:14px;padding:13px 16px;font-weight:600;text-align:center;pointer-events:none}
 [data-x].apunta{box-shadow:0 0 0 2px var(--b-ambar);border-radius:6px}
@@ -213,8 +213,6 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 /* La curva: el precio salta sólo cuando alguien cambia; por eso va en escalones, no en una línea suave. El dibujo es la pieza del estándar */
 /* cuánto cambió ya lo dice la pastilla de arriba: el renglón del dibujo aparece sólo al recorrerlo, con el precio y el día */
 #graf .f,#graf .f2{display:none}#graf .mira~.f,#graf .mira~.f2{display:inline}
-/* Marcada para explicarla, la pastilla se queda con el fondo de su propio signo: el verde es sólo ganar */
-.hoy.baja[data-x].en{background:var(--menosfondo)}.hoy.quieta[data-x].en,.apagado .hoy[data-x].en{background:var(--capa);box-shadow:0 0 0 2px var(--sub)}
 #sinmercado{display:flex;gap:14px;align-items:center;min-height:150px;font-size:20px;font-weight:600;line-height:1.3}
 /* Calculadora: el recibo guarda su lugar, para que la tabla no salte al escribir */
 /* Dos cajas: arriba se escribe (la caja del estándar), abajo se lee lo que se recibe. El botón de dar vuelta va a caballo de las dos */
@@ -1604,17 +1602,19 @@ Marca.curva=(G,o)=>{const S=Marca,{esc,n,pct,T,fecha,LOC}=S,DIA=864e5,HORA=36e5;
   const x1=W-mr,X=t=>ml+(t-t0)/(t1-t0)*A,alta=Math.max(...pu.filter((p,i)=>i===pu.length-1||X(pu[i+1][0])>x1-izq-c.radio).map(p=>p[1])),baja=D?(hi-alta)/(hi-lo):.5,my0=compu?78:74,my=q&&baja<1?Math.max(my0,(q.alto-baja*(H-mb))/(1-baja)):my0;
   const Y=v=>D?my+(hi-v)/(hi-lo)*(H-my-mb):my+(H-my-mb)*.5,val=t=>{let v=pu[0][1];for(const[a,p]of pu){if(a>t)break;v=p}return v};
   // la cola: «ahora» es un tramito y no un filo, con el punto parado en su final
-  let d=`M${X(pu[0][0]).toFixed(1)} ${Y(pu[0][1]).toFixed(1)}`;for(const[t,v]of pu.slice(1))d+=`H${X(t).toFixed(1)}V${Y(v).toFixed(1)}`;d+=`H${x1.toFixed(1)}`;
+  // d: la línea entera · co: lo que lleva color · ras: lo que está justo en el valor de salida, donde no se ganó ni se perdió
+  const PX=[...pu.map(p=>X(p[0])),x1].map(x=>x.toFixed(1));let d=`M${PX[0]} ${Y(pu[0][1]).toFixed(1)}`,co=d,ras='';
+  pu.forEach(([,v],i)=>{const y=Y(v).toFixed(1),h=`H${PX[i+1]}`;if(i){d+='V'+y;co+='V'+y}d+=h;if(D&&v===D.ini&&PX[i]!==PX[i+1]){ras+=`M${PX[i]} ${y}${h}`;co+=`M${PX[i+1]} ${y}`}else co+=h});
   const yi=Y(pu[0][1]),yf=Y(ys.at(-1)),pie=Y(alta),cu=q?[x1-izq,pie-q.alto,W,pie]:null,xs=c.sel==null?x1:X(c.sel),vs=c.sel==null?ys.at(-1):val(c.sel);
   let s=`<svg width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="${id}a"><rect x="0" y="-9" width="${W}" height="${(yi+9).toFixed(1)}"/></clipPath><clipPath id="${id}b"><rect x="0" y="${yi.toFixed(1)}" width="${W}" height="${H}"/></clipPath></defs>`;
   if(!D)s+=`<path class="ref" d="${d}"/>`;else{const a=d+`V${yi.toFixed(1)}H${ml}Z`;
    s+=`<path class="r a" clip-path="url(#${id}a)" d="${a}"/><path class="r b" clip-path="url(#${id}b)" d="${a}"/><path class="ref" d="M${ml} ${yi.toFixed(1)}H${(cu&&yi>cu[1]&&yi<pie?cu[0]-2:x1).toFixed(1)}"/>`;
-   const linea=f=>`<path class="l a${f}" clip-path="url(#${id}a)" d="${d}"/><path class="l b${f}" clip-path="url(#${id}b)" d="${d}"/>`;
+   const linea=f=>(ras&&`<path class="l n${f}" d="${ras}"/>`)+`<path class="l a${f}" clip-path="url(#${id}a)" d="${co}"/><path class="l b${f}" clip-path="url(#${id}b)" d="${co}"/>`;
    if(c.tejido<1){const xt=x1-(x1-ml)*c.tejido;s+=linea(' fina')+`<clipPath id="${id}t"><rect x="${xt.toFixed(1)}" y="-9" width="${W}" height="${H+18}"/></clipPath><g class="teje" clip-path="url(#${id}t)">${linea('')}</g>`}else s+=linea('');
-   // máximo, mínimo y comienzo: se escriben sólo donde no pisan la línea ni otra etiqueta
+   // máximo, mínimo y comienzo: se escriben sólo donde no pisan la línea ni otra etiqueta, y el mismo número una sola vez
    const caja=(x,y,w)=>[x,y-12,x+w,y+3],tope=x1-c.radio,pisa=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],puestas=cu?[cu]:[],an=q=>corto(q).length*7.4,raya=k=>{for(let x=k[0]-2;x<=k[2]+2;x+=3){const t=t0+(x-ml)/A*(t1-t0),a=Y(val(t)),b=Y(val(t-3/A*(t1-t0)));if(Math.max(a,b)>k[1]-1&&Math.min(a,b)<k[3]+1)return true}return false};
-   if(c.sel==null&&max!==min){const ext=(q,arr)=>{const i=pu.findIndex(p=>p[1]===q);if(i<0||i===pu.length-1)return;const w=an(q);let x=Math.max(ml,Math.min(tope-w,(X(pu[i][0])+X(pu[i+1][0]))/2-w/2)),y=arr?Y(q)-8:Y(q)+17;if(cu&&pisa(caja(x,y,w),cu))x=cu[0]-w-2;if(x<ml||x+w>tope)return;puestas.push(caja(x,y,w));s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(corto(q))}</text>`};ext(max,1);ext(min,0);
-    fuera:for(let x=ml;x<tope-an(D.ini);x+=14)for(const y of[yi-6,yi+16]){const k=caja(x,y,an(D.ini));if(y>H-2||raya(k)||puestas.some(p=>pisa(k,p)))continue;s+=`<text x="${x}" y="${y.toFixed(1)}">${esc(corto(D.ini))}</text>`;break fuera}}
+   if(c.sel==null&&max!==min){const ya=new Set(),ext=(q,arr)=>{if(ya.has(corto(q)))return;const i=pu.findIndex(p=>p[1]===q);if(i<0||i===pu.length-1)return;const w=an(q);let x=Math.max(ml,Math.min(tope-w,(X(pu[i][0])+X(pu[i+1][0]))/2-w/2)),y=arr?Y(q)-8:Y(q)+17;if(cu&&pisa(caja(x,y,w),cu))x=cu[0]-w-2;if(x<ml||x+w>tope)return;puestas.push(caja(x,y,w));ya.add(corto(q));s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(corto(q))}</text>`};ext(max,1);ext(min,0);
+    if(!ya.has(corto(D.ini)))fuera:for(let x=ml;x<tope-an(D.ini);x+=14)for(const y of[yi-6,yi+16]){const k=caja(x,y,an(D.ini));if(y>H-2||raya(k)||puestas.some(p=>pisa(k,p)))continue;s+=`<text x="${x}" y="${y.toFixed(1)}">${esc(corto(D.ini))}</text>`;break fuera}}
    if(c.sel!=null)s+=`<path class="mira" d="M${xs.toFixed(1)} 46V${H-6}"/>`;
    const dif=D.ini?D.ahora/D.ini-1:0,f1=c.sel!=null?texto(vs):Math.abs(dif)<.001?T('x.igual'):(dif>0?'▲ ':'▼ ')+pct(dif),f2=c.sel!=null?fecha(c.sel):o.abajo?o.abajo(c.dias):'';
    s+=`<text class="f" x="${ml}" y="20">${esc(f1)}</text><text class="f2" x="${ml}" y="38">${esc(f2)}</text>`}
@@ -1838,11 +1838,10 @@ function hero(){const e=D.dex.est,no=e==='no';$('#haymercado').hidden=no;$('#sin
 const G=$('#graf');G.dataset.x='semana';
 const Curva=Marca.curva(G,{dias:E.R,texto:quai,corto:v=>n(v,2),titulo:d=>T('x.dibujo',{x:durL(d*DIA)}),tabla:$('#tabla'),hasta:AHORA,
  alto:()=>ESC()?Math.max(210,G.clientHeight):/* en ancho la hoja de estilo le da el alto: la curva llega hasta donde termina la columna de al lado */Math.max(172,Math.min(222,innerHeight-496)),
- datos:()=>{if(D.dex.est==='lee'||D.dex.est==='no')return null;const m=mercado();if(m.d==null)return null;if(E.seg>=1)return{ini:m.ini,pasos:D.dex.hist,ahora:m.p};const x=E.de+(m.p-E.de)*E.seg;return{ini:m.ini,pasos:D.dex.hist.map(([t,v])=>[t,t>=E.tseg&&v===m.p?x:v]),ahora:x}}});
-// Un número se escribe una vez: si la salida es también el máximo o el mínimo, ya está
-const unaVez=()=>{const h=G.innerHTML||'',ya=new Set,s=h.replace(/<text x="[^"]*" y="[^"]*">([^<]*)<\/text>/g,(t,v)=>ya.has(v)?'':(ya.add(v),t));if(s!==h)G.innerHTML=s};
-Curva.alSoltar=unaVez;
-function grafico(){if(D.dex.est==='no')return;Curva.dias=E.R;Curva.dibuja();unaVez()}
+ datos:()=>{if(D.dex.est==='lee'||D.dex.est==='no')return null;const m=mercado();if(m.d==null)return null;
+  // La historia trae el precio con seis decimales y el fondo lo da entero. Si es el mismo (la medida de lecturas.js, ponerAlDia), «ahora» sigue en el último escalón: con esa diferencia, un tramo sin cambio terminaba con la punta de color
+  const u=D.dex.hist.at(-1)[1],p=Math.abs(u/m.p-1)<1e-6?u:m.p;if(E.seg>=1)return{ini:m.ini,pasos:D.dex.hist,ahora:p};const x=E.de+(p-E.de)*E.seg;return{ini:m.ini,pasos:D.dex.hist.map(([t,v])=>[t,t>=E.tseg&&v===p?x:v]),ahora:x}}});
+function grafico(){if(D.dex.est==='no')return;Curva.dias=E.R;Curva.dibuja()}
 // ——— Cambiar: el resultado aparece mientras se escribe
 const MONTOS=[1,10,100,1000,1e4];
 // con cuántos decimales se escribe lo que se recibe
