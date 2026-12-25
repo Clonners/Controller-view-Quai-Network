@@ -14,8 +14,9 @@ const delEstandar=n=>txt(PZ,n).replace(/url\(((?:\.\.\/)*[\w/-]*?([\w-]+\.woff2)
 const css=[...['marca.css','piezas.css','bichito.css'].map(delEstandar),pag('panel.css')].join('\n');
 const guion=s=>'<script>\n'+s.trim().replace(/<\/(script)/gi,'<\\/$1').replace(/<!--/g,'<\\!--')+'\n</script>';
 const logo=txt(PZ,'logo.svg').trim(),muestra=JSON.parse(txt('_panel/muestra.json')),textos=JSON.parse(pag('textos.json'));
-// Los tamaños de las voces grabadas y su huella: si se graban de nuevo, cambian acá
-const voces=JSON.parse(pag('voces.json')),HUELLA=Object.fromEntries(['ru','ja','zh'].map(l=>[`lengua/${l}.js`,huella(`lengua/${l}.js`)]));
+// La voz: voz-local.js va ANTES de ser.js (deja hablar sólo a las voces que están en el aparato); lo que arma las frases grabadas, después. Viajan adentro
+// de la página: al prender la voz se pide un solo archivo, el banco. Su dirección lleva la huella: si se graba de nuevo, cambia sola
+const ser=n=>txt('_estandar/ser',n+'.js'),GRABADA=['hilo','pixel','habla','voz-grabada'].map(ser).join('\n');
 const PIEZAS=['memoria','ayudas','voz','bichito','panel','borde','lugar','pista','app','arranque','dibujo'].map(n=>pag(n+'.js')).join('\n');
 const html=`<!doctype html>
 <!-- Este archivo lo arma _panel/armar.mjs con las fuentes de _panel/. No se edita a mano. -->
@@ -46,7 +47,9 @@ ${css.trim()}
 <div id="lienzo">${pag('panel.html').trim().replace(/\{\{logo\}\}/g,logo)}</div>
 ${guion('const TEXTOS='+JSON.stringify(textos)+';\n'+pag('textos.js'))}
 ${guion(txt('_panel/lecturas.js'))}
-${guion(`const HUELLA=${JSON.stringify(HUELLA)};\nconst VOZ5=${JSON.stringify(voces.idiomas)};\nconst TIMBRE5=${JSON.stringify(voces.timbre)};\nwindow.__SIN_PANTALLA=true;\n`+txt('_estandar/ser/ser.js'))}
+${guion(ser('voz-local'))}
+${guion('window.__SIN_PANTALLA=true;\n'+ser('ser'))}
+${guion(`const BANCO=${JSON.stringify(v('voz/es.bin'))};\n`+GRABADA)}
 ${guion(txt('_estandar/marca/bichito.js'))}
 ${guion(`(()=>{"use strict";
 // Si el programa no puede arrancar en este aparato, queda a la vista la página sin programa

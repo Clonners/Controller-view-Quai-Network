@@ -47,7 +47,7 @@ for(const[e,hace]of Object.entries(ESTADOS))caso(`red ${e}: la palabra y el colo
 const barraMin=q=>dice(q.html('#v-min'));
 for(const[min,k]of[['sin','c.nadie'],['mudo','c.no'],['no','c.no']])caso(`minería en la barra, sin nodo propio (${min}): no sale «0»`,async()=>{for(const idioma of IDIOMAS){const q=await abre({min,idioma,seg:60});assert.equal(barraMin(q),q.p.T(k),idioma)}});
 caso('minería en la barra, sin nodo propio y con mineros: cuántos hay',async()=>{const q=await abre();assert.equal(llano(barraMin(q)),llano(q.p.T('n.de',{a:'7',b:'9'})))});
-caso('minería en la barra, con tu nodo: un 0 leído de verdad se muestra',async()=>{const q=await abre({min:'sin',recuerdo:{pagina:{nodo:'https://minodo.com'}}});q.p.L.verNodo('https://minodo.com');await q.hasta(q.ya+3e3);assert.equal(q.p.D.nodo.mio.est,'ok');assert.equal(barraMin(q),'0')});
+caso('minería en la barra, con tu nodo: un 0 leído de verdad se muestra',async()=>{const q=await abre({min:'sin',recuerdo:{pagina:{nodo:'https://example.com'}}});q.p.L.verNodo('https://example.com');await q.hasta(q.ya+3e3);assert.equal(q.p.D.nodo.mio.est,'ok');assert.equal(barraMin(q),'0')});
 
 let mal=0;for(const[n,f]of casos)try{await f();console.log('bien  '+n)}catch(e){mal++;console.log('MAL   '+n+'\n      '+String(e.message).split('\n')[0].slice(0,300))}
 console.log(`${casos.length-mal} de ${casos.length} casos bien`);process.exitCode=mal?1:0;

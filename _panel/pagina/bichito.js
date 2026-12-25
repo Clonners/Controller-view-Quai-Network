@@ -102,12 +102,13 @@ const B=(()=>{ const H0=LIENZO;
   function aVista(e,v,tope){ if(RAIZ.hasAttribute('data-ka-entrada')||$('.ka-entrada')){ setTimeout(()=>e.isConnected&&aVista(e,v,tope),200); return; } const r=e.getBoundingClientRect(), pie=innerWidth<1000?92:24, d=(v==='tx'?$('.tx',e):v||e).getBoundingClientRect().bottom-(innerHeight-pie); const q=tope&&$(tope), m=Math.min(d,r.top-110,q&&q.offsetParent?q.getBoundingClientRect().top-44:1e9); if(m>0&&!b.sinMirar) baja(m); } // tope: lo que no puede irse de la vista cuando habla por su cuenta
   function baja(d,fin){ if(QUIETO){ scrollBy(0,d); fin&&fin(); return; } let y=0; anima(.3,k=>{ const n=d*suave(k); scrollBy(0,n-y); y=n; },fin); } b.baja=baja;
   b.cierra=(aCasa)=>{ callar(); if(!H) return; const h=H; H=null; boton.setAttribute('aria-expanded','false'); h.de&&h.de.classList.remove('en'); h.de&&h.de.removeAttribute('aria-expanded'); b.animo=b.base||'tranquilo'; boca=null; const v=h.e.offsetHeight; h.e.style.height=v+'px'; if(h.e.contains(document.activeElement)&&h.de) h.de.focus({preventScroll:true}); anima(.16,k=>h.e.style.height=v*(1-suave(k))+'px',()=>h.e.remove()); if(aCasa&&b.alCallar) b.alCallar(h); };
-  b.tira=()=>{ callar(); if(H){ H.de&&H.de.classList.remove('en'); H.e.remove(); H=null; boton.setAttribute('aria-expanded','false'); } boca=null; b.animo=b.base||'tranquilo'; };
+  b.tira=()=>{ callar(); if(H){ H.de&&H.de.classList.remove('en'); H.de&&H.de.removeAttribute('aria-expanded'); H.e.remove(); H=null; boton.setAttribute('aria-expanded','false'); } boca=null; b.animo=b.base||'tranquilo'; };
   // Voz: apagada hasta que la prendés con el parlante de arriba, y sólo en un idioma con voz aprobada (X.hayVoz, en memoria.js). Lee lo que le preguntaste, no lo que dice solo (voz.js)
   b.voz=!!X.voz; function callar(){ Voz.calla(); }
-  function enVoz(){ const h=H; if(!h||!X.hayVoz()) return; callar(); boca=null; Voz.dice(h.t,X.l,null,()=>{ if(h===H&&!$('.nota',h.e)){ const n=document.createElement('p'); n.className='nota'; n.textContent=T('a.voz.no'); $('.tx',h.e).after(n); h.e.style.height=''; } }); }
+  function enVoz(){ const h=H; if(!h||!X.hayVoz()) return; callar(); boca=null; Voz.dice(h.t,X.l,()=>{ if(h===H&&!$('.nota',h.e)){ const n=document.createElement('p'); n.className='nota'; n.textContent=T('a.voz.no'); $('.tx',h.e).after(n); h.e.style.height=''; } }); }
   b.vivo=vivo;
-  b.habla=v=>{ b.voz=v; X.alVoz(v); v?enVoz():callar(); };
+  b.ponVoz=v=>{ b.voz=v; if(v) Voz.prende(); else { callar(); Voz.apaga(); } }; // sin hablar: es también lo que se hace cuando se cambió en otra pestaña
+  b.habla=v=>{ X.alVoz(v); b.ponVoz(v); v&&enVoz(); };
   // ——— Tocarlo
   let toques=[]; b.toque=(x,y)=>{ const t=ahora(); b.ult=t; if(b.sent){ b.sent=false; b.hace('despierta'); return 'despierta'; }
     toques=toques.filter(v=>t-v<1.2); toques.push(t); const c=b.caja, fx=(x-c.x)/c.w, fy=(y-c.y)/c.h; if(x==null||fy<.6) b.hace('cosquillas',{mucha:toques.length>=3}); else b.hace('tiron',{i:lim(Math.floor(fx*4),0,3)}); return toques.length; };

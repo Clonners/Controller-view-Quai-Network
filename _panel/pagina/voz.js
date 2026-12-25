@@ -1,23 +1,24 @@
-// voz.js — la voz grabada de siempre (carpeta voz/), frase por frase. Sólo lee lo que le preguntás, y sólo si el parlante de arriba está prendido.
-// ser.js arma cada frase con pedazos grabados. Si a una frase le falta un pedazo, o la grabación no baja, la dice la voz del aparato.
+// voz.js — la voz del bichito: la grabada (_estandar/ser/voz-grabada.js, un solo archivo: voz/es.bin) y, mientras no llegó o si no puede, la del aparato.
+// Sólo lee lo que le preguntás, y sólo si el parlante de arriba está prendido. Apagada no pide nada.
+// El filtro va antes de elegir la voz: una frase con una dirección, un correo, una clave o un número tapado no la dice ninguna de las dos. Queda escrita.
 const SER=window.Ser5;
-const Voz=(()=>{const S=SER.vozS;let de=null,bt=null,alFin=null,ronda=0;
- SER.cfg=SER.cfg||{};SER.mem=SER.mem||{};SER.mem.vozDe=MEM.vozDe;SER.guardar=()=>{MEM.vozDe=SER.mem.vozDe||{};guarda()};
- const LETRAS={ru:'lengua/ru.js',ja:'lengua/ja.js',zh:'lengua/zh.js'},_pide={};
- // ruso, japonés y chino traen sus reglas aparte: se bajan recién cuando alguien quiere escuchar en ese idioma
- const lengua=l=>!LETRAS[l]?Promise.resolve():_pide[l]??=new Promise(si=>{const s=document.createElement('script');s.src=LETRAS[l]+(HUELLA[LETRAS[l]]?'?v='+HUELLA[LETRAS[l]]:'');s.onload=s.onerror=()=>si();document.head.append(s)});
- const calla=()=>{ronda++;const h=!!de;de=null;alFin=null;if(bt){bt.setAttribute('aria-pressed','false');bt=null}if(h||S.on)try{SER.vozOnOff(false)}catch(e){}};
- const suelta=()=>{const f=alFin;calla();f&&f()};
- // «despierta» el audio dentro del toque: después de bajar una grabación, el navegador ya no lo permitiría
- const despierta=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!S.ac)S.ac=new A();S.ac&&S.ac.state!=='running'&&S.ac.resume().catch(()=>{});const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}};
- const di=(t,l,modo)=>{const antes=S.modo;if(modo)S.modo=modo;try{SER.idioma=l;SER.voz={partes:[t],regla:'x'};SER.vozOnOff(true)}finally{S.modo=antes}};
- return{suena:()=>!!de,pista:()=>de&&S.hablando&&S.pista||null,calla,
-  dice(t,l,boton,no,fin){calla();const yo=++ronda;de=t;bt=boton;alFin=fin;boton&&boton.setAttribute('aria-pressed','true');despierta();
-   lengua(l).then(()=>{if(yo!==ronda)return;let aparato=false;di(t,l);const t0=performance.now();
-    const mira=()=>{if(yo!==ronda)return;const f=S.fila||{};
-     if(f.via==='falta'&&!aparato){aparato=true;di(t,l,'a');return setTimeout(mira,60)}
-     if(f.via==='sin'||f.via==='bloqueada'){calla();return no&&no(f.via)}
-     if(!S.hablando&&performance.now()-t0>150)return suelta();
-     setTimeout(mira,80)};setTimeout(mira,60)})},
-  otras:l=>{try{return SER.vozOtras(l).length}catch(e){return 0}},nombre:l=>{try{return SER.vozNombre(l)}catch(e){return null}},
-  otra(l){SER.idioma=l;SER.voz=null;try{SER.otraVoz()}catch(e){}guarda()},ultima:()=>S.ultima,calienta(l){SER.idioma=l;try{SER.vozCalentar()}catch(e){}}}})();
+const Voz=(()=>{const privado={test:t=>Habla.PRIVADO.test(t)||/0x[0-9a-f]|[•●*]{2}/i.test(t)};/* también la dirección acortada, «0x12…ab», que el filtro del estándar deja pasar */
+ // La pieza guarda el banco entero mientras alguien la escuche, y ella misma se anota en la ventana. Lo que anota se guarda acá para poder soltarla al apagar: así el banco no queda en memoria.
+ let grabada=null,suyo=[],baja=null;/* baja: la bajada en curso, o null */
+ const abre=()=>{const era=window.addEventListener;window.addEventListener=(t,f)=>{suyo.push([t,f]);era.call(window,t,f)};
+  try{return VozGrabada.crear({motor:[],banco:BANCO,fichas:t=>Decir6.fichas(t,'es'),privado,prendida:()=>X.voz&&X.hayVoz()})}finally{window.addEventListener=era}};
+ const prende=()=>{if(VOZ!=='grabada'||!X.voz||!X.hayVoz())return;grabada=grabada||abre();const yo=baja=Promise.all([baja,grabada.prende()]).then(()=>{if(baja===yo)baja=null})};
+ const apaga=()=>{if(!grabada)return;grabada.apaga();for(const[t,f]of suyo)removeEventListener(t,f);suyo=[];grabada=baja=null};
+ for(const t of['online','pageshow'])addEventListener(t,prende);/* van antes que los de la pieza: así se sabe que está bajando */
+ let suena=null;/* lo que se está diciendo: {calla, pista} */
+ const seg=()=>performance.now()/1e3,calla=()=>{const s=suena;suena=null;if(s)s.calla()};
+ // la boca sigue al sonido: la misma pista de siempre, estirada a lo que dura de verdad
+ const boca=(yo,t,l,dura)=>{const p=SER.pistaDe(t,l),k=dura&&p.fin?dura/p.fin:1,t0=seg();yo.pista={ev:p.ev.map(([a,f])=>[a*k,f]),reloj:()=>seg()-t0}};
+ const delAparato=(t,l,no)=>{const yo=suena={calla(){try{speechSynthesis.cancel()}catch(e){}}},fin=()=>{if(suena===yo)suena=null},
+   // el aparato no puede. Si el banco está llegando todavía no se sabe si hay voz: se espera a que termine y ahí la dice la grabada, o sale el aviso
+   mal=()=>{if(suena!==yo)return;if(!baja){suena=null;return no()}const g=grabada;baja.then(()=>{if(suena!==yo)return;suena=null;if(g===grabada)g.puede(t)?dice(t,l,no):no()})};
+  try{const u=yo.u=new SpeechSynthesisUtterance(SER.decir?SER.decir(t,l):t);u.lang=LOC();u.onstart=()=>{if(suena===yo)boca(yo,t,l)};u.onend=fin;u.onerror=mal;speechSynthesis.speak(u)}catch(e){mal()}};
+ return{calla,privado,prende,apaga,pista:()=>suena&&suena.pista||null,dice};
+ function dice(t,l,no){calla();if(!X.hayVoz()||privado.test(t))return;const plan=grabada&&grabada.puede(t);if(!plan)return delAparato(t,l,no);
+   const yo=suena={calla(){}};yo.calla=grabada.di(plan,{empieza:dura=>{if(suena===yo)boca(yo,t,l,dura)},termina(){if(suena===yo)suena=null},falla(){if(suena===yo){suena=null;delAparato(t,l,no)}}}).calla}})();
+Voz.prende(); // quien la dejó prendida la encuentra lista; con la voz apagada esto no pide nada
