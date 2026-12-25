@@ -11,7 +11,9 @@ caso('la página lleva la pieza del estándar tal cual, y no dibuja otra curva p
  for(const f of['panel.js','lugar.js','arranque.js'])assert.ok(!/<path class="[lr] /.test(lee('pagina/'+f)),f+' dibuja su propia línea')});
 caso('la voz del Panel es la que tenía',()=>assert.equal(createHash('sha256').update(fs.readFileSync(path.join(RAIZ,'voz/es.bin'))).digest('hex'),'4b2379af26bd4ee0866404cf853c7b29c8bb8361989aa26daa7b05ec3b8df73d'));
 
-for(const dias of[1,7])caso(`«${dias===1?'Un día':'7 días'}»: arriba del comienzo verde y abajo rojo, en línea y en relleno`,async()=>{for(const pantalla of[390,1280])for(const f in FORMAS){const h=(await con(f,{pantalla,dias})).html('#graf');for(const k of['l a','l b','r a','r b'])assert.ok(h.includes(`<path class="${k}"`),f+': falta '+k)}
+for(const dias of[1,7])caso(`«${dias===1?'Un día':'7 días'}»: arriba del comienzo verde y abajo rojo, en línea y en relleno`,async()=>{for(const pantalla of[390,1280])for(const f in FORMAS){const h=(await con(f,{pantalla,dias})).html('#graf');for(const k of['r a','r b'])assert.ok(h.includes(`<path class="${k}"`),f+': falta '+k);
+  // la línea lleva sólo los colores que le tocan: la que nunca bajó del comienzo no tiene rojo, y al revés
+  for(const[k,va]of[['l a',f!=='baja'],['l b',f!=='sube']])assert.equal(h.includes(`<path class="${k}"`),va,f+(va?': falta ':': sobra ')+k)}
  for(const tema of['claro','oscuro'])for(const ancho of[390,1280]){const g={de:'div',id:'graf',clases:['graf']},s=(...clases)=>estilo({de:'path',clases,padre:{de:'svg',padre:g}},{ancho,tema}),v=k=>estilo({de:'i',attrs:{style:''},clases:[k==='mas'?'bien':'frenada','lat']},{ancho,tema}).background;
   assert.equal(s('l','a').stroke,v('mas'));assert.equal(s('l','b').stroke,v('menos'));assert.notEqual(v('mas'),v('menos'));assert.equal(s('r','a').fill,v('mas'));assert.equal(s('r','b').fill,v('menos'))}});
 
