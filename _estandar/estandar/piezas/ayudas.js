@@ -18,7 +18,7 @@ S.M=s=>s?s[0].toLocaleUpperCase(S.LOC())+s.slice(1):s;
 // Números, con la escritura del idioma elegido
 const _n={},nf=o=>_n[L()+JSON.stringify(o)]??=new Intl.NumberFormat(S.LOC(),o);
 const n=S.n=(v,d=0,min=d)=>nf({maximumFractionDigits:d,minimumFractionDigits:min}).format(v);
-S.pct=(v,d=1)=>n(Math.abs(v)*100,d)+N+'%';S.usd=v=>n(v,Math.abs(v)<1&&v?3:2)+N+'USD';
+S.pct=(v,d=1)=>n(Math.abs(v)*100,d)+N+'%';S.usd=v=>'US$'+N+n(v,Math.abs(v)<1&&v?3:2);
 // Número grande: los decimales y la unidad van chicos. Sirve en los seis idiomas (coma o punto)
 S.num=(v,d,u)=>{const p=nf({maximumFractionDigits:d,minimumFractionDigits:d}).formatToParts(v),i=p.findIndex(x=>x.type==='decimal'),t=a=>a.map(x=>x.value).join('');return(i<0?t(p):t(p.slice(0,i))+'<small>'+t(p.slice(i))+'</small>')+(u?`<i>${u}</i>`:'')};
 // Lo que escribe la persona: coma o punto, los dos valen. Devuelve NaN si no es un número
@@ -61,10 +61,11 @@ S.cambio=(d,tras='',x)=>{const q=Math.abs(d)<.001;return `<span class="hoy${q?' 
 S.hoja=d=>{if(!d._l){d._l=1;d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-cierra]'))d.close()})}d.showModal()};
 // Una elección entre pocas (.seg)
 S.elige=(g,f)=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.$$('button',g).forEach(q=>q.setAttribute('aria-pressed',q===b));f(b)});
-// La luz elegida se recuerda en 'mm-theme', la misma clave del Portal instalado. Marca.luces($('#luz')) arma el selector de Ajustes
-const g=S.guarda('mm-theme'),sabe=/^(light|dark)$/.test(g);const pinta=()=>S.luz(document.documentElement.dataset.theme||(sabe?g:null));pinta();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>document.documentElement.dataset.theme||S.luz(null));
-S.luces=e=>{S.$$('button',e).forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(sabe?g:'')));S.elige(e,b=>{const l=b.dataset.l||null;S.luz(l);S.guarda('mm-theme',l)})};
+// La luz elegida se recuerda en 'mm-theme', la misma clave del Portal instalado. Sin elegir, la del aparato. Marca.luces($('#luz')) es el botón de arriba: apretado es noche. Elegir la misma que tiene el aparato es volver a seguirlo
+const de=matchMedia('(prefers-color-scheme: dark)'),g=S.guarda('mm-theme'),sabe=/^(light|dark)$/.test(g);const pinta=()=>S.luz(document.documentElement.dataset.theme||(sabe?g:null));pinta();
+de.addEventListener('change',()=>document.documentElement.dataset.theme||S.luz(null));
+S.luces=e=>{const noche=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':de.matches},di=()=>{e.setAttribute('aria-pressed',noche());e.setAttribute('aria-label',e.title=T('a.noche'))};
+ di();S.alIdioma.push(di);de.addEventListener('change',di);e.onclick=()=>{const n=!noche(),l=n===de.matches?null:n?'dark':'light';S.luz(l);S.guarda('mm-theme',l);di()}};
 // Las fuentes de la página y cuándo un dato es viejo. No hay un plazo elegido: es viejo por un hecho de su fuente (ESTANDAR.md, 8)
 //   lee: por cada fuente, async({signal})=>({d,v,cabeza,vence}). d, el dato; si no se pudo leer, que tire un error.
 //        signal corta el pedido cuando la fuente se da por callada: pasásela a cada fetch

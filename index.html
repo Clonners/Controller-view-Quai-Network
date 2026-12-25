@@ -62,6 +62,8 @@ h2,h3{font-size:17px;font-weight:600;line-height:1.3}
 .bl{margin-top:34px;min-width:0}.dos>:first-child{margin-top:0}.dos{display:grid;grid-template-columns:minmax(0,1fr)}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:608px;margin:0 auto;padding:10px 24px 2px}
 .cab .der{display:flex;gap:6px;margin-right:-10px}.ico{border:0;background:none;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--sub);padding:0 8px;text-decoration:none}
+/* Luz y parlante: dibujo solo, con su nombre en aria-label. El estado también se ve sin color: la luna llena, la raya sobre el parlante */
+.ico[aria-pressed] svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ico[aria-pressed=true]{color:var(--tinta)}#luz[aria-pressed=true] path{fill:currentColor}.ico[aria-pressed=true] .calla,.ico[aria-pressed=false] .suena{display:none}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.logo img,.logo svg{width:30px;height:30px;flex:none;overflow:visible}
 /* El logo, el bichito con carita: cada capa en el color del tema (color-scheme). Los mismos renglones que paquete/marca.css */
 .km-logo-svg .km-tinta { fill: currentColor; }
@@ -80,7 +82,7 @@ h2,h3{font-size:17px;font-weight:600;line-height:1.3}
 .abajo{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--fondo);border-top:1px solid var(--linea);padding:7px 8px calc(9px + env(safe-area-inset-bottom))}
 .abajo a{flex:1 1 0;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;border-radius:12px;padding:6px 3px;font-size:13px;font-weight:500;line-height:1.25;color:var(--sub)}
 .abajo a[aria-current]{background:var(--capa);color:var(--tinta)}.abajo b{font-size:17px;font-weight:600;color:var(--tinta);white-space:nowrap;letter-spacing:-.01em}.abajo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.abajo a[aria-current] svg{color:var(--mas)}
-/* Con .cuelga (sólo el Panel), «estás acá» es un nudo en tinta colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra, y es el ámbar. Con «Red» elegida quedan casi pegados: del mismo color se confundían */
+/* Con .cuelga (sólo el Panel), «estás acá» es un nudo en tinta colgado del borde de la barra. No es el punto del estado (.lat): ése va adentro, al lado de su palabra, y lleva el color de esa palabra */
 .cuelga a{position:relative}.cuelga b{color:var(--sub)}.cuelga a[aria-current]{background:none}.cuelga a[aria-current] b{color:var(--tinta)}
 .cuelga a[aria-current]::before{content:"";position:absolute;top:-13px;left:calc(50% - 5.5px);width:11px;height:11px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 3px var(--fondo);forced-color-adjust:none}
 
@@ -100,7 +102,9 @@ h2,h3{font-size:17px;font-weight:600;line-height:1.3}
 /* la doble: el nombre, chico, arriba; el valor, debajo. Para valores que son palabras y no entran al lado */
 .fila.doble>span>small:first-child{font-size:15px;margin:0 0 1px}.fila.doble>span>b{font-weight:600}
 a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fila::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.chap{display:inline-flex;flex:none;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.chap::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--mas)}.chap.esp::before{background:var(--b-ambar)}.chap.mal::before{background:var(--menos)}.chap.nd::before{background:var(--fondo);border:2px solid var(--b-gris)}
+.chap{display:inline-flex;flex:none;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.chap::before,.lat{width:10px;height:10px;flex:none;border-radius:50%;background:var(--mas)}.chap::before{content:""}
+/* El punto dice lo mismo que la palabra que tiene al lado, en .chap y en .lat: bien, verde · .esp, para mirar, ámbar · .mal, rojo · .nd, sin dato, hueco. Es la única lista de colores del estado */
+.chap.esp::before,.lat.esp{background:var(--b-ambar)}.chap.mal::before,.lat.mal{background:var(--menos)}.chap.nd::before,.lat.nd{background:var(--fondo);border:2px solid var(--b-gris)}
 .fila:has(>.med){flex-wrap:wrap}.fila>.med{flex:0 0 100%;margin-top:0}.med{display:block;height:8px;margin-top:9px;border-radius:5px;background:var(--linea);overflow:hidden}.med svg{display:block;width:100%;height:100%}.med rect{fill:var(--mas)}
 .pn{counter-reset:paso;list-style:none;margin-top:14px;padding:0}.pn>li{counter-increment:paso;position:relative;padding:0 0 18px 44px}.pn>li::before{content:counter(paso);position:absolute;left:0;top:-2px;width:29px;height:29px;border:1.5px solid var(--tinta);border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px}.pn>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:31px;bottom:5px;width:1.5px;background:var(--linea)}
 
@@ -129,7 +133,7 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 .hueso{display:inline-block;border-radius:7px;background:var(--linea);color:transparent!important;user-select:none;line-height:.86;vertical-align:baseline;text-decoration:none!important;animation:hueso 1.5s ease-in-out infinite alternate}.hueso *{color:transparent!important}@keyframes hueso{to{opacity:.5}}
 .sello{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--tinta);font-weight:500}.sello::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--b-ambar)}
 .apagado .valor,.apagado .dice,.apagado .fila b{color:var(--sub)}.apagado .hoy{background:var(--capa);color:var(--sub)}
-.lat{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--b-ambar);margin-right:6px;vertical-align:1px}.lat.hueco{background:none;box-shadow:inset 0 0 0 1.8px var(--b-gris)}
+.lat{display:inline-block;margin-right:6px;vertical-align:1px}
 
 /* ── La curva: ocupa de borde a borde en el celular ── */
 .graf{margin:14px -24px 0;position:relative;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.graf:focus-visible{outline-offset:-3px}.graf svg{display:block;overflow:visible}
@@ -161,7 +165,9 @@ a.fila{align-items:center;gap:10px;text-decoration:none}a.fila>span{flex:1}a.fil
 .capa-b{position:absolute;inset:0;overflow-x:clip;pointer-events:none;z-index:3}.capa-b.viaja{z-index:-1}.capa-b.fija{position:fixed}.capa-b.arriba{z-index:9}
 .bicho{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;font:20px/1.2 "Kataribe Mono",monospace;letter-spacing:0;word-spacing:0;font-variant-numeric:normal;color:var(--tinta);white-space:pre;pointer-events:none;user-select:none;-webkit-user-select:none}
 .bicho .a{color:var(--b-ambar)}.bicho .g{color:var(--b-gris);background:radial-gradient(circle at 50% 56%,var(--fondo) 3.6px,transparent 4.2px)}.bicho .n{font-weight:700}
-.punto-b{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--b-ambar);border:2.5px solid var(--b-ambar);transform-origin:7px 7px;pointer-events:none}.punto-b.hueco{background:var(--fondo)}
+/* la última pata y la punta de la curva: un trazo y un solo nudo. Mientras se la recorre, el nudo es el punto elegido */
+.hilo-b{position:absolute;left:0;top:0;width:2px;margin-left:-1px;background:var(--tinta);pointer-events:none}.nudo-b{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:50%;background:var(--b-ambar);pointer-events:none}.nudo-b.hueco{background:var(--fondo);border:2px solid var(--b-gris)}.nudo-b.sin{opacity:0}
+.hilo-b[hidden],.nudo-b[hidden]{display:none}.graf.atada .pt.fin{visibility:hidden}.graf .l.fina{stroke-width:1}.graf .pt.hueco{fill:var(--fondo);stroke:var(--b-gris)}
 #ser{position:absolute;left:0;top:0;border:0;padding:0;background:none;z-index:4;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}#ser.fija{position:fixed;z-index:8}.explora #ser{pointer-events:none}
 .habla{overflow:hidden;position:relative;text-align:left}.habla .in{display:grid;grid-template-columns:minmax(0,1fr) 54px;grid-template-areas:"tx si";align-items:center;padding:10px 0 4px}
 .habla .tx{grid-area:tx;padding-right:12px;align-self:center}.habla .sitio{grid-area:si;width:54px;height:72px}.habla .det,.habla .nota{grid-column:1/-1}
@@ -204,8 +210,11 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 .usd{position:relative}.usd::after{content:"";position:absolute;inset:-5px 0}
 .hueso{width:calc(var(--n)*.5em);max-width:100%}.hueso::before{content:'0'}
 .dice .hueso{display:block}.dice .hueso+.sr+.hueso{margin-top:.2em}/* cargando, cada tono en su renglón: juntas se salían de la columna */
-/* La curva: el precio salta sólo cuando alguien cambia; por eso va en escalones, no en una línea suave. La guía une el rótulo con su punto */
-.graf .l.n{stroke:var(--sub)}.graf .guia{stroke:var(--sub);stroke-width:1;opacity:.7;fill:none}
+/* La curva: el precio salta sólo cuando alguien cambia; por eso va en escalones, no en una línea suave. El dibujo es la pieza del estándar */
+/* cuánto cambió ya lo dice la pastilla de arriba: el renglón del dibujo aparece sólo al recorrerlo, con el precio y el día */
+#graf .f,#graf .f2{display:none}#graf .mira~.f,#graf .mira~.f2{display:inline}
+/* Marcada para explicarla, la pastilla se queda con el fondo de su propio signo: el verde es sólo ganar */
+.hoy.baja[data-x].en{background:var(--menosfondo)}.hoy.quieta[data-x].en,.apagado .hoy[data-x].en{background:var(--capa);box-shadow:0 0 0 2px var(--sub)}
 #sinmercado{display:flex;gap:14px;align-items:center;min-height:150px;font-size:20px;font-weight:600;line-height:1.3}
 /* Calculadora: el recibo guarda su lugar, para que la tabla no salte al escribir */
 /* Dos cajas: arriba se escribe (la caja del estándar), abajo se lee lo que se recibe. El botón de dar vuelta va a caballo de las dos */
@@ -232,7 +241,7 @@ section{position:relative}.tema{margin-top:38px;scroll-margin-top:14px}#mercado{
 /* La tira de bloques */
 .tira{margin:14px 0 0;position:relative}.tira svg{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 24px);mask-image:linear-gradient(90deg,transparent 2px,#000 24px)}.tira .h{stroke:var(--tinta);stroke-width:1.4}.tira .h.e{stroke-dasharray:1.5 5;stroke-linecap:round;stroke-width:2}.tira rect{fill:var(--fondo);stroke:var(--b-gris);stroke-width:1.6}
 /* Un color por estado de la red, el mismo en el punto de la barra y en los bloques de la tira; dato viejo o sin dato, hueco */
-.lat.bien{background:var(--mas)}.lat.lenta{background:var(--b-ambar)}.lat.frenada{background:var(--menos)}
+.lat.bien{background:var(--mas)}.lat.lenta{background:var(--b-ambar)}.lat.frenada{background:var(--menos)}.lat.hueco{background:none;box-shadow:inset 0 0 0 1.8px var(--b-gris)}
 .tira.bien rect,.tira.lenta rect,.tira.frenada rect{stroke:var(--fondo);stroke-width:2}.tira.bien rect{fill:var(--mas)}.tira.lenta rect{fill:var(--b-ambar)}.tira.frenada rect{fill:var(--menos)}
 #red #redf{margin-top:14px}.tira .pt{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:2px}.tira text{fill:var(--sub);font-size:13px;text-anchor:middle}.tira.vacia .h{stroke:var(--b-gris);opacity:.45}
 /* Mineros: un nudo por minero */
@@ -1482,10 +1491,12 @@ function leer(txt){const F=txt.split('\n').map(l=>[...l.padEnd(12)]),cual=(i,c)=
 function sigue(pre,o={}){const capa=pre.parentNode,cl=n=>capa.getElementsByClassName(n),HL=cl('h-l'),HN=cl('h-n'),HB1=cl('hilo-b'),NB=cl('nudo-b'),HQ=cl('h-q');let sec=false;
  const tr3=e=>{const m=(e.style.transform||'').match(/translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)(?:\s*scale\(([\d.e-]+)\))?/);return m?[+m[1],+m[2],m[3]===undefined?1:+m[3]]:null},ve=(e,v)=>{const x=v?'':'hidden';if(e&&e.style.visibility!==x)e.style.visibility=x};
  const puntas=()=>{const r=[null,null,null,null];for(let i=0;i<4&&i<HL.length;i++){const a=HL[i],b=HN[i];if(sec){ve(a,0);ve(b,0)}if(!b||b.hidden)continue;const m=tr3(b),d=parseFloat(b.style.width)||9;if(m)r[i]={x:m[0]+d/2,y:m[1]+d/2,r:d/2*Math.max(.3,m[2]),ll:b.classList.contains('hueco')?0:1}}
-  for(let j=0;j<HB1.length;j++){const a=HB1[j],b=NB[j];if(sec){ve(a,0);ve(b,0)}if(!b||b.hidden)continue;const m=tr3(b);if(!m)continue;const i=tope(Math.round(((m[0]-v.x)/v.k+30)/20),0,3);r[i]={x:m[0],y:m[1],r:4.5,ll:b.classList.contains('hueco')?0:1}}
+  for(let j=0;j<HB1.length;j++){const a=HB1[j],b=NB[j];if(sec){ve(a,0);ve(b,0)}if(!b||b.hidden)continue;const m=tr3(b);if(!m)continue;const i=tope(Math.round(((m[0]-v.x)/v.k+30)/20),0,3);r[i]={x:m[0],y:m[1],r:b.classList.contains('sin')?.5:(parseFloat(b.style.width)||9)/2,ll:b.classList.contains('hueco')?0:1}}
   // la comida que sube por el hilo: va por adentro
   const c=HQ[0];if(c&&sec){ve(c,0);const m=tr3(c),d=parseFloat(c.style.width)||9,p=r[3];if(m){const y0=v.y+HB*v.k/U,y1=p?p.y:y0+60;v.bulto(3,tope(1-(m[1]+d/2-y0)/Math.max(20,y1-y0),0,1),getComputedStyle(c).backgroundColor);v._q=1}}else if(v._q){v._q=0;v.bulto(3,null)}return r};
  const v=new Vivo(capa,{puntas,oculta:s=>{sec=s;if(!s)for(const L of[HL,HN,HB1,NB,HQ])for(const e of L)ve(e,1)},parpadeo:false,...o}),raiz=document.documentElement;let f0=0;
+ // la página dice qué punto suyo se está mirando (el día elegido en la curva, también con el teclado); sin punto, deja de mirarlo
+ pre.addEventListener('mira',e=>{const p=e.detail;p?v.mirar(p.x,p.y,1e9):v.mirar(null)});
  // las letras quedan (las miden la apertura de la app y la página, y son la red si esto falla), pero no se ven. Dónde va: lo dice su transform (Panel) o su lugar en el renglón (Portal)
  if(getComputedStyle(capa).position==='static')capa.style.position='relative';
  const ubica=()=>{const t=pre.style.transform,m=t&&t.match(/translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)\s*scale\(([\d.e-]+)\)/);let x,y,k;if(m){x=+m[1];y=+m[2];k=+m[3]}
@@ -1569,6 +1580,59 @@ function sinc(v,nu){const a=[...v.childNodes].filter(e=>!_propio(e)),b=[...nu.ch
 const pon=(s,h)=>{const e=typeof s==='string'?$(s):s;if(e._h===h)return;e._h=h;const t=document.createElement('template');t.innerHTML=h;sinc(e,t.content)};
 const tocable=x=>x?` data-x="${x}" tabindex="0" role="button"`:'',fila=(l,v,x)=>`<div class="fila"${tocable(x)}><span>${l}</span><b>${v}</b></div>`,hueso=(n,c='')=>`<span class="hueso ${c}" style="--n:${n}" aria-hidden="true"></span>`;
 
+// marca.js — lo que las piezas del estándar esperan encontrar en Marca, servido con las cuentas y los textos de esta página.
+// Va después de ayudas.js y antes de la pieza curva.js, que se usa tal cual desde _estandar/. No es una copia: sólo pone los nombres.
+const ALID=[],Marca={esc,n,pct,fecha,LOC,ESC,pon,alIdioma:ALID,
+ // sin historia, la pieza pregunta por «h.lee»: acá se dice si se está leyendo o si falta
+ T:(k,v)=>k==='h.lee'?T(D.dex.est!=='lee'&&D.dex.h!=='lee'?'x.falta.'+E.R:'x.leyendo'):T(k,v)};
+
+/* curva.js — la curva que se toca. Después de ayudas.js.
+   <div class="graf" id="g" role="slider" tabindex="0" data-x="semana"></div>
+   const c=Marca.curva(Marca.$('#g'),{
+     datos:dias=>null | {ini, pasos:[[ms,valor],…], ahora}   null = todavía leyendo (línea punteada). ini: valor al empezar el tramo
+     dias:7, texto:v=>'186,03 Quai', corto:v=>'186,03', titulo:dias=>'Precio de los últimos '+dias+' días', abajo:dias=>'en '+dias+' días',
+     tabla:Marca.$('#tabla')                               un .sr: la misma curva en palabras, para quien no la ve
+   });  c.dibuja() cuando llega un dato · c.dias=1;c.dibuja() para otro tramo
+   Son escalones: el valor sólo cambia cuando cambió de verdad; no se inventan puntos en el medio. */
+Marca.curva=(G,o)=>{const S=Marca,{esc,n,pct,T,fecha,LOC}=S,DIA=864e5,HORA=36e5;
+ const c={el:G,dias:o.dias||7,en:0,sel:null,_g:null,lista:()=>!!o.datos(c.dias),dibuja,pon:null,alMover:null,alSoltar:null,alTocar:null,alEmpezar:null,ocupado:null,o,radio:5.8,sitio:()=>null,tejido:1,alLlegar:null,lleno:null}; // radio: del punto, con la mitad de su borde
+ // sitio(): {izq,alto}, lo que el cuerpo del bichito ocupa a la izquierda de la punta y arriba de lo más alto que tiene debajo. El dibujo le deja ese aire arriba: es espacio, la escala es la misma · tejido: de 0 a 1, cuánto de la línea fuerte ya salió de la punta; abajo queda siempre la fina, entera · alLlegar(): una vez, justo antes de dibujar el primer dato · lleno(): si la punta es un dato comprobado
+ const corto=o.corto||(v=>n(v,2)),texto=o.texto||corto,id='c'+Math.random().toString(36).slice(2,7);let _s='';
+ function dibuja(){const W=G.clientWidth;if(!W)return;const D=o.datos(c.dias);if(D&&c._g&&c.alLlegar){const f=c.alLlegar;c.alLlegar=null;f()}const q=c.sitio(),izq=q?q.izq:0,compu=S.ESC(),R=c.dias,ml=compu?2:innerWidth<=350?18:24,mr=(compu?0:ml)+c.radio,H=o.alto?o.alto():compu?Math.max(210,Math.min(380,innerHeight-505)):Math.max(172,Math.min(222,innerHeight-496)),mb=26,cola=14,A=W-ml-mr-cola,t1=o.hasta?o.hasta():Date.now(),t0=t1-R*DIA;
+  const pu=D?[[t0,D.ini],...D.pasos.filter(h=>h[0]>t0&&h[0]<=t1),[t1,D.ahora]]:[[t0,1],[t1,1]],ys=pu.map(p=>p[1]);let lo=Math.min(...ys),hi=Math.max(...ys);const max=hi,min=lo;if(hi-lo<Math.abs(hi)*.004||hi===lo){const m=(hi+lo)/2,e=Math.abs(m)*.002||1;lo=m-e;hi=m+e}
+  // Lo más alto que la línea tiene debajo de su cuerpo (en una caída, lo que viene justo antes de la punta): ahí se para. Si no entra entre eso y el borde de arriba, el dibujo baja lo que falta
+  const x1=W-mr,X=t=>ml+(t-t0)/(t1-t0)*A,alta=Math.max(...pu.filter((p,i)=>i===pu.length-1||X(pu[i+1][0])>x1-izq-c.radio).map(p=>p[1])),baja=D?(hi-alta)/(hi-lo):.5,my0=compu?78:74,my=q&&baja<1?Math.max(my0,(q.alto-baja*(H-mb))/(1-baja)):my0;
+  const Y=v=>D?my+(hi-v)/(hi-lo)*(H-my-mb):my+(H-my-mb)*.5,val=t=>{let v=pu[0][1];for(const[a,p]of pu){if(a>t)break;v=p}return v};
+  // la cola: «ahora» es un tramito y no un filo, con el punto parado en su final
+  let d=`M${X(pu[0][0]).toFixed(1)} ${Y(pu[0][1]).toFixed(1)}`;for(const[t,v]of pu.slice(1))d+=`H${X(t).toFixed(1)}V${Y(v).toFixed(1)}`;d+=`H${x1.toFixed(1)}`;
+  const yi=Y(pu[0][1]),yf=Y(ys.at(-1)),pie=Y(alta),cu=q?[x1-izq,pie-q.alto,W,pie]:null,xs=c.sel==null?x1:X(c.sel),vs=c.sel==null?ys.at(-1):val(c.sel);
+  let s=`<svg width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="${id}a"><rect x="0" y="-9" width="${W}" height="${(yi+9).toFixed(1)}"/></clipPath><clipPath id="${id}b"><rect x="0" y="${yi.toFixed(1)}" width="${W}" height="${H}"/></clipPath></defs>`;
+  if(!D)s+=`<path class="ref" d="${d}"/>`;else{const a=d+`V${yi.toFixed(1)}H${ml}Z`;
+   s+=`<path class="r a" clip-path="url(#${id}a)" d="${a}"/><path class="r b" clip-path="url(#${id}b)" d="${a}"/><path class="ref" d="M${ml} ${yi.toFixed(1)}H${(cu&&yi>cu[1]&&yi<pie?cu[0]-2:x1).toFixed(1)}"/>`;
+   const linea=f=>`<path class="l a${f}" clip-path="url(#${id}a)" d="${d}"/><path class="l b${f}" clip-path="url(#${id}b)" d="${d}"/>`;
+   if(c.tejido<1){const xt=x1-(x1-ml)*c.tejido;s+=linea(' fina')+`<clipPath id="${id}t"><rect x="${xt.toFixed(1)}" y="-9" width="${W}" height="${H+18}"/></clipPath><g class="teje" clip-path="url(#${id}t)">${linea('')}</g>`}else s+=linea('');
+   // máximo, mínimo y comienzo: se escriben sólo donde no pisan la línea ni otra etiqueta
+   const caja=(x,y,w)=>[x,y-12,x+w,y+3],tope=x1-c.radio,pisa=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],puestas=cu?[cu]:[],an=q=>corto(q).length*7.4,raya=k=>{for(let x=k[0]-2;x<=k[2]+2;x+=3){const t=t0+(x-ml)/A*(t1-t0),a=Y(val(t)),b=Y(val(t-3/A*(t1-t0)));if(Math.max(a,b)>k[1]-1&&Math.min(a,b)<k[3]+1)return true}return false};
+   if(c.sel==null&&max!==min){const ext=(q,arr)=>{const i=pu.findIndex(p=>p[1]===q);if(i<0||i===pu.length-1)return;const w=an(q);let x=Math.max(ml,Math.min(tope-w,(X(pu[i][0])+X(pu[i+1][0]))/2-w/2)),y=arr?Y(q)-8:Y(q)+17;if(cu&&pisa(caja(x,y,w),cu))x=cu[0]-w-2;if(x<ml||x+w>tope)return;puestas.push(caja(x,y,w));s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(corto(q))}</text>`};ext(max,1);ext(min,0);
+    fuera:for(let x=ml;x<tope-an(D.ini);x+=14)for(const y of[yi-6,yi+16]){const k=caja(x,y,an(D.ini));if(y>H-2||raya(k)||puestas.some(p=>pisa(k,p)))continue;s+=`<text x="${x}" y="${y.toFixed(1)}">${esc(corto(D.ini))}</text>`;break fuera}}
+   if(c.sel!=null)s+=`<path class="mira" d="M${xs.toFixed(1)} 46V${H-6}"/>`;
+   const dif=D.ini?D.ahora/D.ini-1:0,f1=c.sel!=null?texto(vs):Math.abs(dif)<.001?T('x.igual'):(dif>0?'▲ ':'▼ ')+pct(dif),f2=c.sel!=null?fecha(c.sel):o.abajo?o.abajo(c.dias):'';
+   s+=`<text class="f" x="${ml}" y="20">${esc(f1)}</text><text class="f2" x="${ml}" y="38">${esc(f2)}</text>`}
+  s+=`<circle class="pt${c.sel==null?' fin':''}${c.lleno&&!c.lleno()?' hueco':''}" cx="${xs.toFixed(1)}" cy="${Y(vs).toFixed(1)}" r="${c.radio-1}"/></svg>`;if(_s!==s){_s=s;G.innerHTML=s}
+  const u=W-ml-mr;c._g={W,ml,mr,fin:{x:x1,y:yf,pie},t0,t1,pu,X:k=>ml+k*u,alt:x=>Y(val(t0+(Math.max(ml,Math.min(W-mr,x))-ml)/A*(t1-t0)+1)),k:x=>Math.max(0,Math.min(1,(x-ml)/u)),t:k=>Math.min(t1,t0+k*u/A*(t1-t0)),kt:t=>t>=t1?1:Math.max(0,(t-t0)/(t1-t0)*A/u)};
+  const i=c.sel==null?pu.length-1:Math.max(0,pu.findLastIndex(p=>p[0]<=c.sel)),at={role:'slider','aria-label':o.titulo(c.dias),'aria-valuemin':0,'aria-valuemax':pu.length-1,'aria-valuenow':i,'aria-valuetext':D?texto(vs)+', '+(c.sel==null?T('x.ahora'):fecha(c.sel)):T('h.lee')};for(const k in at)if(G.getAttribute(k)!==String(at[k]))G.setAttribute(k,at[k]);
+  if(o.tabla){const l=[],p=R===1?4*HORA:DIA;if(D){for(let t=t0;t<t1-1;t+=p)l.push([t,val(t)]);l.push([t1,D.ahora])}S.pon(o.tabla,D?`<table><caption>${esc(o.titulo(c.dias))}</caption><tbody>${l.map(([t,v])=>`<tr><th scope="row">${esc(fecha(t))}</th><td>${esc(texto(v))}</td></tr>`).join('')}</tbody></table>`:'')}}
+ // El dedo, el mouse y el teclado
+ let on=false,x0=0,tt=0,mov=0;const L=document.body,r=()=>c._g&&c.lista(),pone=k=>{const t=c._g.t(k),ya=t>=c._g.t1;c.sel=ya?null:t;dibuja();c.alMover&&c.alMover(ya?1:k)},m=e=>{e.pointerType==='mouse'&&L.classList.add('explora');pone(c._g.k(e.clientX-G.getBoundingClientRect().left))};
+ const suelta=()=>{c.en=0;c.sel=null;L.classList.remove('explora');dibuja();c.alSoltar&&c.alSoltar()};
+ const fin=e=>{if(!c.en)return;const toque=e.type==='pointerup'&&on&&!mov&&performance.now()-tt<350;on=false;suelta();if(toque&&c.alTocar)c.alTocar(e)};
+ G.addEventListener('pointerdown',e=>{if(!r())return;c.alEmpezar&&c.alEmpezar();on=true;mov=0;x0=e.clientX;tt=performance.now();c.en=1;if(e.pointerType==='mouse')m(e);else try{G.setPointerCapture(e.pointerId)}catch(_){}}); // el dedo queda tomado por el gráfico entero: si no, al redibujar la línea se pierde
+ G.addEventListener('pointermove',e=>{if(!r())return;if(on&&Math.abs(e.clientX-x0)>6)mov=1;if(on&&mov||e.pointerType==='mouse'){c.en=1;m(e)}});for(const t of['pointerup','pointerleave','pointercancel'])G.addEventListener(t,fin);
+ c.pon=(x,tipo)=>{if(!r())return;if(tipo){c.en=1;m({clientX:x})}else suelta()};
+ G.addEventListener('keydown',e=>{const p={ArrowLeft:-1,ArrowRight:1,PageUp:-7,PageDown:7,Home:-1e4,End:1e4}[e.key];if(p&&r()){e.preventDefault();const u=c._g.pu,i=c.sel==null?u.length-1:Math.max(0,u.findLastIndex(q=>q[0]<=c.sel)),j=Math.max(0,Math.min(u.length-1,i+p));c.en=1;pone(j===u.length-1?1:c._g.kt(u[j][0]+1))}else if(e.key==='Enter'&&r()){suelta();c.alTocar&&c.alTocar(e)}else if(e.key==='Escape'&&c.sel!=null)suelta()});
+ G.addEventListener('blur',()=>{if(c.sel!=null)suelta()});
+ new ResizeObserver(()=>dibuja()).observe(G);addEventListener('resize',dibuja);S.alIdioma.push(dibuja);return c};
+
 // voz.js — la voz del bichito: la grabada (_estandar/ser/voz-grabada.js, un solo archivo: voz/es.bin) y, mientras no llegó o si no puede, la del aparato.
 // Sólo lee lo que le preguntás, y sólo si el parlante de arriba está prendido. Apagada no pide nada.
 // El filtro va antes de elegir la voz: una frase con una dirección, un correo, una clave o un número tapado no la dice ninguna de las dos. Queda escrita.
@@ -1635,12 +1699,15 @@ const B=(()=>{ const H0=LIENZO;
     const pv=Voz.pista(); if(pv&&pv.ev){ const h=pv.reloj(); let v=null; for(const e of pv.ev){ if(e[0]>h) break; v=e; } if(v) p.boca=v[1]; } else if(boca){ if(t>boca.t0+boca.fin) boca=null; else { let v=null; for(const e of boca.ev){ if(e[0]>t-boca.t0) break; v=e; } if(v) p.boca=v[1]; } }
     if(!QUIETO&&/abiertos|atentos|grandes/.test(p.ojos)&&!b.g&&(t%3.7)<.14) p.ojos='cerrados';
     let nu=b.nudos; if(titila){ const k=Math.floor((t-titila.t0)/PASO); if(k>=4||QUIETO) titila=null; else if(k%2) nu=titila.de; }
+    // Atado a la punta de la curva: el último hilo baja hasta la línea y los otros tres van recogidos. Tejiendo, camina en el lugar
+    if(b.atado){ salto=0; p.largos=(p.largos||[0,0,0,0]).map((v,i)=>i===3?1:b.camina?Math.min(v,1):0); }
     b.largosYa=p.largos||[1,1,1,1]; p.nudos={}; nu.forEach((v,i)=>p.nudos[i]=v?'lleno':'hueco'); if(!p.sentado) delete p.sentado; if(p.marca==='!'&&(H||b.sinMarca)) delete p.marca;
     return [p,salto];
   }
   const esc=c=>c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c; let html='';
   function pinta(t){
     const [p,salto]=pose(t), d=V.dibujar(forma,p);
+    if(b.atado){ const f=d[d.findIndex(f=>f[0]&&f[0][0]==='╭')+3]; if(f&&f[7]) f[7]=[' ',f[7][1]]; } // ese nudo es la punta de la curva: lo dibuja lugar.js
     b.saltoYa=salto; const h=d.map(f=>{ let s='',c=null,x=''; const c1=()=>{ if(x) s+=c?`<span class="${c}">${x}</span>`:x; x=''; }; for(const [ch,cl] of f){ if(cl!==c){ c1(); c=cl; } x+=esc(ch); } c1(); return s; }).join('\n');
     if(h!==html) pre.innerHTML=html=h;
     return salto;
@@ -1664,6 +1731,7 @@ const B=(()=>{ const H0=LIENZO;
       b.pos={x:p.x,y:p.y,px:p.px}; b.fijo=fijo;
       if(m.sienta&&!b.sigue&&!b.g&&!H&&!b.sent) b.sent=true;
       if(b.duerme!==false&&!b.sent&&!H&&t-b.ult>30&&!b.g&&!b.largos) b.sent=true;
+      if(b.camina&&!b.anda) b.anda={paso:t/PASO*2};
       const salto=pinta(t), e=p.px/20; capa.classList.toggle('fija',fijo); capa.classList.toggle('viaja',!!b.viaje);
       const cw=p.px/2,ch=p.px*1.2,an=b.W*cw,al=b.H*ch;
       pre.style.transform=`translate(${p.x}px,${p.y-salto*ch*.32}px) scale(${e})`;
@@ -1720,7 +1788,7 @@ const B=(()=>{ const H0=LIENZO;
 })();
 
 // panel.js — el Panel: deriva todo de D (las lecturas) y escribe sólo lo que cambió. Un solo sentido: lectura → cuenta → página → bichito.
-const E={R:7,sel:null,dir:'qi',cant:'100',trazo:0,seg:1,tseg:0,mia:typeof MEM.pagina.nodo==='string'?MEM.pagina.nodo:'',ve:'kata',min:null,aviso:null,dirNodo:'',pide:''},NORMAL=()=>D.red.normal,HORA=36e5,DIA=864e5; // mia: la dirección de tu nodo, tal como la escribiste · pide: la que se está probando
+const E={R:7,dir:'qi',cant:'100',seg:1,tseg:0,mia:typeof MEM.pagina.nodo==='string'?MEM.pagina.nodo:'',ve:'kata',min:null,aviso:null,dirNodo:'',pide:''},NORMAL=()=>D.red.normal,HORA=36e5,DIA=864e5; // mia: la dirección de tu nodo, tal como la escribiste · pide: la que se está probando
 if(E.mia)E.ve='mio';
 // ——— Cuentas: las hace lecturas.js, las mismas de siempre. Acá sólo pasan de % a partes de uno y de segundos a milisegundos
 let _cu=null,_ct=0,_cr=0;const ctas=()=>{const t=performance.now();if(!_cu||t-_ct>120||_cr!==E.R){_cu=L.cuentas(E.R);_ct=t;_cr=E.R}return _cu},fresca=()=>{_cu=null},parte=v=>v==null?null:v/100,ms=v=>v==null?null:v*1e3;
@@ -1766,26 +1834,15 @@ function hero(){const e=D.dex.est,no=e==='no';$('#haymercado').hidden=no;$('#sin
  $('#precio').classList.toggle('larga',s.length>7);pon('#precio',`${s.slice(0,-3)}<small>${s.slice(-3)}</small><i>Quai</i>`);$('#usd').hidden=D.usd.est==='no';pon('#usd',m.usd!=null?`≈ ${usd(m.usd)}`:D.usd.est==='no'?'':leo(11));
  const c=$('#dia'),en=c.classList.contains('en');c.className='hoy'+(d>0?'':d<0?' baja':' quieta')+(en?' en':'');pon('#dia',m.sin&&D.dex.h==='lee'?leo(15):m.d==null?`<span>${esc(T('x.falta.'+E.R))}</span>`:cambio(m.d)+`<span>${esc(E.R===1?T('x.undia'):T('x.en',{x:T('n.semana')}))}</span>`)}
 // ——— La curva. Escalones de verdad: el precio sólo cambia cuando alguien cambia Qi.
-const G=$('#graf'),PUNTA={radio:5.8,aire:6,cuerpo:54}; // radio: del punto con la mitad de su borde · aire y cuerpo: el lugar del bichito
-function grafico(){const W=G.clientWidth;if(!W||D.dex.est==='no')return;const esc_=ESC(),ml=esc_?2:innerWidth<=350?18:24,mr=(esc_?14:ml)+(E.mia?0:PUNTA.radio+PUNTA.aire+PUNTA.cuerpo),H=esc_?Math.max(210,G.clientHeight):/* en ancho la hoja de estilo le da el alto: la curva llega hasta donde termina la columna de al lado */Math.max(172,Math.min(222,innerHeight-496)),my=esc_?78:74,mb=26,cola=14,A=W-ml-mr-cola,t1=AHORA(),t0=t1-E.R*DIA,m0=D.dex.est==='lee'?null:mercado(),leyendo=!m0||m0.d==null,m=leyendo?null:m0;
- const pu=leyendo?[[t0,1],[t1,1]]:[[t0,m.ini],...D.dex.hist.filter(h=>h[0]>t0&&h[0]<=t1),[t1,m.p]];const ys=pu.map(p=>p[1]);let lo=Math.min(...ys),hi=Math.max(...ys);if(!leyendo&&E.seg<1){const b=E.de;lo=Math.min(E.lo0,lo)*(1)+0;hi=Math.max(E.hi0,hi)}if(hi-lo<hi*.004){const c=(hi+lo)/2;lo=c*.998;hi=c*1.002}
- const Xt=t=>ml+(t-t0)/(t1-t0)*A,mitad=my+(H-my-mb)*.5,Y=v=>{const y=my+(hi-v)/(hi-lo)*(H-my-mb);return leyendo?mitad:mitad+(y-mitad)*E.trazo};
- // el último escalón sube o baja de a poco: el que mira ve moverse el dato
- const fin=!leyendo&&E.seg<1?E.de+(m.p-E.de)*E.seg:ys.at(-1),val=t=>{let v=pu[0][1];for(const[a,p]of pu){if(a>t)break;v=p}return t>=E.tseg&&E.seg<1&&v===m?.p?fin:v},cam=pu.map(([t,v],i)=>[Xt(t),Y(E.seg<1&&v===m?.p&&t>=E.tseg?fin:v)]);
- // la cola: «ahora» es un tramito y no un filo; así el último cambio se ve como un escalón, con el punto parado en su final
- let d=`M${cam[0][0].toFixed(1)} ${cam[0][1].toFixed(1)}`;for(let i=1;i<cam.length;i++)d+=`H${cam[i][0].toFixed(1)}V${cam[i][1].toFixed(1)}`;const x1=W-mr;d+=`H${x1.toFixed(1)}`;const yi=leyendo?mitad:Y(m.ini),xs=E.sel==null?x1:Xt(E.sel),vs=E.sel==null?fin:val(E.sel),ysel=Y(vs);
- let s=`<svg width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="ca"><rect x="0" y="-9" width="${W}" height="${(yi+9).toFixed(1)}"/></clipPath><clipPath id="cb"><rect x="0" y="${yi.toFixed(1)}" width="${W}" height="${H}"/></clipPath></defs>`;
- if(leyendo)s+=`<path class="ref" d="${d}"/>`;else{const a=d+`V${yi.toFixed(1)}H${ml}Z`;s+=`<path class="r a" clip-path="url(#ca)" d="${a}"/><path class="r b" clip-path="url(#cb)" d="${a}"/><path class="ref" d="M${ml} ${yi.toFixed(1)}H${x1.toFixed(1)}"/><path class="l a" clip-path="url(#ca)" d="${d}"/><path class="l b" clip-path="url(#cb)" d="${d}"/>`;
-  const caja=(x,y,w)=>[x,y-12,x+w,y+3],pisa=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],puestas=[],raya=c=>{for(let x=c[0]-2;x<=c[2]+2;x+=3){const t=t0+(x-ml)/A*(t1-t0),a=Y(val(t)),b=Y(val(t-3/A*(t1-t0)));if(Math.max(a,b)>c[1]-1&&Math.min(a,b)<c[3]+1)return true}return false},an=q=>n(q,2).length*7.4,escritos=new Set;/* un número se escribe una vez: si la salida es también el máximo o el mínimo, ya está */
- // donde se para el bichito no va un número: el rótulo se corre a la izquierda y, si queda lejos, una rayita lo une con su punto
-  const ext=(q,arr)=>{const i=pu.findIndex(p=>p[1]===q);if(i<0||i===pu.length-1||escritos.has(n(q,2)))return;escritos.add(n(q,2));const xa=Xt(pu[i][0]),xb=Xt(pu[i+1][0]),w=an(q),x=Math.max(ml,Math.min(x1-PUNTA.radio-w,(xa+xb)/2-w/2)),y=arr?Y(q)-8:Y(q)+17,c=caja(x,y,w);puestas.push(c);if(xa-x-w>12)s+=`<path class="guia" d="M${x.toFixed(1)} ${Y(q).toFixed(1)}H${(xa-3).toFixed(1)}"/>`;s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${n(q,2)}</text>`};if(E.trazo===1&&E.sel==null){ext(m.max,1);ext(m.min,0);
-   if(!escritos.has(n(m.ini,2)))for(let x=ml;x<x1-PUNTA.radio-an(m.ini);x+=14){let ya=0;for(const y of[yi-6,yi+16]){const c=caja(x,y,an(m.ini));if(y>H-2||raya(c)||puestas.some(p=>pisa(c,p)))continue;s+=`<text x="${x}" y="${y.toFixed(1)}">${n(m.ini,2)}</text>`;ya=1;break}if(ya)break}}
-  if(E.sel!=null)s+=`<path class="mira" d="M${xs.toFixed(1)} 46V${H-6}"/>`;
-  if(E.sel!=null)s+=`<text class="f" x="${ml}" y="20">${esc(quai(vs))}</text><text class="f2" x="${ml}" y="38">${esc(fecha(E.sel))}</text>`}
- s+=`<circle class="pt" cx="${xs.toFixed(1)}" cy="${ysel.toFixed(1)}" r="4.8"/></svg>`;if(G._s!==s){G._s=s;G.innerHTML=s}
- G._g={W,ml,mr,fin:{x:x1,y:Y(fin)},t0,t1,X:k=>ml+k*(W-ml-mr),alt:x=>Y(val(t0+(Math.max(ml,Math.min(W-mr,x))-ml)/A*(t1-t0)+1)),k:x=>Math.max(0,Math.min(1,(x-ml)/(W-ml-mr))),t:k=>Math.min(t1,t0+k*(W-ml-mr)/A*(t1-t0)),kt:t=>t>=t1?1:Math.max(0,(t-t0)/(t1-t0)*A/(W-ml-mr)),pu};
- G.setAttribute('aria-label',T('x.dibujo',{x:durL(E.R*DIA)}));const i=E.sel==null?pu.length-1:Math.max(0,pu.findLastIndex(p=>p[0]<=E.sel));G.setAttribute('aria-valuemin',0);G.setAttribute('aria-valuemax',pu.length-1);G.setAttribute('aria-valuenow',i);G.setAttribute('aria-valuetext',leyendo?T(D.dex.est!=='lee'&&D.dex.h!=='lee'?'x.falta.'+E.R:'x.leyendo'):quai(vs)+', '+(E.sel==null?T('x.ahora'):fecha(E.sel)));
- if(!leyendo){const l=[];G._t=1;for(let q=E.R;q>=0;q--)l.push([t1-q*DIA,valEn(t1-q*DIA)]);if(E.R===1){l.length=0;for(let q=24;q>=0;q-=4)l.push([t1-q*HORA,valEn(t1-q*HORA)])}l.push([t1,m.p]);pon('#tabla',`<table><caption>${esc(T('x.dibujo',{x:durL(E.R*DIA)}))}</caption>${l.slice(0,-1).map(([t,v])=>`<tr><th scope="row">${esc(fecha(t))}</th><td>${quai(v)}</td></tr>`).join('')}</table>`)}else pon('#tabla','')}
+// La dibuja la pieza del estándar, la misma del Portal; acá sólo se le dan los datos. Mientras el precio cambia, el último escalón va de a poco del valor viejo al nuevo
+const G=$('#graf');G.dataset.x='semana';
+const Curva=Marca.curva(G,{dias:E.R,texto:quai,corto:v=>n(v,2),titulo:d=>T('x.dibujo',{x:durL(d*DIA)}),tabla:$('#tabla'),hasta:AHORA,
+ alto:()=>ESC()?Math.max(210,G.clientHeight):/* en ancho la hoja de estilo le da el alto: la curva llega hasta donde termina la columna de al lado */Math.max(172,Math.min(222,innerHeight-496)),
+ datos:()=>{if(D.dex.est==='lee'||D.dex.est==='no')return null;const m=mercado();if(m.d==null)return null;if(E.seg>=1)return{ini:m.ini,pasos:D.dex.hist,ahora:m.p};const x=E.de+(m.p-E.de)*E.seg;return{ini:m.ini,pasos:D.dex.hist.map(([t,v])=>[t,t>=E.tseg&&v===m.p?x:v]),ahora:x}}});
+// Un número se escribe una vez: si la salida es también el máximo o el mínimo, ya está
+const unaVez=()=>{const h=G.innerHTML||'',ya=new Set,s=h.replace(/<text x="[^"]*" y="[^"]*">([^<]*)<\/text>/g,(t,v)=>ya.has(v)?'':(ya.add(v),t));if(s!==h)G.innerHTML=s};
+Curva.alSoltar=unaVez;
+function grafico(){if(D.dex.est==='no')return;Curva.dias=E.R;Curva.dibuja();unaVez()}
 // ——— Cambiar: el resultado aparece mientras se escribe
 const MONTOS=[1,10,100,1000,1e4];
 // con cuántos decimales se escribe lo que se recibe
@@ -1869,19 +1926,11 @@ function espia(){const y=innerHeight*.42,q=E.toco;let c=null;/* el que tocaste m
 addEventListener('scroll',espia,{passive:true});
 function banda(){const e=$('#banda'),v=!D.conex;e.hidden=!v;if(v)pon(e,`<span>${esc(T('x.sin'))}</span>`)}
 const nudos=()=>[vivo('dex'),vivo('dex')&&D.usd.est==='ok',vivo('red'),D.conex&&(D.nodo.mio||D.nodo.kata).est==='ok'].map(Number);
-function pinta(){hero();calcula();hoyMercado();laRed();mineria();minero();barra();banda();espia();B.ponNudos(nudos());B.base=D.conex?undefined:'preocupado';if(!B.hueco())B.animo=B.base||'tranquilo'}
+function pinta(){hero();calcula();hoyMercado();laRed();mineria();minero();barra();banda();espia();const nu=B.nudos[0];B.ponNudos(nudos());if(B.nudos[0]!==nu&&!Curva.en)grafico();/* el nudo de la punta: lleno si el precio es de ahora, hueco si no */B.base=D.conex?undefined:'preocupado';if(!B.hueco())B.animo=B.base||'tranquilo'}
 function rotulos(){document.documentElement.lang=X.l==='zh'?'zh-Hans':X.l;for(const e of $$('[data-t]'))e.textContent=/_t\.|x\.dir|x\.min\.bus|x\.nodo\.ver/.test(e.dataset.t)?M(T(e.dataset.t)):T(e.dataset.t);for(const e of $$('[data-ta]'))e.setAttribute('aria-label',T(e.dataset.ta));for(const e of $$('[data-tl]'))e.setAttribute('aria-label',T(e.dataset.tl));$('#bidioma').textContent=X.l.toUpperCase();$('#bidioma').setAttribute('aria-label',T('a.idioma')+': '+IDI[X.l]);nombraLuz();nombraVoz();$$('#rango button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===E.R))}
 const NOCHE=matchMedia('(prefers-color-scheme: dark)'),esOscuro=()=>(luzPuesta()||(NOCHE.matches?'oscuro':'claro'))==='oscuro',nombraLuz=()=>$('#bluz').setAttribute('aria-label',T(esOscuro()?'a.aclara':'a.oscurece')),nombraVoz=()=>{const b=$('#bvoz');b.hidden=!X.hayVoz();b.setAttribute('aria-label',T('a.voz'));b.setAttribute('aria-pressed',!!B.voz)};
-const IDI={es:'Español',en:'English',pt:'Português',ru:'Русский',ja:'日本語',zh:'中文'},ALID=[];
-const idioma=l=>{const v=lee(E.cant);B.tira();vuelve();X.l=l;MEM.idioma=l;guarda();if(v>0)E.cant=n(v,8,0);$('#cant').value=E.cant;rotulos();pinta();grafico();B.rotulo();ALID.forEach(f=>f())};
-// ——— La curva con el dedo, el mouse y el teclado
-const Curva={en:0};{let on=false,x0=0,t0=0,mov=0;const r=()=>D.dex.hist&&D.dex.est!=='lee'&&D.dex.est!=='no'&&mercado().d!=null,pone=k=>{const t=G._g.t(k),ya=t>=G._g.t1;E.sel=ya?null:t;grafico()},m=e=>{e.pointerType==='mouse'&&LIENZO.classList.add('explora');pone(G._g.k(e.clientX-G.getBoundingClientRect().left))}; // con el mouse el bichito llega hasta abajo del puntero: mientras se explora, no lo ataja
- const fin=e=>{if(!Curva.en)return;const s=E.sel,toque=e.type==='pointerup'&&on&&!mov&&performance.now()-t0<350;on=false;Curva.en=0;E.sel=null;LIENZO.classList.remove('explora');grafico();toque&&explicaEl(G)};
- G.addEventListener('pointerdown',e=>{if(!r())return;if(B.hueco())B.cierra(true);on=true;mov=0;x0=e.clientX;t0=performance.now();Curva.en=1;if(e.pointerType==='mouse')m(e);else try{G.setPointerCapture(e.pointerId)}catch(_){}}); // el dedo queda tomado por el gráfico entero: si no, al redibujar la línea se pierde el toque
- G.addEventListener('pointermove',e=>{if(!r())return;if(on&&Math.abs(e.clientX-x0)>6)mov=1;if(on&&mov||e.pointerType==='mouse'){Curva.en=1;m(e)}});for(const t of['pointerup','pointerleave','pointercancel'])G.addEventListener(t,fin);
- Curva.pon=(x,tipo)=>{if(!r())return;Curva.en=tipo?1:0;if(tipo)m({clientX:x});else{E.sel=null;grafico()}};
- G.addEventListener('keydown',e=>{const p={ArrowLeft:-1,ArrowRight:1,PageUp:-7,PageDown:7,Home:-1e4,End:1e4}[e.key];if(p&&r()){e.preventDefault();const u=G._g.pu,i=E.sel==null?u.length-1:Math.max(0,u.findLastIndex(q=>q[0]<=E.sel)),j=Math.max(0,Math.min(u.length-1,i+p));Curva.en=1;pone(j===u.length-1?1:G._g.kt(u[j][0]+1))}else if(e.key==='Enter'&&r()){Curva.pon();explicaEl(G)}else if(e.key==='Escape')Curva.pon()});G.addEventListener('blur',()=>{if(E.sel!=null)Curva.pon()})}
-G.dataset.x='semana';
+const IDI={es:'Español',en:'English',pt:'Português',ru:'Русский',ja:'日本語',zh:'中文'};
+const idioma=l=>{const v=lee(E.cant);B.tira();vuelve();X.l=l;MEM.idioma=l;guarda();if(v>0)E.cant=n(v,8,0);$('#cant').value=E.cant;rotulos();pinta();B.rotulo();ALID.forEach(f=>f());grafico()};
 // ——— Hablar: siempre al lado de lo que explica
 const di=o=>{o.t=o.t.replace(/ (\S{1,4})$/,N+'$1');return B.dice(o)},ancla=el=>el===G?$('#rango'):ESC()&&el.closest('.tres')||/* en ancho los datos van en fila: se explica debajo de la fila entera */el.closest('.fila,.titulo,.cuantos,.g,.r1')||el;
 // «¿Qué más?» dice además el nombre exacto de la fuente (lo que hoy está en «cómo lo sé»), con el mismo nudo: lleno si es de ahora, hueco si no
@@ -1912,7 +1961,7 @@ function llegoRed(){const u=D.red.bl.at(-1),v=vivo('red');laRed();barra();if(!v|
  // se frenó y volvió a andar: eso sí es novedad. Una vez cada diez minutos como mucho
  const s=red().salud;if(_sal==='frenada'&&s==='bien'&&!document.hidden&&libre()&&AHORA()-_dicho>6e5){_dicho=AHORA();cuentaTema('red',{solo:1})}if(s!=='lenta')_sal=s}
 // El precio cambió: el último escalón se mueve de a poco. Si fue un golpe de 5 % o más, lo cuenta
-function precio(a,p){const m=mercado(),x=p/a-1;if(!m.sin&&!document.hidden){E.lo0=Math.min(m.min,a);E.hi0=Math.max(m.max,a);E.de=a;E.tseg=Math.min(D.dex.ult||AHORA(),AHORA())-1e3;E.seg=0;B.anima(.6,k=>{E.seg=k<1?B.suave(k):1;grafico()},()=>{E.seg=1;grafico()})}
+function precio(a,p){const m=mercado(),x=p/a-1;if(!m.sin&&!document.hidden){E.de=a;E.tseg=Math.min(D.dex.ult||AHORA(),AHORA())-1e3;E.seg=0;B.anima(.6,k=>{E.seg=k<1?B.suave(k):1;grafico()},()=>{E.seg=1;grafico()})}
  if(document.hidden)return;if(Math.abs(x)>=.05){B.hace('susto');const y={x:pct(x),y:quai(p)};if(!Curva.en){if(B.hueco())B.cierra(true);setTimeout(()=>libre()&&di({k:'golpe',t:T(x>0?'h.subio':'h.bajo',y),det:de('mercado',D.dex),tras:sitio(),sigue:()=>cuentaTema('semana'),solo:1}),QUIETO?0:900)}}else if(!B.hueco()&&!B.sent)B.hace('nota')}
 function llegoPrecio(){const p=hay('dex')?P():null,a=_pre;if(p!=null)_pre=p;pinta();if(a!=null&&p!=null&&Math.abs(p/a-1)>1e-9)precio(a,p);else if(!Curva.en&&!B.sigue)grafico()}
 function llegoConexion(){if(!D.conex){B.hueco()&&B.cierra(true);_volvio=true}pinta();dibujaTira()}
@@ -1955,58 +2004,78 @@ const alBorde=m=>{ if(!m||m.fijo) return m; const al=(m.px||12)*4.85, vy=m.y-scr
   const b2=innerHeight-PIE()-58, des=a+(b2-a)*PY, pasa=sale>al*.45?1:0, kx=cruza?pasa:B.suave(B.lim(sale/(B.raudo||50),0,1)), ky=cruza?pasa:B.suave(B.lim((sale-50)/140,0,1)), x0=m.x-scrollX, A=ASOMA(), y0=B.lim(vy,a,b), x=x0+(A.x-x0)*kx, px=m.px+(A.px-m.px)*kx, y=y0+(des-y0)*ky; B.largos=null;
   return {x,y,px,fijo:true,lento:12,rango:cruza&&(px=>[a-px*2.23,b+al-px*2.62])}; };
 
-// lugar.js — dónde vive en el Panel: al lado de la punta de la curva, que termina antes para dejarle el lugar. Con tu nodo guardado, al lado de tus mineros.
-// Quieto no tapa nada. Se mueve sólo si algo lo llama: un número que tocaste, un dato que cambió o la página que se corre.
+// lugar.js — dónde vive en el Panel: arriba de la punta de la curva, atado a ella por su última pata, como en el Portal. Con tu nodo guardado, al lado de tus mineros.
+// La línea llega hasta el borde y el dibujo le deja arriba el aire justo: quieto no tapa nada. Se mueve sólo si algo lo llama: un número que tocaste, un dato que cambió o la página que se corre.
 let vuelve,alLado,recorre;
-{B.sinMarca=true;const NUDO=50.4,ALTO=14.4;let hueco=null,suelto=null,yv=null; // NUDO: de su borde de arriba al centro de los nudos
+{B.sinMarca=true;const C=Curva;let hueco=null,suelto=null,yv=null,punta=null;
  const doc=(e,x,y)=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX+x,y:r.top+scrollY+y}};
- // Con los nudos a la altura de la punta. El hilo más largo que teje mide seis renglones: abajo de todo sube lo justo para no salirse del dibujo
- const enCurva=()=>{const q=G._g;if(!q||!G.offsetParent)return null;const f=q.fin,o=doc(G,0,0),y=B.lim(f.y-NUDO,0,G.offsetHeight-6*ALTO);yv=yv==null||QUIETO||Math.abs(y-yv)<.6?y:yv+(y-yv)*.35;const x=o.x+f.x+PUNTA.radio+PUNTA.aire;B.largos=[1,1,1,1];return{x,y:o.y+yv,px:12}};
+ // 12 en el teléfono (48 px de cuerpo) y 20 en la computadora (80 px). raiz: de su borde de arriba al de abajo, de donde salen los hilos · nudo: hasta el centro de los nudos · paso: hasta donde no pisa la línea cuando camina · pata: de su costado izquierdo al centro del último
+ const MED=()=>{const px=ESC()?20:12;return{px,raiz:px*3,nudo:px*4.2,paso:px*4.8+C.radio,pata:px*3.75}};
+ const enCurva=()=>{if(!C._g||!G.offsetParent)return null;const p=C._g.fin,o=doc(G,0,0),M=MED(),y=p.pie-(B.camina?M.paso:M.nudo);yv=yv==null||QUIETO||Math.abs(y-yv)<.6?y:yv+(y-yv)*.35;const x=o.x+p.x-M.pata;punta={x:o.x+p.x,y:o.y+p.y,m:M};B.largos=[0,0,0,1];return{x,y:o.y+yv,px:M.px}};
  const enCasa=k=>{const e=$(`.casa[data-casa=${k}]`);if(!e)return null;const r=e.getBoundingClientRect();return r.width?{x:r.left+scrollX,y:r.top+scrollY+2,px:12,sienta:1}:null};
  const enNodo=()=>!!E.mia,base=()=>enNodo()?enCasa('mineria'):D.dex.est==='no'?enCasa('sinmercado'):enCurva();
- const lugar=()=>{if(suelto)return{x:suelto.x,y:suelto.y,px:12,fijo:true,lento:26,directo:1};B.largos=null;const en=hueco&&B.hueco()===hueco,m=en?B.lugarEn(hueco.e)():base();if(!m)return null;return alBorde(m)};
+ // Lo que la pieza le pregunta: cuánto aire dejarle y si la punta es un dato comprobado (si no, el nudo va hueco)
+ C.sitio=()=>{const M=MED();return enNodo()?null:{izq:M.pata,alto:M.paso}};C.lleno=()=>!!(C.lista()&&B.nudos[0]);
+ const lugar=()=>{if(suelto)return{x:suelto.x,y:suelto.y,px:12,fijo:true,lento:26,directo:1};B.largos=null;punta=null;const en=hueco&&B.hueco()===hueco,m=en?B.lugarEn(hueco.e)():base();if(!m)return null;return alBorde(m)};
  const aqui=o=>{o.sin=1;o.queda=1};
- // Lo de la curva y lo que está arriba de ella se abre abajo del dibujo, y él se queda al lado. Lo demás lo cuenta desde el mensaje
+ // Lo de la curva y lo que está arriba de ella se abre abajo del dibujo, y él se queda en la punta. Lo demás lo cuenta desde el mensaje
  B.antes=o=>{if(B.fijo||enNodo())return;if(o.tras.id==='rango')aqui(o);else if(o.de&&/^(precio|usd|dia)$/.test(o.de.id)){aqui(o);o.tras=$('#rango')}};
  B.alHablar=H=>{B.miraCasa=B.mira=-1;hueco=H.queda?null:H;B.a(lugar,{luego:H.escribe})};
  // Si para llegar tiene que cruzar un número, mientras lo cruza no se lo ve: primero el dato
  const cruza=()=>{if(!B.sigue||!B.pos)return false;const f=B.fijo,x=B.pos.x-(f?0:scrollX),y=B.pos.y-(f?0:scrollY),k=B.pos.px/12;for(const e of $$('main .num[data-x],main .fila[data-x] b')){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();if(r.width&&r.right>x-12&&r.left<x+55*k+12&&r.bottom>y-6&&r.top<y+58*k+6)return true}return false};
- const bt=B.boton;B.cada=()=>{B.capa.classList.toggle('cruza',cruza());bt.style.touchAction=B.fijo?'none':'pan-y';};
+ // Un solo trazo: el hilo de la última pata baja hasta la punta, tan largo como haga falta, y de ahí sale la línea. Al recorrerla el nudo se va al día elegido y el hilo se queda
+ const HI=document.createElement('i'),NU=document.createElement('i');HI.className='hilo-b';NU.className='nudo-b';HI.hidden=NU.hidden=true;B.capa.append(HI,NU);let mir='';
+ const ata=()=>{const p=punta,l=p&&B.pos?p.y-(B.pos.y+p.m.raiz):0,si=!!(p&&B.pos&&!B.fijo&&!B.viaje&&Math.abs(B.pos.x+p.m.pata-p.x)<1&&l>2&&Math.abs(B.pos.px-p.m.px)<.4);
+  B.atado=si;HI.hidden=NU.hidden=!si;G.classList.toggle('atada',si);const s=C.sel;
+  if(si){const r=C.radio-1;NU.style.width=NU.style.height=2*r+'px';NU.style.margin=-r+'px';NU.style.transform=`translate(${p.x}px,${p.y}px)`;HI.style.height=l+'px';HI.style.transform=`translate(${p.x}px,${p.y-l}px)`;NU.className='nudo-b'+(C.lleno()?'':' hueco')+(s!=null?' sin':'')}
+  // los ojos van con el punto elegido, también con el teclado
+  let q='';if(s!=null&&C._g&&!B.fijo){const o=doc(G,0,0),x=C._g.ml+(C._g.fin.x-C._g.ml)*C._g.kt(s),y=C._g.alt(x);q=[o.x+x,o.y+y].map(Math.round).join();if(q!==mir){B.miraFija=1;B.mira=C._g.fin.x-x>B.caja.w?-1:-.5}}
+  if(q!==mir){const v=q&&q.split(',');if(!q){B.miraFija=null;B.mira=B.miraCasa||0}mir=q;B.capa.firstChild.dispatchEvent(new CustomEvent('mira',{detail:v?{x:+v[0],y:+v[1]}:null}))}};
+ const bt=B.boton;B.cada=()=>{B.capa.classList.toggle('cruza',cruza());bt.style.touchAction=B.fijo?'none':'pan-y';ata()};
  vuelve=()=>{hueco=suelto=null;B.miraCasa=B.mira=enNodo()?0:-1;B.a(lugar)};B.alCallar=vuelve;
- // Recorre la curva: se mueve el punto, él se queda al lado. Si la persona la toca, manda la persona
- recorre=(de,dur,fin)=>{if(QUIETO||!G._g)return fin&&fin();const va=x=>{if(Curva.en)return;E.sel=x<1?G._g.t(x):null;grafico()};B.anima(dur,k=>va(de+(1-de)*k),()=>{va(1);fin&&fin()})};
+ // Recorre la curva: se mueve el punto, él se queda en la punta. Si la persona la toca, manda la persona
+ recorre=(de,dur,fin)=>{if(QUIETO||!C._g||!C.lista())return fin&&fin();const va=x=>{if(C.en)return;C.sel=x<1?C._g.t(x):null;grafico()};B.anima(dur,k=>va(de+(1-de)*k),()=>{va(1);fin&&fin()})};
  // Desde el borde se lo puede arrastrar hasta un número; sobre la curva, arrastrarlo es mirar otro día
  const barra=document.createElement('div');barra.className='suelta';barra.hidden=true;barra.setAttribute('aria-hidden','true');LIENZO.append(barra);let p0=null,mov=0,ap=null;
  const apunta=el=>{if(el===ap)return;ap&&ap.classList.remove('apunta');ap=el;ap&&ap.classList.add('apunta');barra.textContent=T(el?'b.suelta':'b.lleva')};
  const cerca=(x,y)=>{let el=null,d=34;for(const e of $$('[data-x]')){if(!e.offsetParent)continue;const r=zona(e).getBoundingClientRect();if(!r.width)continue;const q=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(q<d){d=q;el=e}}return el};
  bt.addEventListener('pointerdown',e=>{p0={x:e.clientX,y:e.clientY,f:B.fijo};mov=0;try{bt.setPointerCapture(e.pointerId)}catch(_){}});
  bt.addEventListener('pointermove',e=>{if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;if(p0.f){if(!mov&&Math.hypot(dx,dy)>7){mov=1;if(B.hueco())B.cierra(true);barra.hidden=false;ap=undefined;apunta(null)}if(mov){suelto={x:e.clientX-27,y:Math.max(FRANJA,e.clientY-74)};apunta(cerca(e.clientX,e.clientY-3))}return}
-  if(!mov&&Math.abs(dx)>7&&!hueco&&!enNodo()&&/ok|viejo/.test(D.dex.est)){mov=1;if(B.hueco())B.cierra(true)}if(mov)Curva.pon(e.clientX,1)});
- const fin=e=>{const el=ap,f=p0&&p0.f&&mov;if(mov&&!f)Curva.pon();p0=null;setTimeout(()=>mov=0,30);if(f){suelto=null;barra.hidden=true;apunta(null);e.type==='pointerup'&&el?explicaEl(el):B.a(lugar)}};bt.addEventListener('pointerup',fin);bt.addEventListener('pointercancel',fin);
+  if(!mov&&Math.abs(dx)>7&&!hueco&&!enNodo()&&C.lista()){mov=1;if(B.hueco())B.cierra(true)}if(mov)C.pon(e.clientX,1)});
+ const fin=e=>{const el=ap,f=p0&&p0.f&&mov;if(mov&&!f)C.pon();p0=null;setTimeout(()=>mov=0,30);if(f){suelto=null;barra.hidden=true;apunta(null);e.type==='pointerup'&&el?explicaEl(el):B.a(lugar)}};bt.addEventListener('pointerup',fin);bt.addEventListener('pointercancel',fin);
  alLado=()=>{const cy=B.pos.y-(B.fijo?0:scrollY)+29;let el=null,d=1e9;for(const e of $$('[data-x]')){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();if(r.bottom<TECHO()||r.top>innerHeight-90)continue;const q=Math.abs((r.top+r.bottom)/2-cy);if(q<d){d=q;el=e}}if(!el)return B.baja(-scrollY);if(!(B.hueco()&&B.hueco().de===el))explicaEl(el)};
  // Cada hilo es un tema: tirás de uno y cuenta ése
  const hilo=i=>{B.hace('tiron',{i});setTimeout(()=>cuentaTema(HILOS[i]),QUIETO?0:300)};let hi=-1;
  bt.onclick=e=>{if(mov)return;if(B.hueco())return B.cierra(true);if(B.fijo)return alLado();const c=B.caja,x=e.pageX,y=e.pageY;if(e.detail&&!B.sent&&(y-c.y)/c.h>=.6)return hilo(B.lim(Math.floor((x-c.x)/c.w*4),0,3));const v=B.toque(e.detail?x:null,y);if(v===1||v==='despierta')setTimeout(()=>B.hueco()||llama(),QUIETO?0:300)};
  bt.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||B.fijo)return;e.preventDefault();hi=hi<0?(d>0?0:3):(hi+d+4)%4;hilo(hi)});
- B.miraCasa=B.mira=enNodo()?0:-1;B.a(lugar,{dur:0})}
+ // Al llegar la historia la teje: 1,3 s, una vez por visita. Sale de su nudo hacia atrás y él camina en el lugar. La curva fina, el relleno, los números y el dedo andan desde el primer cuadro; si la tocan, queda tejida
+ C.alLlegar=()=>{const m=enNodo()||QUIETO?null:alBorde(enCurva());B.largos=null;if(!m||m.fijo)return;C.tejido=0;B.camina=1;yv=null;
+  const para=B.anima(1.3,k=>{if(k<1&&(C.en||C.sel!=null||B.pos&&B.fijo)){para();k=1}C.tejido=k;if(k===1)B.camina=0;grafico();if(k===1)entrada()})};
+ // Tocar la curva la explica; si lo que hay abajo del mouse es él, lo tocaste a él
+ let era=null;C.alEmpezar=()=>{era=B.hueco();if(era)B.cierra(true)};
+ C.alTocar=e=>{const h=era,q=bt.getBoundingClientRect();era=null;if(e.pointerType==='mouse'&&e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)h||bt.onclick({detail:1,pageX:e.pageX,pageY:e.pageY});else if(!h||h.de!==G)explicaEl(G)};
+ grafico();B.miraCasa=B.mira=enNodo()?0:-1;B.a(lugar,{dur:0})}
 
-// pista.js — que se note que al bichito se lo puede tocar. Una palabra chica; se va para siempre la primera vez que lo tocás.
+// pista.js — que se note que al bichito se lo puede tocar. Una palabra chica debajo de él; se va para siempre la primera vez que lo tocás.
 if(!MEM.pagina.tocado){const p=document.createElement('span');p.id='tocame';p.textContent=T('b.toca');p.setAttribute('aria-hidden','true');p.hidden=true;B.capa.append(p);let q=0,n=0,ult='',lug=null;
- // sólo se escribe en un hueco: si pisaría un texto o un botón, no se muestra
+ // Debajo de él está la curva: la palabra baja hasta pasar la línea y su relleno en todo su ancho, y si ahí hay un número, también lo pasa
+ const bajo=(x,w,y)=>{const g=Curva._g,r=G.getBoundingClientRect();if(!g||!r.width||y<r.top||y>r.bottom)return y;let m=g.alt(g.ml);for(let i=x-2;i<=x+w+2;i++)m=Math.max(m,g.alt(i-r.left));return Math.max(y,r.top+m+Curva.radio+1)};
+ // sólo se escribe en un hueco: si pisaría un texto, un botón o la curva, no se muestra
  const libre=(x,y,w,h)=>{
   if(x<4||x+w>document.documentElement.clientWidth-10)return false;
   const toca=r=>r.width&&r.left<x+w+2&&r.right>x-2&&r.top<y+h&&r.bottom>y+1;
   if($$('main button,main input,main a').some(e=>!B.capa.contains(e)&&toca(e.getBoundingClientRect())))return false;
   if($$('main .recibo,main .banda').some(e=>{const r=e.getBoundingClientRect();return toca(r)&&!(r.left<=x&&r.right>=x+w&&r.top<=y&&r.bottom>=y+h)}))return false;
+  const g=G.getBoundingClientRect();if(toca(g)&&y<bajo(x,w,g.top))return false;
   const t=document.createTreeWalker($('main')||document.body,4);
-  for(let o=t.nextNode();o;o=t.nextNode()){if(!o.data.trim()||B.capa.contains(o))continue;const g=document.createRange();g.selectNodeContents(o);if([...g.getClientRects()].some(toca))return false}
+  for(let o=t.nextNode();o;o=t.nextNode()){if(!o.data.trim()||B.capa.contains(o)||o.parentElement.closest('.sr'))continue;const g=document.createRange();g.selectNodeContents(o);if([...g.getClientRects()].some(toca))return false}
   return true};
  let ya=false;const listo=()=>{ya=true;MEM.pagina.tocado=1;guarda();p.remove()};B.boton.addEventListener('click',listo);
  ALID.push(()=>{p.textContent=T('b.toca');ult=''});
  const mira=()=>{if(ya)return p.remove();const b=B.pos,ok=b&&!B.fijo&&!B.hueco()&&!B.viaje&&!B.anda;q=ok?q+1:0;p.hidden=q<30;
   if(ok&&!p.hidden){const w=p.offsetWidth||44,h=p.offsetHeight||18,r=B.boton.getBoundingClientRect(),cw=document.documentElement.clientWidth;n++;const k=[r.left,r.top,cw].map(Math.round).join();
-   if(k!==ult||n%30===0){ult=k;const m=r.top+r.height/2-8,abajo=[Math.min(r.left+(r.width-w)/2,cw-w-6),r.bottom+2],der=[r.right+8,m],izq=[r.left-w-8,m];
-    lug=[der,izq,abajo].find(([x,y])=>libre(x,y,w,h))||null}
+   if(k!==ult||n%30===0){ult=k;const m=r.top+r.height/2-8,g=B.atado?G.getBoundingClientRect().left+Curva._g.fin.x+Curva.radio:cw-12,ax=Math.min(r.left+(r.width-w)/2,g-w),ay=bajo(ax,w,r.bottom+2),abajo=[ay,...$$('#graf text').map(e=>e.getBoundingClientRect().bottom+1).filter(y=>y>ay).sort((a,b)=>a-b)].map(y=>[ax,y]),der=[r.right+8,m],izq=[r.left-w-8,m];
+    lug=[...abajo,der,izq].find(([x,y])=>libre(x,y,w,h))||null}
    p.style.visibility=lug?'':'hidden';if(lug)p.style.transform=`translate(${lug[0]+scrollX}px,${lug[1]+scrollY}px)`}
   requestAnimationFrame(mira)};
  requestAnimationFrame(mira)}
@@ -2033,11 +2102,10 @@ const _entro=AHORA();let _entrada=E.mia||document.hidden?'':PRIMERA?'hola':D.vis
 const _luego=(ms,f)=>setTimeout(()=>!document.hidden&&libre()&&f(),QUIETO?0:ms);
 function entrada(){if(!_entrada)return;if(AHORA()-_entro>2e4){_entrada='';return}
  if(_entrada==='hola'){if(!vivo('dex'))return;_entrada='';_luego(900,()=>{B.hace('saludo');avisa(T('h.hola'),{sigue:()=>cuentaTema('precio'),solo:1})});return}
- if(_entrada==='volviste'){if(!vivo('dex')||mercado().sin||E.trazo<1||!G._g)return;_entrada='';if(!libre())return;const k=G._g.kt(D.visita.t),x=P()/D.visita.p-1,dice=()=>libre()&&di({k:'volviste',t:T('f.precio.'+signo(x,'mas','menos','igual'),V()),tras:sitio(),sigue:()=>cuentaTema('semana'),solo:1});QUIETO?dice():recorre(k,1.6,dice);return}
+ if(_entrada==='volviste'){if(!vivo('dex')||mercado().sin||!Curva.lista()||Curva.tejido<1||!Curva._g)return;_entrada='';if(!libre())return;const k=Curva._g.kt(D.visita.t),x=P()/D.visita.p-1,dice=()=>libre()&&di({k:'volviste',t:T('f.precio.'+signo(x,'mas','menos','igual'),V()),tras:sitio(),sigue:()=>cuentaTema('semana'),solo:1});QUIETO?dice():recorre(k,1.6,dice);return}
  if(!vivo('red'))return;_entrada='';if(/^(lenta|frenada)$/.test(red().salud))_luego(900,()=>cuentaTema('red',{det:null,solo:1}))}
-// La línea de la semana se dibuja una sola vez, cuando llega la historia; después sólo se corre
-let _trazada=false;
-function llegoHistoria(){if(mercado()?.sin||_trazada){E.trazo=1;Curva.en||grafico();return}_trazada=true;if(QUIETO){E.trazo=1;grafico();return}E.trazo=0;grafico();B.anima(.7,k=>{E.trazo=k<1?B.suave(k):1;grafico()},()=>{E.trazo=1;grafico();entrada()})}
+// La primera vez que llega la historia, el bichito teje la curva (lugar.js); después sólo se corre
+function llegoHistoria(){Curva.en||grafico()}
 L.alCambiar(que=>{fresca();
  if(que==='red')llegoRed();else if(que==='dex')llegoPrecio();else if(que==='historia'){pinta();llegoHistoria()}else if(que==='conexion')llegoConexion();else if(que==='nodo')llegoNodo();else if(que==='saldo')minero();else pinta();
  volvio();entrada()});

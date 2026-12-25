@@ -39,12 +39,15 @@ const B=(()=>{ const H0=LIENZO;
     const pv=Voz.pista(); if(pv&&pv.ev){ const h=pv.reloj(); let v=null; for(const e of pv.ev){ if(e[0]>h) break; v=e; } if(v) p.boca=v[1]; } else if(boca){ if(t>boca.t0+boca.fin) boca=null; else { let v=null; for(const e of boca.ev){ if(e[0]>t-boca.t0) break; v=e; } if(v) p.boca=v[1]; } }
     if(!QUIETO&&/abiertos|atentos|grandes/.test(p.ojos)&&!b.g&&(t%3.7)<.14) p.ojos='cerrados';
     let nu=b.nudos; if(titila){ const k=Math.floor((t-titila.t0)/PASO); if(k>=4||QUIETO) titila=null; else if(k%2) nu=titila.de; }
+    // Atado a la punta de la curva: el último hilo baja hasta la línea y los otros tres van recogidos. Tejiendo, camina en el lugar
+    if(b.atado){ salto=0; p.largos=(p.largos||[0,0,0,0]).map((v,i)=>i===3?1:b.camina?Math.min(v,1):0); }
     b.largosYa=p.largos||[1,1,1,1]; p.nudos={}; nu.forEach((v,i)=>p.nudos[i]=v?'lleno':'hueco'); if(!p.sentado) delete p.sentado; if(p.marca==='!'&&(H||b.sinMarca)) delete p.marca;
     return [p,salto];
   }
   const esc=c=>c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c; let html='';
   function pinta(t){
     const [p,salto]=pose(t), d=V.dibujar(forma,p);
+    if(b.atado){ const f=d[d.findIndex(f=>f[0]&&f[0][0]==='╭')+3]; if(f&&f[7]) f[7]=[' ',f[7][1]]; } // ese nudo es la punta de la curva: lo dibuja lugar.js
     b.saltoYa=salto; const h=d.map(f=>{ let s='',c=null,x=''; const c1=()=>{ if(x) s+=c?`<span class="${c}">${x}</span>`:x; x=''; }; for(const [ch,cl] of f){ if(cl!==c){ c1(); c=cl; } x+=esc(ch); } c1(); return s; }).join('\n');
     if(h!==html) pre.innerHTML=html=h;
     return salto;
@@ -68,6 +71,7 @@ const B=(()=>{ const H0=LIENZO;
       b.pos={x:p.x,y:p.y,px:p.px}; b.fijo=fijo;
       if(m.sienta&&!b.sigue&&!b.g&&!H&&!b.sent) b.sent=true;
       if(b.duerme!==false&&!b.sent&&!H&&t-b.ult>30&&!b.g&&!b.largos) b.sent=true;
+      if(b.camina&&!b.anda) b.anda={paso:t/PASO*2};
       const salto=pinta(t), e=p.px/20; capa.classList.toggle('fija',fijo); capa.classList.toggle('viaja',!!b.viaje);
       const cw=p.px/2,ch=p.px*1.2,an=b.W*cw,al=b.H*ch;
       pre.style.transform=`translate(${p.x}px,${p.y-salto*ch*.32}px) scale(${e})`;

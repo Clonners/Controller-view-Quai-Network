@@ -544,10 +544,12 @@ function leer(txt){const F=txt.split('\n').map(l=>[...l.padEnd(12)]),cual=(i,c)=
 function sigue(pre,o={}){const capa=pre.parentNode,cl=n=>capa.getElementsByClassName(n),HL=cl('h-l'),HN=cl('h-n'),HB1=cl('hilo-b'),NB=cl('nudo-b'),HQ=cl('h-q');let sec=false;
  const tr3=e=>{const m=(e.style.transform||'').match(/translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)(?:\s*scale\(([\d.e-]+)\))?/);return m?[+m[1],+m[2],m[3]===undefined?1:+m[3]]:null},ve=(e,v)=>{const x=v?'':'hidden';if(e&&e.style.visibility!==x)e.style.visibility=x};
  const puntas=()=>{const r=[null,null,null,null];for(let i=0;i<4&&i<HL.length;i++){const a=HL[i],b=HN[i];if(sec){ve(a,0);ve(b,0)}if(!b||b.hidden)continue;const m=tr3(b),d=parseFloat(b.style.width)||9;if(m)r[i]={x:m[0]+d/2,y:m[1]+d/2,r:d/2*Math.max(.3,m[2]),ll:b.classList.contains('hueco')?0:1}}
-  for(let j=0;j<HB1.length;j++){const a=HB1[j],b=NB[j];if(sec){ve(a,0);ve(b,0)}if(!b||b.hidden)continue;const m=tr3(b);if(!m)continue;const i=tope(Math.round(((m[0]-v.x)/v.k+30)/20),0,3);r[i]={x:m[0],y:m[1],r:4.5,ll:b.classList.contains('hueco')?0:1}}
+  for(let j=0;j<HB1.length;j++){const a=HB1[j],b=NB[j];if(sec){ve(a,0);ve(b,0)}if(!b||b.hidden)continue;const m=tr3(b);if(!m)continue;const i=tope(Math.round(((m[0]-v.x)/v.k+30)/20),0,3);r[i]={x:m[0],y:m[1],r:b.classList.contains('sin')?.5:(parseFloat(b.style.width)||9)/2,ll:b.classList.contains('hueco')?0:1}}
   // la comida que sube por el hilo: va por adentro
   const c=HQ[0];if(c&&sec){ve(c,0);const m=tr3(c),d=parseFloat(c.style.width)||9,p=r[3];if(m){const y0=v.y+HB*v.k/U,y1=p?p.y:y0+60;v.bulto(3,tope(1-(m[1]+d/2-y0)/Math.max(20,y1-y0),0,1),getComputedStyle(c).backgroundColor);v._q=1}}else if(v._q){v._q=0;v.bulto(3,null)}return r};
  const v=new Vivo(capa,{puntas,oculta:s=>{sec=s;if(!s)for(const L of[HL,HN,HB1,NB,HQ])for(const e of L)ve(e,1)},parpadeo:false,...o}),raiz=document.documentElement;let f0=0;
+ // la página dice qué punto suyo se está mirando (el día elegido en la curva, también con el teclado); sin punto, deja de mirarlo
+ pre.addEventListener('mira',e=>{const p=e.detail;p?v.mirar(p.x,p.y,1e9):v.mirar(null)});
  // las letras quedan (las miden la apertura de la app y la página, y son la red si esto falla), pero no se ven. Dónde va: lo dice su transform (Panel) o su lugar en el renglón (Portal)
  if(getComputedStyle(capa).position==='static')capa.style.position='relative';
  const ubica=()=>{const t=pre.style.transform,m=t&&t.match(/translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)\s*scale\(([\d.e-]+)\)/);let x,y,k;if(m){x=+m[1];y=+m[2];k=+m[3]}
