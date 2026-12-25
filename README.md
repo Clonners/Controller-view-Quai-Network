@@ -26,8 +26,8 @@ sentences are built in your browser from the data.
 |---|---|
 | `_panel/` | the sources of the page, and the script that puts them together |
 | `index.html` | the page |
-| `lengua/`, `letra/`, `fonts/` | voice data for three languages, the letters and their licenses |
-| `voz/` | the recorded voice (off: no language has an approved one yet) |
+| `letra/`, `fonts/` | the letters and their licenses |
+| `voz/` | the recorded voice, one file, Spanish only; nothing is downloaded until the visitor turns the voice on |
 | `app/`, `sw.js`, `site.webmanifest`, `brand/` | the installable app and the brand |
 | `_estandar/` | what comes from the shared standard (colors, letters, pieces), its fingerprints, and the check that compares them |
 

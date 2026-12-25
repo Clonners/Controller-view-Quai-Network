@@ -172,7 +172,7 @@ function explicaEl(el){const h=B.hueco();if(h&&h.de===el)return B.cierra(true);c
 document.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea,label,summary,.habla'))return;const x=dato(e.target);if(x&&x!==G)explicaEl(x)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-x]')&&e.target!==G){e.preventDefault();explicaEl(e.target)}});
 const HILOS=['precio','costo','red','pool'],RONDA=['precio','semana','movida','directo','costo','red','pool'];
-const sitio=()=>D.dex.est==='no'?$('#sinmercado'):E.mia?$('#mineria .titulo'):$('#rango'),aca=s=>{E.toco={c:s.id,t:performance.now(),y:scrollY};espia()},lleva=s=>{const e=$(s);if(B.hueco()){B.tira();vuelve()}/* de golpe: si se fuera de a poco, se mediría con el hueco todavía abierto */B.baja(e.getBoundingClientRect().top-(ESC()?86:16));const f=e.closest('.tema')||e;f.focus({preventScroll:true});aca(f)};
+const sitio=()=>D.dex.est==='no'?$('#sinmercado'):E.mia?$('#mineria .titulo'):$('#rango'),aca=(s,t)=>{E.toco={c:s.id,t,y:scrollY};espia()},lleva=s=>{const e=$(s);if(B.hueco()){B.tira();vuelve()}/* de golpe: si se fuera de a poco, se mediría con el hueco todavía abierto */B.baja(e.getBoundingClientRect().top-(ESC()?86:16));const f=e.closest('.tema')||e;f.focus({preventScroll:true});aca(f,performance.now())/* sólo acá la página se está moviendo sola */};
 // Donde tocás o escribís es donde estás, aunque esa sección sea corta y a la altura de los ojos haya quedado otra
 for(const t of['click','focusin'])document.addEventListener(t,e=>{const s=e.target.closest?.('.tema');if(s)aca(s)},true);
 // Cuenta un tema desde donde está. Si el dato está lejos, un botón lleva hasta ahí.
@@ -222,4 +222,4 @@ $('#bidioma').onclick=()=>{const d=$('#idiomas');d.innerHTML=`<div>${arr('idt',T
 $('#idiomas').addEventListener('click',e=>{const d=$('#idiomas');if(e.target===d)return d.close();const b=e.target.closest('button');if(!b)return;d.close();if(b.dataset.l)idioma(b.dataset.l)});
 // Un toque pone la otra luz. Quien nunca eligió sigue la de su aparato, también si cambia con la página abierta
 $('#bluz').onclick=()=>{MEM.tema=esOscuro()?'claro':'oscuro';alumbra(MEM.tema);guarda();nombraLuz();B.sent||B.hace('luz')};NOCHE.onchange=()=>nombraLuz();
-$('#bvoz').onclick=()=>{B.habla(!B.voz);nombraVoz()};
+$('#bvoz').onclick=()=>{B.habla(!B.voz);nombraVoz()};X.alOtra=v=>{B.ponVoz(v);nombraVoz()};ALID.push(()=>X.hayVoz()?Voz.prende():Voz.apaga());
