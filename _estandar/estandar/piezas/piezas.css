@@ -5,7 +5,13 @@
 .bl{margin-top:34px;min-width:0}.dos>:first-child{margin-top:0}.dos{display:grid;grid-template-columns:minmax(0,1fr)}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:608px;margin:0 auto;padding:10px 24px 2px}
 .cab .der{display:flex;gap:6px;margin-right:-10px}.ico{border:0;background:none;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--sub);padding:0 8px;text-decoration:none}
-.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.logo img,.logo svg{width:30px;height:30px;flex:none;overflow:visible}.logo .nudos{fill:var(--b-ambar)}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.logo img,.logo svg{width:30px;height:30px;flex:none;overflow:visible}
+/* El logo, el bichito con carita: cada capa en el color del tema (color-scheme). Los mismos renglones que paquete/marca.css */
+.km-logo-svg .km-tinta { fill: currentColor; }
+.km-logo-svg .km-borde { fill: light-dark(#b97a69, #a56f60); }
+.km-logo-svg .km-piel { fill: light-dark(#efd3c9, #e0bfb4); }
+.km-logo-svg .km-nudo { fill: light-dark(#efb93c, #f0c052); }
+.km-logo-svg .km-ojo { fill: light-dark(#17100e, #17100e); }
 .logo b{font:400 25px/1 "Kataribe Marca",serif;letter-spacing:.04em;white-space:nowrap}
 .renglon{display:flex;gap:12px;align-items:center;min-height:64px;margin-top:4px}.renglon+.nota,.habla+.nota{margin-top:6px}.fila+.nota{margin-top:13px}
 .volver{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--sub);font-weight:500;text-decoration:none}.volver::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}

@@ -17,11 +17,13 @@ No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes
 | `pagina/textos.{js,json}` | todo lo que dice, en seis idiomas |
 | `pagina/panel.js` | escribe los datos en la página |
 | `pagina/{bichito,borde,lugar,pista}.js` | el bichito: cómo es, dónde está, qué explica |
+| `pagina/dibujo.js` | prende el dibujo del bichito encima de sus letras; si falla, quedan las letras |
 | `pagina/voz.js`, `pagina/voces.json` | la voz grabada y su índice |
 | `pagina/{memoria,ayudas,app,arranque}.js` | lo que recuerda el aparato, las ayudas, la app instalada y el arranque |
 | `estatica.mjs`, `muestra.json` | la página sin programa y los textos planos |
 | `pruebas/cambio-y-filas.mjs` | la línea de cambio bajo el precio, las filas que se tocan enteras, lo que va en Ajustes que el bichito calle si nadie le habló y que la página dé una sola respuesta sin lectura; se corre igual |
 | `pruebas/cajas-y-orden.mjs` | las dos cajas de «Cambiar» y las cinco columnas, el orden de las secciones con y sin nodo propio, el nudo de «estás acá» y que no tenga el color del punto de la red, los dólares y los renglones del recibo, y las barras de «Dos maneras»; se corre igual |
+| `pruebas/dibujo.mjs` | que la página traiga la pieza que dibuja al bichito y la prenda, y que si falta o falla queden las letras; se corre igual |
 | `pruebas/estilo.mjs` | qué color y qué medida le tocan a cada cosa según las hojas de la página, a un ancho y de día o de noche; lo usa `cajas-y-orden.mjs` |
 | `pruebas/mundo.mjs` | el documento mínimo y la red inventada que usan las pruebas |
 | `pruebas/red-y-mineria.mjs` | qué muestran «La red» y «Minería» con datos, sin datos, con la red frenada y sin mineros; se corre con `node`, sin instalar nada |
@@ -36,7 +38,8 @@ No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes
 | `_estandar/estandar/piezas/{marca,piezas,bichito}.css` | colores, letras, medidas y el aspecto de cada pieza |
 | `_estandar/estandar/piezas/letra/` | las letras; `armar.mjs` las copia a `letra/` y a `fonts/` |
 | `_estandar/estandar/piezas/logo.svg` | el logo |
-| `_estandar/ser/ser.js` | el dibujo y la voz del bichito |
+| `_estandar/ser/ser.js` | las letras y la voz del bichito |
+| `_estandar/marca/bichito.js` | el dibujo del bichito, encima de las letras |
 
 Todo eso está en `_estandar/huellas.sha256`. Si algo tiene que cambiar, cambia en el estándar y vuelve con su lista nueva;
 después se corre `armar.mjs`. Son dos controles y van juntos: `estandar-igual` mira que `_estandar/` sea el del estándar, y
