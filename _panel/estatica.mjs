@@ -9,16 +9,16 @@ const PROG='Versión sin programa: datos reales grabados el {x}. Con el programa
 export function decir(m){
  const T=(k,v)=>{const s=NUEVOS.es[k]??TEXTOS.es[k];if(s==null)throw new Error(`falta el texto ${k}`);return v?s.replace(/\{([\w.]+)\}/g,(_,c)=>{if(!(c in v))throw new Error(`falta el dato ${c} de ${k}`);return v[c]}):s};
  const n=(v,d=0,min=d)=>{let[a,b='']=Math.abs(v).toFixed(d).split('.');while(b.length>min&&b.endsWith('0'))b=b.slice(0,-1);return(v<0?'-':'')+a.replace(/\B(?=(\d{3})+$)/g,'.')+(b?','+b:'')};
- const M=s=>s[0].toUpperCase()+s.slice(1),pct=(v,d=1)=>n(Math.abs(v),d)+N+'%',quai=(v,d=2)=>n(v,d)+N+'Quai',qi=(v,d=2)=>n(v,d,0)+N+'Qi';
+ const M=s=>s[0].toUpperCase()+s.slice(1),pct=(v,d=1)=>n(Math.abs(v),d)+N+'%',quai=(v,d=2)=>n(v,d)+N+'Quai',qi=(v,d=2)=>n(v,d,0)+N+'Qi',usd=v=>'US$'+N+n(v,v<1?3:2);
  const dur=(ms,dec=0)=>{const s=Math.max(0,ms/1000),[v,i]=s<90?[s,0]:s<5400?[s/60,1]:s<172800?[s/3600,2]:[s/86400,3];return n(v,i?0:dec)+N+UN[i]};
  const f=new Date(m.t),dos=x=>String(x).padStart(2,'0'),hora=`${dos(f.getUTCHours())}:${dos(f.getUTCMinutes())} UTC`,[a,me,di]=[f.getUTCFullYear(),f.getUTCMonth(),f.getUTCDate()],cuando=`${di} ${MES[me]} ${a}, ${hora}`;
  const s=d=>Math.abs(d)<.1?T('x.igual'):T(d>0?'x.subio':'x.bajo')+' '+pct(d),dif=(m.precio/m.red.precio-1)*100;
  const igual=Math.abs(dif)<.5,hubo=m.n24<2&&('t.hubo'+m.n24 in NUEVOS.es)?'t.hubo'+m.n24:'t.hubo';
  // el mismo título en dos tonos de la página
  const tit=(k,b,v)=>({dos:[T(k,v),b]});
- return{T,cuando,aviso:PROG.replace('{x}',cuando),quai:n(m.precio,2),usd:m.usd==null?null:n(m.usd,m.usd<1?3:2)+N+'USD',dia:{d:m.d1,t:pct(m.d1),x:T(m.d1>0?'x.subio':'x.bajo'),igual:Math.abs(m.d1)<.1},
+ return{T,cuando,aviso:PROG.replace('{x}',cuando),quai:n(m.precio,2),usd:m.usd==null?null:usd(m.usd),dia:{d:m.d1,t:pct(m.d1),x:T(m.d1>0?'x.subio':'x.bajo'),igual:Math.abs(m.d1)<.1},
   bloques:[
-   {id:'mercado',f:[m.usd!=null&&[M(T('e.dex.usd')),'≈ '+n(m.usd,m.usd<1?3:2)+N+'USD'],[M(T('x.undia')),s(m.d1)],[M(T('x.en',{x:T('n.semana')})),s(m.d7)],[M(T('e.dex.max')),quai(m.max)],[M(T('e.dex.min')),quai(m.min)],[M(T('e.dex.edad')),dur(m.t-m.ult)]].filter(Boolean)},
+   {id:'mercado',f:[m.usd!=null&&[M(T('e.dex.usd')),'≈ '+usd(m.usd)],[M(T('x.undia')),s(m.d1)],[M(T('x.en',{x:T('n.semana')})),s(m.d7)],[M(T('e.dex.max')),quai(m.max)],[M(T('e.dex.min')),quai(m.min)],[M(T('e.dex.edad')),dur(m.t-m.ult)]].filter(Boolean)},
    {id:'montos',t:T('_caja.montos'),f:m.montos.map(([x,r,c])=>[qi(x),quai(r),T('e.v.costo')+' '+pct(c,2)])},
    {id:'hoy',...(m.n24!=null?tit('t.mer.'+pulso(m.n24),T(hubo,{n:n(m.n24)})):{t:T('_caja.mercado')}),f:[[M(T('e.dex.n24')),n(m.n24)],[M(T('e.dex.vol24')),qi(m.vol24,0)],[M(T('x.hondo')),qi(Math.floor(m.hondo),0)],[M(T('e.dex.fondo.qi')),n(m.wqi)+N+'WQI'],[M(T('e.dex.fondo.quai')),quai(m.quai,0)]]},
    {id:'directo',...tit(igual?'x.conred.igual':dif>0?'t.man.mas':'t.man.menos',T(!igual&&dif<0?'t.man.pero':'t.man.y'),{x:pct(dif)}),f:[[T('_caja.red'),quai(m.red.precio)],[T('_caja.mercado'),quai(m.precio)]],p:[T('t.man.nota')]},

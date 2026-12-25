@@ -2,6 +2,8 @@
    estándar (_estandar/estandar/piezas/: marca.css, piezas.css y bichito.css) y armar.mjs los pone antes que esto: no se repiten acá. */
 /* Los nombres que piden las piezas de la app instalada (app/app.css): los mismos colores con su nombre */
 :root{--papel:var(--fondo);--gris:var(--sub);--esquina:14px;--fila:1.5rem;--ancho:560px}
+/* El nudo de «estás acá» va entero dentro de la barra: si asoma, tapa lo que pasa por debajo */
+@media (max-width:999px){.abajo{padding-top:11px}.abajo a[aria-current]::before{top:-8px}}
 /* La barra de abajo cuenta algo: el dato arriba y el nombre del tema abajo */
 #temas a{gap:0}#temas span{max-width:100%;overflow-wrap:anywhere}
 .lat.late{animation:late .7s ease-out}@keyframes late{30%{transform:scale(1.55)}}

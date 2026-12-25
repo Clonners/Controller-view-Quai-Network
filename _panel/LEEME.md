@@ -22,9 +22,10 @@ No hace falta instalar nada ni tener internet para armar. Con las mismas fuentes
 | `pagina/{memoria,ayudas,app,arranque}.js` | lo que recuerda el aparato, las ayudas, la app instalada y el arranque |
 | `estatica.mjs`, `muestra.json` | la página sin programa |
 | `pruebas/cambio-y-filas.mjs` | la línea de cambio bajo el precio, las filas que se tocan enteras, los tres botones de arriba (idioma, luz y voz), que el bichito calle si nadie le habló y que la página dé una sola respuesta sin lectura; se corre igual |
+| `pruebas/arreglos.mjs` | defectos vistos en la página puesta, uno por caso: el salto con el saludo abierto, el monto vacío, los números de la curva, el nudo de la barra, la explicación del fondo, la sección que marca el menú, la lista de idiomas, «sin datos» a la vez y los dólares como en el Portal |
 | `pruebas/cajas-y-orden.mjs` | las dos cajas de «Cambiar» y las cinco columnas, el orden de las secciones con y sin nodo propio, el nudo de «estás acá» y que no tenga el color del punto de la red, los dólares y los renglones del recibo, y las barras de «Dos maneras»; se corre igual |
 | `pruebas/dibujo.mjs` | que la página traiga la pieza que dibuja al bichito y la prenda, y que si falta o falla queden las letras; se corre igual |
-| `pruebas/estilo.mjs` | qué color y qué medida le tocan a cada cosa según las hojas de la página, a un ancho y de día o de noche; lo usa `cajas-y-orden.mjs` |
+| `pruebas/estilo.mjs` | qué color y qué medida le tocan a cada cosa según las hojas de la página, a un ancho y de día o de noche; lo usan `cajas-y-orden.mjs` y `arreglos.mjs` |
 | `pruebas/mundo.mjs` | el documento mínimo y la red inventada que usan las pruebas |
 | `pruebas/red-y-mineria.mjs` | qué muestran «La red» y «Minería» con datos, sin datos, con la red frenada y sin mineros; se corre con `node`, sin instalar nada |
 | `pruebas/titulos.mjs` | la noticia que abre cada bloque: que diga lo mismo que las filas y que el bichito, y que no afirme nada sin lectura |

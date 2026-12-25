@@ -84,9 +84,9 @@ function crear(op={}){
   const salud=()=>{const u=R.bl.at(-1);if(R.sorda)return'sorda';if(!u)return'';const e=Math.max(0,(R.oyo??ahora())/1e3-u.t-(R.desvio||0)),m=media();return e>NORMAL.frenada*NORMAL.paso?'frenada':e>NORMAL.lenta*NORMAL.paso||m!=null&&m>NORMAL.lento30*NORMAL.paso?'lenta':'bien'};
 
   // ——— El mercado: las reservas cada 60 s (120 s escondida); si falla, a los 5 y 10 s, y desde la tercera cada 60 s
-  const M={r0:null,r1:null,ts:null,caido:false,hist:'',anclas:[],ev:[],te:[],hasta:0,tsHist:0,arch:false,alDia:false},U={q:null,t:0,pedido:-1e15,probo:false};
+  const M={r0:null,r1:null,ts:null,hist:'',anclas:[],ev:[],te:[],hasta:0,tsHist:0,arch:false,alDia:false},U={q:null,t:0,pedido:-1e15,probo:false};
   const leerFondo=async()=>{let ok=false;try{const[r]=await rpc([['quai_call',[{to:PAR,data:'0x0902f1ac'},'latest']]]),h=typeof r==='string'?r.slice(2):'';if(!h)throw falla('vacía');if(h.length<192||!/^[0-9a-f]+$/i.test(h))throw falla('cortada');
-      const w=palabras(r),r0=Number(w[0])/1e18,r1=Number(w[1])/1e18;if(!(r0>0&&r1>0))throw falla('formato');Object.assign(M,{r0,r1,ts:Number(w[2]),caido:false});bien('dex');ok=true}catch(e){mal('dex',e);if(S.dex.fallas>=3)Object.assign(M,{r0:null,r1:null,caido:true})}
+      const w=palabras(r),r0=Number(w[0])/1e18,r1=Number(w[1])/1e18;if(!(r0>0&&r1>0))throw falla('formato');Object.assign(M,{r0,r1,ts:Number(w[2])});bien('dex');ok=true}catch(e){mal('dex',e);if(S.dex.fallas>=3)Object.assign(M,{r0:null,r1:null})}
     if(ok&&M.hist==='ok'&&M.ts>M.tsHist)ponerAlDia();cambio('dex',ok);leerUsd();luego(leerFondo,ok?oculto()?12e4:6e4:S.dex.fallas<3?5e3*S.dex.fallas:6e4)};
   const leerUsd=async()=>{if(ahora()-U.pedido<5e4)return;U.pedido=ahora();try{const j=await traer(archivo('/usd.json'),{},8e3);if(!(j&&j.v===1&&typeof j.usd==='number'&&j.usd>0&&j.usd<1e6&&j.t>15e8&&isFinite(j.t)&&Array.isArray(j.de)&&j.de.length>=2))throw falla('formato');U.q=j.usd;U.t=j.t;bien('usd')}catch(e){mal('usd',e)}U.probo=true;cambio('usd',true)};
   const usdVale=()=>U.q>0&&ahora()/1e3-U.t<USD_VIEJO?U.q:null;
@@ -141,9 +141,9 @@ function crear(op={}){
   const D={t:0,conex:true,dex:{},usd:{},red:{},nodo:{kata:null,mio:null},visita:op.visita||null};
   const deNodo=(q,nd)=>({...q,dir:nd.propio?(nd.https?'https://':'http://')+nd.host+(nd.port===(nd.https?443:80)?'':':'+nd.port)+nd.base:undefined,via:N.via,algo:q.algo.map(a=>[a.nombre,a.n,conComa(a.hs)]),gente:q.gente.map(({full,...g})=>({...g,gan:G.v&&full===G.d?[...G.v]:null})),ult:N.blq.slice(0,3).map(b=>[b.n,b.t==null?null:Math.max(0,(ahora()-b.t)/6e4)])});
   const alDia=()=>{const ya=ahora(),r=resumen(7),hay=M.r0>0,u=R.bl.at(-1),us=usdVale();D.t=ya;D.conex=!!conex();
-    Object.assign(D.dex,{est:hay?S.dex.fallas?'viejo':'ok':M.caido?'no':'lee',leido:S.dex.leido,r0:M.r0,r1:M.r1,ult:hay&&M.ts?M.ts*1e3:null,hist:M.hist!=='ok'?null:M.ev.length?M.ev.map((e,i)=>[M.te[i]*1e3,e[1]]):hay?[[ya-7*DIA*1e3,M.r1/M.r0]]:null,h:M.hist==='ok'?'ok':M.hist==='falla'?'no':'lee',n24:r.n24,vol24:r.vol});
+    Object.assign(D.dex,{est:hay?S.dex.fallas?'viejo':'ok':S.dex.fallas?'no':'lee',leido:S.dex.leido,r0:M.r0,r1:M.r1,ult:hay&&M.ts?M.ts*1e3:null,hist:M.hist!=='ok'?null:M.ev.length?M.ev.map((e,i)=>[M.te[i]*1e3,e[1]]):hay?[[ya-7*DIA*1e3,M.r1/M.r0]]:null,h:M.hist==='ok'?'ok':M.hist==='falla'?'no':'lee',n24:r.n24,vol24:r.vol});
     Object.assign(D.usd,{est:us?'ok':U.probo?'no':'lee',leido:U.t?U.t*1e3:null,quai:us});
-    Object.assign(D.red,{est:R.sorda?u?'viejo':'no':u?'ok':'lee',leido:R.oyo,bl:R.bl.map(b=>b.t*1e3),normal:NORMAL.paso*1e3,altura:u?u.n:null,qiQuai:u?u.qi:null,desvio:R.desvio==null?null:R.desvio*1e3,salud:salud()});
+    Object.assign(D.red,{est:u?R.sorda?'viejo':'ok':S.red.fallas?'no':'lee',leido:R.oyo,bl:R.bl.map(b=>b.t*1e3),normal:NORMAL.paso*1e3,altura:u?u.n:null,qiQuai:u?u.qi:null,desvio:R.desvio==null?null:R.desvio*1e3,salud:salud()});
     const q=deNodo(N.q,N.nodo);if(!N.nodo.propio)delete q.dir;D.nodo.kata=N.nodo.propio?deNodo(vacio(),KATA):q;if(N.nodo.propio){D.nodo.kata.ult=[];delete D.nodo.kata.dir}D.nodo.mio=N.nodo.propio?q:null;return D};
   const cambio=(que,nuevo)=>{if(!anda)return;alDia();if(avisar)try{avisar(que,!!nuevo,D)}catch(e){if(typeof console!=='undefined')console.error(e)}};
 

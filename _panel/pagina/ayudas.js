@@ -8,7 +8,7 @@ const M=s=>s?s[0].toLocaleUpperCase(LOC())+s.slice(1):s,esc=s=>String(s).replace
 const _nf={},nf=(o)=>{const k=X.l+JSON.stringify(o);return _nf[k]??=new Intl.NumberFormat(LOC(),o)};
 // Un número que no llegó se escribe «—»: nunca un cero inventado
 const n=(v,d=0,min=d)=>v==null||!isFinite(v)?'—':nf({maximumFractionDigits:d,minimumFractionDigits:min}).format(v),pct=(v,d=1)=>v==null||!isFinite(v)?'—':n(Math.abs(v)*100,d)+N+'%',quai=(v,d=2)=>n(v,d)+N+'Quai',qi=(v,d=2)=>n(v,d,0)+N+'Qi';
-const usd=v=>n(v,Math.abs(v)<1?3:2)+N+'USD',auto=v=>n(v,v>=100?0:v>=10?1:2,0);
+const usdN=v=>n(v,Math.abs(v)<1?3:2),usd=v=>'US$'+N+usdN(v),auto=v=>n(v,v>=100?0:v>=10?1:2,0);
 // Tiempos: cortos en los renglones («3 h»), con todas las letras en las frases («3 horas»)
 const UN={es:['s','min','h','d'],en:['s','min','h','d'],pt:['s','min','h','d'],ru:['с','мин','ч','д'],ja:['秒','分','時間','日'],zh:['秒','分钟','小时','天']};
 const _corte=ms=>{const s=Math.max(0,ms/1000);return s<90?[s,0]:s<5400?[s/60,1]:s<172800?[s/3600,2]:[s/86400,3]};
